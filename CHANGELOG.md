@@ -2,6 +2,12 @@
 
 ## Unreleased development
 
+- Add diagnostic-only gap classification using the PCM delivered to Paula/AHI.
+  Three physical AGS runs separate silent boot gaps from nonzero-buffer gaps;
+  native boundary/precision checks and clean hardware exits pass. Preserve raw
+  totals and correct their interpretation in the README. Normal playback and
+  packaged binaries are unchanged. [Evidence](docs/validation/extended-compatibility/ags-gap-signal/README.md).
+
 - Add opt-in bounded USB read tracing and a diagnostic-only read cache. Native
   byte/bounds/error tests and four physical AGS comparisons pass; read-service
   time falls 18–20%, but the final pair has identical audio-gap counts.

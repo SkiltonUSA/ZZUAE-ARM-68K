@@ -1,0 +1,334 @@
+STARTUP Preparing ZZ9000...
+OWNED amiga=50000040 arm_candidate=101f0040 size=75497472 nonce=f6db68c3
+BOOTSTRAP amiga=4060c700 arm=007fc700 (P96 allocated/locked)
+MAP status=4d415031 SCTLR=08c50878 MIDR=413fc090 MPIDR=80000001
+MAPPING PASS (eight nonce-derived words)
+ARM ready=41524d31 SCTLR=08c5187d MIDR=413fc090 MPIDR=80000001
+UAE MACHINE DIAGNOSTIC; private inner WB/WA; MMU/I/D ON; shared and outer NC
+TIMER estimated_hz=399998562 calibration_us=2003468
+STARTUP ARM timer: 400 ticks/us
+STORAGE USB SD sectors=62333952 read only
+STARTUP Loading Kickstart and DF0...
+STARTUP Picture shift: 0 lines up
+STARTUP Kickstart 40.68 verified
+MEDIA df0= target_frames=6000 input=0 volatile_write=0
+STARTUP Window: 640x480 (4:3)
+STARTUP Direct bitmap: 32 bits per pixel
+STARTUP Guest audio clock; display limit 50 FPS
+STARTUP ZZScanlines requires low-resolution fullscreen; disabled for window/HiRes
+STARTUP Sound: Paula direct 8-bit, 22030 Hz stereo, 4-block prebuffer
+STARTUP Booting A1200...
+STARTUP First frame ready
+PROGRESS frames=250 elapsed_us=12821180
+AUDIO_PROGRESS submitted=218112 completed=216064 gaps=125 queued=7 inflight=2048 nonzero_frames=0 deferred=265
+PROGRESS frames=500 elapsed_us=19111955
+AUDIO_PROGRESS submitted=356352 completed=354304 gaps=126 queued=6 inflight=2048 nonzero_frames=0 deferred=322
+PROGRESS frames=750 elapsed_us=26759336
+AUDIO_PROGRESS submitted=513024 completed=510976 gaps=155 queued=3 inflight=2048 nonzero_frames=0 deferred=421
+PROGRESS frames=1000 elapsed_us=37663138
+AUDIO_PROGRESS submitted=706560 completed=704512 gaps=229 queued=0 inflight=1024 nonzero_frames=55422 deferred=603
+PROGRESS frames=1250 elapsed_us=43383166
+AUDIO_PROGRESS submitted=832512 completed=830464 gaps=232 queued=3 inflight=2048 nonzero_frames=182467 deferred=644
+PROGRESS frames=1500 elapsed_us=48405954
+AUDIO_PROGRESS submitted=943104 completed=941056 gaps=232 queued=3 inflight=2048 nonzero_frames=291523 deferred=646
+PROGRESS frames=1750 elapsed_us=53409310
+AUDIO_PROGRESS submitted=1052672 completed=1050624 gaps=232 queued=4 inflight=2048 nonzero_frames=400700 deferred=646
+PROGRESS frames=2000 elapsed_us=58469478
+AUDIO_PROGRESS submitted=1164288 completed=1162240 gaps=232 queued=4 inflight=2048 nonzero_frames=511127 deferred=648
+PROGRESS frames=2250 elapsed_us=63501003
+AUDIO_PROGRESS submitted=1274880 completed=1272832 gaps=232 queued=4 inflight=2048 nonzero_frames=620573 deferred=649
+PROGRESS frames=2500 elapsed_us=68637274
+AUDIO_PROGRESS submitted=1388544 completed=1386496 gaps=232 queued=3 inflight=2048 nonzero_frames=732916 deferred=655
+PROGRESS frames=2750 elapsed_us=73584018
+AUDIO_PROGRESS submitted=1497088 completed=1495040 gaps=232 queued=5 inflight=2048 nonzero_frames=843182 deferred=655
+PROGRESS frames=3000 elapsed_us=78666539
+AUDIO_PROGRESS submitted=1609728 completed=1607680 gaps=232 queued=3 inflight=2048 nonzero_frames=953508 deferred=655
+PROGRESS frames=3250 elapsed_us=83634513
+AUDIO_PROGRESS submitted=1718272 completed=1716224 gaps=232 queued=4 inflight=2048 nonzero_frames=1064023 deferred=655
+PROGRESS frames=3500 elapsed_us=88658892
+AUDIO_PROGRESS submitted=1829888 completed=1827840 gaps=232 queued=3 inflight=2048 nonzero_frames=1173556 deferred=655
+PROGRESS frames=3750 elapsed_us=93692240
+AUDIO_PROGRESS submitted=1940480 completed=1938432 gaps=232 queued=4 inflight=2048 nonzero_frames=1286185 deferred=659
+PROGRESS frames=4000 elapsed_us=98658215
+AUDIO_PROGRESS submitted=2050048 completed=2048000 gaps=232 queued=5 inflight=2048 nonzero_frames=1396762 deferred=659
+PROGRESS frames=4250 elapsed_us=103663920
+AUDIO_PROGRESS submitted=2159616 completed=2157568 gaps=232 queued=6 inflight=2048 nonzero_frames=1506316 deferred=659
+PROGRESS frames=4500 elapsed_us=108629944
+AUDIO_PROGRESS submitted=2269184 completed=2267136 gaps=232 queued=7 inflight=2048 nonzero_frames=1616890 deferred=659
+PROGRESS frames=4750 elapsed_us=113624452
+AUDIO_PROGRESS submitted=2379776 completed=2377728 gaps=232 queued=6 inflight=2048 nonzero_frames=1727477 deferred=659
+PROGRESS frames=5000 elapsed_us=118542042
+AUDIO_PROGRESS submitted=2487296 completed=2485248 gaps=232 queued=8 inflight=2048 nonzero_frames=1838064 deferred=659
+PROGRESS frames=5250 elapsed_us=123606880
+AUDIO_PROGRESS submitted=2599936 completed=2597888 gaps=232 queued=7 inflight=2048 nonzero_frames=1947628 deferred=659
+MEMORY startup_heap_peak=14331264 metadata_limit=1222976
+DRAW frames=5341 skipped=659
+BITPLANES neon_rows=1322496 scalar_rows=1
+PIXELS neon_rows=1367296 scalar_rows=0 simd_checks=5341 simd_errors=0
+BOOT elapsed_us=125442592 rendered_frames=6000
+JIT_PLAYER translated_sites=0 fallback_sites=0 engine=2
+UAE_MACHINE dispatches=43947496 cycles=835079284 hash=abce5487 pc=00f811f8 frames=6000 ticks=2837258839
+FAST_MEMORY configured=8388608 address=00200000 exec_total=8388576 verified=1
+MEMORY chip=2097152 slow=0 verified=1
+UAE_MACHINE PASS; execution and transport check; audible quality requires listening
+AUDIO_PACING deferred=659
+AUDIO_PCM nonzero_frames=1987564 rate=22030 backend=1
+AUDIO_TASK queued=2647040 submitted=2647040 completed=2647040 highwater=8 error=0 stopped=1 gaps=233
+AUDIO_GAP_SUMMARY silent=211 signal_to_silent=0 silent_to_signal=1 signal=21 forced=0 closing=0 recorded=233 dropped=0 frames=2647040
+AUDIO_GAP frame=61440 flags=0
+AUDIO_GAP frame=62464 flags=0
+AUDIO_GAP frame=63488 flags=0
+AUDIO_GAP frame=64512 flags=0
+AUDIO_GAP frame=65536 flags=0
+AUDIO_GAP frame=66560 flags=0
+AUDIO_GAP frame=67584 flags=0
+AUDIO_GAP frame=68608 flags=0
+AUDIO_GAP frame=69632 flags=0
+AUDIO_GAP frame=70656 flags=0
+AUDIO_GAP frame=71680 flags=0
+AUDIO_GAP frame=72704 flags=0
+AUDIO_GAP frame=73728 flags=0
+AUDIO_GAP frame=74752 flags=0
+AUDIO_GAP frame=75776 flags=0
+AUDIO_GAP frame=76800 flags=0
+AUDIO_GAP frame=77824 flags=0
+AUDIO_GAP frame=78848 flags=0
+AUDIO_GAP frame=79872 flags=0
+AUDIO_GAP frame=80896 flags=0
+AUDIO_GAP frame=81920 flags=0
+AUDIO_GAP frame=82944 flags=0
+AUDIO_GAP frame=83968 flags=0
+AUDIO_GAP frame=84992 flags=0
+AUDIO_GAP frame=86016 flags=0
+AUDIO_GAP frame=87040 flags=0
+AUDIO_GAP frame=88064 flags=0
+AUDIO_GAP frame=89088 flags=0
+AUDIO_GAP frame=90112 flags=0
+AUDIO_GAP frame=91136 flags=0
+AUDIO_GAP frame=92160 flags=0
+AUDIO_GAP frame=93184 flags=0
+AUDIO_GAP frame=94208 flags=0
+AUDIO_GAP frame=95232 flags=0
+AUDIO_GAP frame=96256 flags=0
+AUDIO_GAP frame=97280 flags=0
+AUDIO_GAP frame=98304 flags=0
+AUDIO_GAP frame=99328 flags=0
+AUDIO_GAP frame=100352 flags=0
+AUDIO_GAP frame=101376 flags=0
+AUDIO_GAP frame=102400 flags=0
+AUDIO_GAP frame=103424 flags=0
+AUDIO_GAP frame=104448 flags=0
+AUDIO_GAP frame=105472 flags=0
+AUDIO_GAP frame=106496 flags=0
+AUDIO_GAP frame=107520 flags=0
+AUDIO_GAP frame=108544 flags=0
+AUDIO_GAP frame=109568 flags=0
+AUDIO_GAP frame=110592 flags=0
+AUDIO_GAP frame=112640 flags=0
+AUDIO_GAP frame=113664 flags=0
+AUDIO_GAP frame=114688 flags=0
+AUDIO_GAP frame=115712 flags=0
+AUDIO_GAP frame=116736 flags=0
+AUDIO_GAP frame=117760 flags=0
+AUDIO_GAP frame=118784 flags=0
+AUDIO_GAP frame=119808 flags=0
+AUDIO_GAP frame=120832 flags=0
+AUDIO_GAP frame=121856 flags=0
+AUDIO_GAP frame=122880 flags=0
+AUDIO_GAP frame=123904 flags=0
+AUDIO_GAP frame=124928 flags=0
+AUDIO_GAP frame=125952 flags=0
+AUDIO_GAP frame=126976 flags=0
+AUDIO_GAP frame=128000 flags=0
+AUDIO_GAP frame=129024 flags=0
+AUDIO_GAP frame=130048 flags=0
+AUDIO_GAP frame=131072 flags=0
+AUDIO_GAP frame=132096 flags=0
+AUDIO_GAP frame=133120 flags=0
+AUDIO_GAP frame=134144 flags=0
+AUDIO_GAP frame=135168 flags=0
+AUDIO_GAP frame=136192 flags=0
+AUDIO_GAP frame=137216 flags=0
+AUDIO_GAP frame=138240 flags=0
+AUDIO_GAP frame=139264 flags=0
+AUDIO_GAP frame=140288 flags=0
+AUDIO_GAP frame=141312 flags=0
+AUDIO_GAP frame=142336 flags=0
+AUDIO_GAP frame=143360 flags=0
+AUDIO_GAP frame=144384 flags=0
+AUDIO_GAP frame=145408 flags=0
+AUDIO_GAP frame=146432 flags=0
+AUDIO_GAP frame=147456 flags=0
+AUDIO_GAP frame=148480 flags=0
+AUDIO_GAP frame=149504 flags=0
+AUDIO_GAP frame=151552 flags=0
+AUDIO_GAP frame=152576 flags=0
+AUDIO_GAP frame=153600 flags=0
+AUDIO_GAP frame=154624 flags=0
+AUDIO_GAP frame=155648 flags=0
+AUDIO_GAP frame=156672 flags=0
+AUDIO_GAP frame=157696 flags=0
+AUDIO_GAP frame=158720 flags=0
+AUDIO_GAP frame=159744 flags=0
+AUDIO_GAP frame=160768 flags=0
+AUDIO_GAP frame=161792 flags=0
+AUDIO_GAP frame=162816 flags=0
+AUDIO_GAP frame=163840 flags=0
+AUDIO_GAP frame=164864 flags=0
+AUDIO_GAP frame=166912 flags=0
+AUDIO_GAP frame=167936 flags=0
+AUDIO_GAP frame=168960 flags=0
+AUDIO_GAP frame=169984 flags=0
+AUDIO_GAP frame=171008 flags=0
+AUDIO_GAP frame=173056 flags=0
+AUDIO_GAP frame=174080 flags=0
+AUDIO_GAP frame=175104 flags=0
+AUDIO_GAP frame=176128 flags=0
+AUDIO_GAP frame=177152 flags=0
+AUDIO_GAP frame=178176 flags=0
+AUDIO_GAP frame=179200 flags=0
+AUDIO_GAP frame=180224 flags=0
+AUDIO_GAP frame=181248 flags=0
+AUDIO_GAP frame=182272 flags=0
+AUDIO_GAP frame=183296 flags=0
+AUDIO_GAP frame=184320 flags=0
+AUDIO_GAP frame=185344 flags=0
+AUDIO_GAP frame=186368 flags=0
+AUDIO_GAP frame=187392 flags=0
+AUDIO_GAP frame=188416 flags=0
+AUDIO_GAP frame=189440 flags=0
+AUDIO_GAP frame=190464 flags=0
+AUDIO_GAP frame=191488 flags=0
+AUDIO_GAP frame=192512 flags=0
+AUDIO_GAP frame=340992 flags=0
+AUDIO_GAP frame=373760 flags=0
+AUDIO_GAP frame=374784 flags=0
+AUDIO_GAP frame=375808 flags=0
+AUDIO_GAP frame=376832 flags=0
+AUDIO_GAP frame=377856 flags=0
+AUDIO_GAP frame=378880 flags=0
+AUDIO_GAP frame=379904 flags=0
+AUDIO_GAP frame=380928 flags=0
+AUDIO_GAP frame=381952 flags=0
+AUDIO_GAP frame=382976 flags=0
+AUDIO_GAP frame=384000 flags=0
+AUDIO_GAP frame=385024 flags=0
+AUDIO_GAP frame=386048 flags=0
+AUDIO_GAP frame=387072 flags=0
+AUDIO_GAP frame=388096 flags=0
+AUDIO_GAP frame=389120 flags=0
+AUDIO_GAP frame=390144 flags=0
+AUDIO_GAP frame=391168 flags=0
+AUDIO_GAP frame=392192 flags=0
+AUDIO_GAP frame=393216 flags=0
+AUDIO_GAP frame=394240 flags=0
+AUDIO_GAP frame=498688 flags=0
+AUDIO_GAP frame=499712 flags=0
+AUDIO_GAP frame=500736 flags=0
+AUDIO_GAP frame=501760 flags=0
+AUDIO_GAP frame=502784 flags=0
+AUDIO_GAP frame=503808 flags=0
+AUDIO_GAP frame=504832 flags=0
+AUDIO_GAP frame=505856 flags=0
+AUDIO_GAP frame=591872 flags=0
+AUDIO_GAP frame=592896 flags=0
+AUDIO_GAP frame=593920 flags=0
+AUDIO_GAP frame=594944 flags=0
+AUDIO_GAP frame=595968 flags=0
+AUDIO_GAP frame=596992 flags=0
+AUDIO_GAP frame=598016 flags=0
+AUDIO_GAP frame=599040 flags=0
+AUDIO_GAP frame=600064 flags=0
+AUDIO_GAP frame=601088 flags=0
+AUDIO_GAP frame=602112 flags=0
+AUDIO_GAP frame=603136 flags=0
+AUDIO_GAP frame=604160 flags=0
+AUDIO_GAP frame=605184 flags=0
+AUDIO_GAP frame=606208 flags=0
+AUDIO_GAP frame=607232 flags=0
+AUDIO_GAP frame=608256 flags=0
+AUDIO_GAP frame=609280 flags=0
+AUDIO_GAP frame=610304 flags=0
+AUDIO_GAP frame=611328 flags=0
+AUDIO_GAP frame=612352 flags=0
+AUDIO_GAP frame=613376 flags=0
+AUDIO_GAP frame=614400 flags=0
+AUDIO_GAP frame=615424 flags=0
+AUDIO_GAP frame=616448 flags=0
+AUDIO_GAP frame=617472 flags=0
+AUDIO_GAP frame=618496 flags=0
+AUDIO_GAP frame=619520 flags=0
+AUDIO_GAP frame=620544 flags=0
+AUDIO_GAP frame=621568 flags=0
+AUDIO_GAP frame=622592 flags=0
+AUDIO_GAP frame=623616 flags=0
+AUDIO_GAP frame=624640 flags=0
+AUDIO_GAP frame=625664 flags=0
+AUDIO_GAP frame=626688 flags=0
+AUDIO_GAP frame=627712 flags=0
+AUDIO_GAP frame=628736 flags=0
+AUDIO_GAP frame=629760 flags=0
+AUDIO_GAP frame=630784 flags=0
+AUDIO_GAP frame=631808 flags=0
+AUDIO_GAP frame=632832 flags=0
+AUDIO_GAP frame=633856 flags=0
+AUDIO_GAP frame=634880 flags=0
+AUDIO_GAP frame=635904 flags=0
+AUDIO_GAP frame=636928 flags=0
+AUDIO_GAP frame=637952 flags=0
+AUDIO_GAP frame=638976 flags=0
+AUDIO_GAP frame=640000 flags=0
+AUDIO_GAP frame=641024 flags=0
+AUDIO_GAP frame=642048 flags=0
+AUDIO_GAP frame=643072 flags=0
+AUDIO_GAP frame=644096 flags=0
+AUDIO_GAP frame=645120 flags=0
+AUDIO_GAP frame=646144 flags=0
+AUDIO_GAP frame=647168 flags=0
+AUDIO_GAP frame=648192 flags=0
+AUDIO_GAP frame=649216 flags=2
+AUDIO_GAP frame=650240 flags=3
+AUDIO_GAP frame=677888 flags=3
+AUDIO_GAP frame=678912 flags=3
+AUDIO_GAP frame=679936 flags=3
+AUDIO_GAP frame=680960 flags=3
+AUDIO_GAP frame=681984 flags=3
+AUDIO_GAP frame=683008 flags=3
+AUDIO_GAP frame=684032 flags=3
+AUDIO_GAP frame=685056 flags=3
+AUDIO_GAP frame=686080 flags=3
+AUDIO_GAP frame=687104 flags=3
+AUDIO_GAP frame=688128 flags=3
+AUDIO_GAP frame=689152 flags=3
+AUDIO_GAP frame=690176 flags=3
+AUDIO_GAP frame=691200 flags=3
+AUDIO_GAP frame=692224 flags=3
+AUDIO_GAP frame=700416 flags=3
+AUDIO_GAP frame=707584 flags=3
+AUDIO_GAP frame=710656 flags=3
+AUDIO_GAP frame=711680 flags=3
+AUDIO_GAP frame=2640896 flags=3
+EXIT epilogue=52455431 cache_echoes=0 rounds=0
+CACHE original=08c50878 running=08c5187d restored=08c50878
+MMU_RESTORE phase=3 register_mismatches=00000000 cpsr_control=1d3 expected=1d3 ttbr=105f4000 ccsidr=701fe019 witness_bad=0 mailbox_rounds=3
+REGISTER n=0 original=08c50878 restored=08c50878
+REGISTER n=1 original=00000000 restored=00000000
+REGISTER n=2 original=02000001 restored=02000001
+REGISTER n=3 original=00000000 restored=00000000
+REGISTER n=4 original=00000000 restored=00000000
+REGISTER n=5 original=00000001 restored=00000001
+REGISTER n=6 original=600f01d3 restored=600f01d3
+REGISTER n=7 original=00000006 restored=00000006
+REGISTER n=8 original=00000000 restored=00000000
+REGISTER n=9 original=00098aa4 restored=00098aa4
+REGISTER n=10 original=44e048e0 restored=44e048e0
+REGISTER n=11 original=00000000 restored=00000000
+REGISTER n=12 original=00000001 restored=00000001
+REGISTER n=13 original=72360000 restored=72360000
+MOUSE cleanup: handler removed; overflow=0
+STATUS drive=DF0 disk_on=0 disk_off=0 read_bursts=0
+STATUS drive=DF1 disk_on=0 disk_off=0 read_bursts=0
+LIVE direct=1 frames=5341 elapsed_us=125674945 p96_us=38057224 copy_wait_us=17316125 input_events=0 overflow=0 user_exit=0 failed=0
+STORAGE reads=828 writes=0 errors=0
+LAUNCHER exit=0; owned memory released
+PLAYER_RC=0

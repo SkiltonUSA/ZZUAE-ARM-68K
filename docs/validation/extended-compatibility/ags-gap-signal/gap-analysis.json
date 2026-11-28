@@ -1,0 +1,326 @@
+{
+  "a600-paula": {
+    "summary": {
+      "silent": 22,
+      "signal_to_silent": 0,
+      "silent_to_signal": 0,
+      "signal": 10,
+      "forced": 0,
+      "closing": 0,
+      "recorded": 32,
+      "dropped": 0,
+      "frames": 2647040
+    },
+    "normal_submission_classes": {
+      "silent": 22,
+      "signal_to_silent": 0,
+      "silent_to_signal": 0,
+      "signal": 10
+    },
+    "nonzero_neighbour_events": [
+      {
+        "frame": 1021952,
+        "flags": 3
+      },
+      {
+        "frame": 1024000,
+        "flags": 3
+      },
+      {
+        "frame": 1061888,
+        "flags": 3
+      },
+      {
+        "frame": 1065984,
+        "flags": 3
+      },
+      {
+        "frame": 1075200,
+        "flags": 3
+      },
+      {
+        "frame": 1076224,
+        "flags": 3
+      },
+      {
+        "frame": 1078272,
+        "flags": 3
+      },
+      {
+        "frame": 1080320,
+        "flags": 3
+      },
+      {
+        "frame": 1081344,
+        "flags": 3
+      },
+      {
+        "frame": 2636800,
+        "flags": 3
+      }
+    ],
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 32
+    },
+    "pcm": {
+      "nonzero_frames": 1616522,
+      "rate": 22030,
+      "backend": 1
+    },
+    "scope": "Adjacent delivered buffers, not audible gap duration. Frame positions are cumulative submitted PCM, not wall-clock time. Forced/drain events remain included in the original total."
+  },
+  "a1200-paula": {
+    "summary": {
+      "silent": 211,
+      "signal_to_silent": 0,
+      "silent_to_signal": 1,
+      "signal": 21,
+      "forced": 0,
+      "closing": 0,
+      "recorded": 233,
+      "dropped": 0,
+      "frames": 2647040
+    },
+    "normal_submission_classes": {
+      "silent": 211,
+      "signal_to_silent": 0,
+      "silent_to_signal": 1,
+      "signal": 21
+    },
+    "nonzero_neighbour_events": [
+      {
+        "frame": 649216,
+        "flags": 2
+      },
+      {
+        "frame": 650240,
+        "flags": 3
+      },
+      {
+        "frame": 677888,
+        "flags": 3
+      },
+      {
+        "frame": 678912,
+        "flags": 3
+      },
+      {
+        "frame": 679936,
+        "flags": 3
+      },
+      {
+        "frame": 680960,
+        "flags": 3
+      },
+      {
+        "frame": 681984,
+        "flags": 3
+      },
+      {
+        "frame": 683008,
+        "flags": 3
+      },
+      {
+        "frame": 684032,
+        "flags": 3
+      },
+      {
+        "frame": 685056,
+        "flags": 3
+      },
+      {
+        "frame": 686080,
+        "flags": 3
+      },
+      {
+        "frame": 687104,
+        "flags": 3
+      },
+      {
+        "frame": 688128,
+        "flags": 3
+      },
+      {
+        "frame": 689152,
+        "flags": 3
+      },
+      {
+        "frame": 690176,
+        "flags": 3
+      },
+      {
+        "frame": 691200,
+        "flags": 3
+      },
+      {
+        "frame": 692224,
+        "flags": 3
+      },
+      {
+        "frame": 700416,
+        "flags": 3
+      },
+      {
+        "frame": 707584,
+        "flags": 3
+      },
+      {
+        "frame": 710656,
+        "flags": 3
+      },
+      {
+        "frame": 711680,
+        "flags": 3
+      },
+      {
+        "frame": 2640896,
+        "flags": 3
+      }
+    ],
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 233
+    },
+    "pcm": {
+      "nonzero_frames": 1987564,
+      "rate": 22030,
+      "backend": 1
+    },
+    "scope": "Adjacent delivered buffers, not audible gap duration. Frame positions are cumulative submitted PCM, not wall-clock time. Forced/drain events remain included in the original total."
+  },
+  "a1200-ahi": {
+    "summary": {
+      "silent": 205,
+      "signal_to_silent": 0,
+      "silent_to_signal": 1,
+      "signal": 21,
+      "forced": 0,
+      "closing": 0,
+      "recorded": 227,
+      "dropped": 0,
+      "frames": 2649088
+    },
+    "normal_submission_classes": {
+      "silent": 205,
+      "signal_to_silent": 0,
+      "silent_to_signal": 1,
+      "signal": 21
+    },
+    "nonzero_neighbour_events": [
+      {
+        "frame": 650240,
+        "flags": 2
+      },
+      {
+        "frame": 677888,
+        "flags": 3
+      },
+      {
+        "frame": 678912,
+        "flags": 3
+      },
+      {
+        "frame": 679936,
+        "flags": 3
+      },
+      {
+        "frame": 680960,
+        "flags": 3
+      },
+      {
+        "frame": 681984,
+        "flags": 3
+      },
+      {
+        "frame": 683008,
+        "flags": 3
+      },
+      {
+        "frame": 684032,
+        "flags": 3
+      },
+      {
+        "frame": 685056,
+        "flags": 3
+      },
+      {
+        "frame": 686080,
+        "flags": 3
+      },
+      {
+        "frame": 687104,
+        "flags": 3
+      },
+      {
+        "frame": 688128,
+        "flags": 3
+      },
+      {
+        "frame": 689152,
+        "flags": 3
+      },
+      {
+        "frame": 690176,
+        "flags": 3
+      },
+      {
+        "frame": 691200,
+        "flags": 3
+      },
+      {
+        "frame": 692224,
+        "flags": 3
+      },
+      {
+        "frame": 693248,
+        "flags": 3
+      },
+      {
+        "frame": 694272,
+        "flags": 3
+      },
+      {
+        "frame": 710656,
+        "flags": 3
+      },
+      {
+        "frame": 711680,
+        "flags": 3
+      },
+      {
+        "frame": 712704,
+        "flags": 3
+      },
+      {
+        "frame": 2644992,
+        "flags": 3
+      }
+    ],
+    "audio": {
+      "queued": 2649088,
+      "submitted": 2649088,
+      "completed": 2649088,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 227
+    },
+    "pcm": {
+      "nonzero_frames": 1988956,
+      "rate": 22050,
+      "backend": 2
+    },
+    "scope": "Adjacent delivered buffers, not audible gap duration. Frame positions are cumulative submitted PCM, not wall-clock time. Forced/drain events remain included in the original total."
+  }
+}

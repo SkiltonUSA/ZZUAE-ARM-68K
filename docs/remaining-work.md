@@ -20,6 +20,12 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
   The optional USB read-cache experiment reduces I/O cost, but the final matched
   pair has identical gap counts. It is not a promoted audio fix.
   [USB experiment](validation/extended-compatibility/ags-usb-cache/README.md).
+  Buffer-level diagnostics now distinguish silent boot gaps from nonzero output:
+  A600 Paula has 22 silent / 10 nonzero-neighbour events; A1200 Paula has
+  211 / 22 and A1200 AHI 205 / 22. Nonzero events cluster around startup with
+  one late event per run. Measure their duration and obtain listening acceptance
+  before selecting a buffering change; aggregate counts alone are insufficient.
+  [Gap classification](validation/extended-compatibility/ags-gap-signal/README.md).
 - Finish broader multi-disk-game checks and promote paired session-menu players.
   Compatible, FPU and Cyclone candidates pass guest writes, swaps, reinsertion
   and filesystem checks. Public 0.6.3 does not contain them.

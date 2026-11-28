@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--connection', default='nuflix-converter-root')
     parser.add_argument('--storage-trace', action='store_true', help='Record bounded USB read timing; dump only after close')
     parser.add_argument('--usb-read-cache', action='store_true', help='Experimental read-only USB cache; diagnostic only')
+    parser.add_argument('--audio-gap-trace', action='store_true', help='Classify gaps by adjacent delivered PCM blocks; dump after close')
     args = parser.parse_args()
     workspace = args.workspace.resolve()
     base = args.base.resolve()
@@ -84,6 +85,8 @@ def main():
         diagnostic_flags.append('-DZZUAE_STORAGE_DIAGNOSTIC')
     if args.usb_read_cache:
         diagnostic_flags.append('-DZZUAE_USB_READ_CACHE')
+    if args.audio_gap_trace:
+        diagnostic_flags.append('-DZZUAE_AUDIO_GAP_TRACE')
     subprocess.run([*command, *diagnostic_flags, '-o', relative(target)],
                    cwd=workspace, check=True)
     if bytes(payload) not in target.read_bytes():
@@ -91,9 +94,11 @@ def main():
     files = [source / 'amiga/uae4arm/audio_host.c', source / 'amiga/uae4arm/live_host.h',
              source / 'amiga/uae4arm/storage_host.h', source / 'amiga/uae4arm/storage_trace.h',
              source / 'amiga/uae4arm/usb_read_cache.h',
+             source / 'amiga/uae4arm/audio_gap_trace.h',
              Path(__file__), output / 'host.c', output / 'zz_payload.h']
     manifest = {'version': record['version'], 'diagnostic_only': True, 'storage_trace': args.storage_trace,
                 'usb_read_cache': args.usb_read_cache,
+                'audio_gap_trace': args.audio_gap_trace,
                 'reference_reproduced': True, 'arm_payload_unchanged': True,
                 'base': relative(base), 'base_manifest_sha256': sha(base / 'build.json'),
                 'reference_sha256': sha(output / 'Reference'),

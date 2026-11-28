@@ -119,6 +119,10 @@ gaps **185 → 129/119**, with roughly 74 ms more initial buffering. The correct
 68020 interpreter also improved **307 → 229 (25%)** with the larger reserve.
 These are separate comparisons; do not add the percentages. Some gaps remain; measurements
 cover boot and selector playback. [Technical explanation and results](amiga/uae4arm/records/ags-audio/README.md).
+Queue-gap totals include silent boot buffers; they are not counts of audible
+interruptions. New [buffer-level diagnostics](docs/validation/extended-compatibility/ags-gap-signal/README.md)
+separate silent and nonzero output without changing playback. Startup gaps
+involving nonzero audio remain; listening acceptance is pending.
 
 The packaged build supports read-only physical USB SD access and optional
 A600 2/4/8 MiB Fast RAM. Select **68000 compatible** or **68020 interpreter**,

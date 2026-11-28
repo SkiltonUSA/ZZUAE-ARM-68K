@@ -33,7 +33,15 @@ static const struct ad_io *syncio;
  * CPU, short Forbid/Permit sections publish indices and guard task lifetime. */
 #include <dos/dostags.h>
 static ULONG audio_slots=4,audio_prebuffer=2;
-struct audio_block { ULONG count; UBYTE data[UA_STRIDE]; };
+struct audio_block { ULONG count; UBYTE data[UA_STRIDE];
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+ unsigned signal;
+#endif
+};
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+#include "audio_gap_trace.h"
+static struct ua_gap_trace audio_trace;
+#endif
 static struct audio_block *audio_queue;
 static struct Task *audio_task,*audio_parent;
 static volatile ULONG audio_write,audio_read,audio_worker_mask;
@@ -86,13 +94,23 @@ static void ahi_worker(void){
    }
    index=audio_read%audio_slots;n=audio_queue[index].count;
    CopyMem(audio_queue[index].data,data[slot],n*4);
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+   unsigned block_signal=audio_queue[index].signal;
+#endif
    Forbid();audio_read++;Permit();
    req[slot]->ahir_Std.io_Command=CMD_WRITE;
    req[slot]->ahir_Std.io_Data=data[slot];req[slot]->ahir_Std.io_Length=n*4;
    req[slot]->ahir_Std.io_Offset=0;req[slot]->ahir_Frequency=audio_rate;
    req[slot]->ahir_Type=AHIST_S16S;req[slot]->ahir_Volume=0x10000;
    req[slot]->ahir_Position=0x8000;
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+   int gap=active[other]&&CheckIO((struct IORequest *)req[other]);
+   if(gap)audio_gaps++;
+   ua_gap_submit(&audio_trace,n,block_signal,gap,
+     (audio_force?UA_GAP_FORCED:0u)|(audio_stop==2?UA_GAP_CLOSING:0u));
+#else
    if(active[other]&&CheckIO((struct IORequest *)req[other]))audio_gaps++;
+#endif
    req[slot]->ahir_Link=active[other]?req[other]:NULL;
    /* AHI can rewrite io_Length from bytes to samples; retain our count. */
    submitted_count[slot]=n;SendIO((struct IORequest *)req[slot]);
@@ -183,8 +201,18 @@ static void paula_worker(void){
     data[slot][j]=audio_queue[index].data[j*4];
     data[slot][n+j]=audio_queue[index].data[j*4+2];
    }
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+   unsigned block_signal=audio_queue[index].signal;
+#endif
    Forbid();audio_read++;Permit();
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+   int gap=active[other]&&replied[other*2]&&replied[other*2+1];
+   if(gap)audio_gaps++;
+   ua_gap_submit(&audio_trace,n,block_signal,gap,
+     (audio_force?UA_GAP_FORCED:0u)|(audio_stop==2?UA_GAP_CLOSING:0u));
+#else
    if(active[other]&&replied[other*2]&&replied[other*2+1])audio_gaps++;
+#endif
    for(j=0;j<2;j++){
     struct IOAudio *r=req[slot*2+j];
     r->ioa_Request.io_Command=CMD_WRITE;r->ioa_Request.io_Flags=ADIOF_PERVOL;
@@ -245,6 +273,13 @@ static void player_audio_close(void){
  if(audio_queue){FreeVec(audio_queue);audio_queue=NULL;}
  printf("AUDIO_TASK queued=%u submitted=%u completed=%u highwater=%u error=%u stopped=%u gaps=%u\n",
   audio_samples,audio_submitted,audio_completed,audio_highwater,audio_error,audio_done,audio_gaps);
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+ printf("AUDIO_GAP_SUMMARY silent=%u signal_to_silent=%u silent_to_signal=%u signal=%u forced=%u closing=%u recorded=%u dropped=%u frames=%u\n",
+   audio_trace.classes[0],audio_trace.classes[1],audio_trace.classes[2],audio_trace.classes[3],
+   audio_trace.forced,audio_trace.closing,audio_trace.count,audio_trace.dropped,audio_trace.frames);
+ for(unsigned i=0;i<audio_trace.count;i++)
+  printf("AUDIO_GAP frame=%u flags=%u\n",audio_trace.events[i].frame,audio_trace.events[i].flags);
+#endif
 }
 static int player_audio_open(void){
  audio_parent=FindTask(NULL);audio_parent_signal=AllocSignal(-1);
@@ -309,6 +344,9 @@ int ua_audio_host_service(void){
   syncio->pull(b+UA_DATA+source,UA_STRIDE,NULL);
   CopyMem((APTR)(b+UA_DATA+source),audio_queue[index].data,UA_STRIDE);
   audio_queue[index].count=UA_FRAMES;
+#ifdef ZZUAE_AUDIO_GAP_TRACE
+  audio_queue[index].signal=ua_gap_signal(audio_queue[index].data,UA_FRAMES,audio_backend==1);
+#endif
  }
  ad_put(b,UA_READ,r+count);syncio->push(b+UA_READ,4,NULL);syncio->barrier(NULL);
  Forbid();audio_drained=0;audio_write=first+count;
