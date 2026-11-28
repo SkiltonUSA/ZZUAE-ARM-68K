@@ -1,6 +1,15 @@
 # ZZUAE changelog
 
-## Unreleased development
+## 0.6.4 Beta
+
+- Promote the validated model-memory, A1200 read-only USB, session disk-swap,
+  paired FPU/Cyclone and experimental PCMCIA image candidates.
+- Keep interpreter defaults and the exact tested ARM cores. Diagnostic audio
+  builds and the optional USB cache are excluded; no audio/FPS gain is claimed.
+- Match production launcher/player versions and signed AmiPkg documentation.
+  [Builds and installation checks](docs/validation/production-064/README.md).
+
+## Development evidence before 0.6.4
 
 - Add diagnostic-only gap classification using the PCM delivered to Paula/AHI.
   Three physical AGS runs separate silent boot gaps from nonzero-buffer gaps;
@@ -68,7 +77,7 @@
 - Documentation only: no executable, installed configuration or release archive
   changed. Published archives retain the README snapshot at their release tag.
 
-The current release is 0.6.3 Beta (launcher build 0.6.3-dev).
+The current release is 0.6.4 Beta (launcher build 0.6.4-dev).
 Retained runtime identities are recorded in docs/installer-refresh-inputs.json.
 The first package used 0.5.0-dev and tag v0.5.0-beta.
 Earlier entries describe local development builds.

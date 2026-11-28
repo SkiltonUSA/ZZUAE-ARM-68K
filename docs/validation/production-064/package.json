@@ -1,0 +1,6 @@
+{
+  "version": "0.6.4-dev",
+  "installer_sha256": "95889f67bc81b387dadeed028b625c214f42e7200b77e6e3158e5156df5bffcd",
+  "installer_bytes": 3044294,
+  "validation": "signed archives, exact docs, fresh/repeat/upgrade, retained config, four bounded installed-player checks"
+}

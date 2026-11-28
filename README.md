@@ -1,22 +1,23 @@
-# ZZUAE 0.6.3 Beta — Amiga OCS/ECS and experimental AGA emulation on ZZ9000
+# ZZUAE 0.6.4 Beta — Amiga OCS/ECS and experimental AGA emulation on ZZ9000
 
 <!-- current-release -->
 
 [Remaining work and validation limits](docs/remaining-work.md). Historical results retain their tested build labels.
-## Current release — 0.6.3 Beta
+## Current release — 0.6.4 Beta
 
-[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v0.6.3-beta) · [Changes and installation](docs/release-notes.md)
+[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v0.6.4-beta) · [Changes and installation](docs/release-notes.md)
 
+- DF0/DF1 session swapping, model-specific Fast RAM, A1200 read-only USB SD and an experimental PCMCIA image option. [Setup and limits](docs/release-notes.md).
 - **Settings → ZZOverclock:** 666.7 MHz or experimental 800 MHz, with Apply and Refresh.
 - The clock service is optional; standard XACP installations can still run the emulator.
 - Destination selection and dependency checks; existing settings and saves are preserved.
 - Archives include the main README as `readme.txt`, plus `about.txt` and `licence.txt`.
 - Launcher and release use the same version number. No automatic clock change or firmware installation.
 
-**Packaged application build: 0.6.3-dev; published release: 0.6.3 Beta.**
+**Packaged application build: 0.6.4-dev; published release: 0.6.4 Beta.**
 
 The normal, accelerated and FPU players now keep guest timing independent of
-the display cap when sound is off. Cyclone retains its recorded experimental build.
+the display cap when sound is off. Cyclone remains experimental; its paired player supports calibrated stock/800 MHz timing.
 Player identifiers and hashes
 are separate from the release title; see [release identities](docs/installer-refresh-inputs.json).
 Earlier benchmark sections identify their tested builds and are not the current download.
@@ -62,10 +63,10 @@ See the [changelog](amiga/uae4arm/CHANGELOG.md),
 
 ## Download and install
 
-The current installer is 0.6.3 Beta, with matching launcher and updated players.
-Cyclone retains its separately recorded experimental build.
+The current installer is 0.6.4 Beta, with matching launcher and updated players.
+Cyclone remains optional and experimental; its recorded core is unchanged.
 
-[Download the ZZUAE installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v0.6.3-beta).
+[Download the ZZUAE installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v0.6.4-beta).
 Choose the **AmiPkg LHA** for guided offline installation. Extract the installer, open its drawer and double-click **Install**.
 The installer includes Xanxi’s scanline tools; supply your own ROMs and disks.
 [Installation and dependency checks](docs/amiga-uae4arm-installer.md).
@@ -98,13 +99,13 @@ passed physical tests. [Mounting guide](amiga/uae4arm/HARD-DISKS.md) ·
 The file-image backend is limited to images below 2 GiB. Physical USB SD reads
 use 64-bit byte offsets and do not have that limit. AGS Classic ECS has been
 tested through this USB path; the main AGA AmigaVision image needs AGA, and
-the A1200 development candidate now boots AGS Classic ECS through read-only
-physical USB. [Test results and candidate setup](docs/validation/ags-a1200-usb/README.md).
-The published 0.6.3 launcher still restricts this USB path to A600.
+A1200 now boots AGS Classic ECS through read-only
+physical USB. [Test results and setup](docs/validation/ags-a1200-usb/README.md).
+Physical USB SD access is read-only. A600/A1200 support the 68020 interpreter with FPU off; the compatible A600 path is also retained.
 
-## Model configuration candidate
+## Model configuration
 
-The tested development launcher adds **2/4/8 MiB Fast RAM** to A1000, A500,
+The launcher provides **2/4/8 MiB Fast RAM** to A1000, A500,
 A500 Plus and A1200 alongside A600. Chip/Slow RAM follows the selected model.
 Use an interpreter with FPU off; A1200 requires 68020. Sound, controllers,
 RTC, display and floppy options are shared. IDE/USB SD and PCMCIA remain
@@ -127,7 +128,7 @@ involving nonzero audio remain; listening acceptance is pending.
 The packaged build supports read-only physical USB SD access and optional
 A600 2/4/8 MiB Fast RAM. Select **68000 compatible** or **68020 interpreter**,
 with **FPU off**. [A600 68020 boot fix](amiga/uae4arm/records/ags-audio/A600-68020.md).
-These features are retained in the current 0.6.3 Beta installer.
+These features are retained in the current 0.6.4 Beta installer.
 
 The installed development build's latest USB checks confirm readable AGS media
 and A1200 audio through both Paula and AHI, but delivery gaps remain. A 25 FPS display cap reduces
@@ -219,7 +220,7 @@ remain. [Two-drive verification](docs/amiga-uae4arm-df1.md).
 ## Features
 
 - A1000, A500, A500 Plus and A600 OCS/ECS profiles; experimental A1200/AGA.
-- A600 2/4/8 MiB Fast RAM options; file HDF mounting and read-only physical USB SD access.
+- Model-specific RAM, including 2/4/8 MiB Fast RAM; file HDF mounting and read-only physical USB SD access on A600/A1200.
 - 68000 emulation on Cortex-A9; Copper, Blitter, CIA, floppy and Paula emulation.
 - Per-machine Kickstart selection and ADF loading.
 - Startup checks for Kickstart and Workbench disks, with OK / MISSING / INVALID status.
@@ -486,10 +487,10 @@ The A1000 profile
 uses a preloaded ROM rather than the original disk-bootstrap sequence.
 
 File-backed ADF/HDF writes use a changed-block recovery journal. Physical USB SD
-access is read-only and currently restricted to the compatible A600 player.
+access is read-only on A600/A1200 with the 68020 interpreter and FPU off; the compatible A600 path is also retained.
 [In-session DF0/DF1 swapping](docs/validation/session-storage/README.md) now passes
 candidate checks, including journalled writes and reinsertion on compatible, FPU
-and Cyclone players. These are not in the 0.6.3 package. An experimental
+and Cyclone players. These paired players are included in 0.6.4. An experimental
 image-backed PCMCIA CF adapter also passes guest-driver read/write tests;
 [coverage, setup and limits](docs/validation/storage-compatibility/README.md).
 Broader multi-disk-game and peripheral validation remain.

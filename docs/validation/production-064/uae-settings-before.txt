@@ -1,0 +1,2 @@
+[OK]
+9593fbafea7bb521b9bd9f070ac84b77  SD032G:Emulator/ZZUAE/ZZUAE.cfg

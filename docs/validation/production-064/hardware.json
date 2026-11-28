@@ -1,0 +1,34 @@
+{
+  "ZZUAE-Player": {
+    "pass": true,
+    "guest_frames": 120,
+    "drawn_frames": 60,
+    "skipped_frames": 60,
+    "audio": "off",
+    "coverage": "synthetic ROM/disk bounded PAL A500 lifecycle at 800 MHz KEEP; not listening or real-game acceptance"
+  },
+  "ZZUAE-JIT": {
+    "pass": true,
+    "guest_frames": 120,
+    "drawn_frames": 60,
+    "skipped_frames": 60,
+    "audio": "off",
+    "coverage": "synthetic ROM/disk bounded PAL A500 lifecycle at 800 MHz KEEP; not listening or real-game acceptance"
+  },
+  "ZZUAE-FPU": {
+    "pass": true,
+    "guest_frames": 120,
+    "drawn_frames": 60,
+    "skipped_frames": 60,
+    "audio": "off",
+    "coverage": "synthetic ROM/disk bounded PAL A500 lifecycle at 800 MHz KEEP; not listening or real-game acceptance"
+  },
+  "ZZUAE-Cyclone": {
+    "pass": true,
+    "guest_frames": 120,
+    "drawn_frames": 60,
+    "skipped_frames": 60,
+    "audio": "off",
+    "coverage": "synthetic ROM/disk bounded PAL A500 lifecycle at 800 MHz KEEP; not listening or real-game acceptance"
+  }
+}

@@ -1,21 +1,25 @@
-# ZZUAE 0.6.3 Beta
+# ZZUAE 0.6.4 Beta
 
-Application/launcher and updated players: **0.6.3-dev**. AmiPkg: **0.6.3-dev**.
+Application/launcher and players: **0.6.4-dev**. AmiPkg: **0.6.4-dev**.
 
-- Sound off at 25/30 FPS no longer slows guest execution in the normal,
-  accelerated and FPU players. Display frames are selected at the chosen rate.
-- PAL/NTSC timing, audio output choices and sound-on scheduling are preserved.
-- Interpreter remains the default. FPU/JIT remain experimental; Cyclone retains
-  its recorded build and stock-clock restriction. No new CPU/FPU speedup is claimed.
+- Promote model-specific 2/4/8 MiB Fast RAM and the A1200 read-only USB SD path.
+- Add DF0/DF1 insertion/ejection in Amiga+Esc with retained write policies.
+- Include the paired FPU and experimental Cyclone players; Cyclone now uses
+  calibrated stock/800 MHz timing. Interpreter remains the default.
+- Add the experimental image-backed PCMCIA CF option on A600/A1200.
+- Retain the tested ARM payloads. Diagnostic audio tracing and speculative USB
+  caching are excluded from production.
 
-Install to a writable destination. Existing settings and saves are preserved.
-MUI and Picasso96 are required; AHI is optional for Paula output. The optional
-clock service is separate. Installation does not change firmware or clock speed.
+[Model/RAM setup](validation/model-memory/README.md) ·
+[Disk swapping and PCMCIA setup](validation/storage-compatibility/README.md) ·
+[Promotion identities and checks](validation/production-064/README.md).
 
-[Validation](validation/cadence-integration/README.md) includes matched synthetic
-runs and real-disk window/fullscreen pause/resume and clean exits at 800 MHz.
-These checks do not establish subjective audio quality or full game completion.
-Heavy-game audio gaps and full 80-bit FPU accuracy remain unresolved.
+Fast RAM requires a supported interpreter with FPU off. Physical USB is read-only;
+PCMCIA images require guest drivers. Full 68882 extended precision, broad physical
+controller coverage and listening acceptance remain unfinished. Startup audio
+gaps remain; this release does not claim an audio or FPS improvement.
 
-Every installer and component LHA includes readme.txt from the main README,
-about.txt, licence.txt and the component licence notices.
+MUI and Picasso96 are required. AHI is optional for Paula output. Choose a writable
+installation directory; settings, ROMs, games and saves are preserved. Firmware
+and clock settings are not changed by installation. Every archive includes
+readme.txt, about.txt, licence.txt and component notices.

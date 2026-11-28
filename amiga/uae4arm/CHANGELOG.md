@@ -1,7 +1,7 @@
 # ZZUAE changelog
 
-The current release is 0.6.3 Beta, with application build 0.6.3-dev and tag
-v0.6.3-beta. Retained player identities are recorded separately in
+The current release is 0.6.4 Beta, with application build 0.6.4-dev and tag
+v0.6.4-beta. Retained player identities are recorded separately in
 [release inputs](../../docs/installer-refresh-inputs.json).
 The first package used 0.5.0-dev and tag v0.5.0-beta.
 Earlier entries describe local development builds.
@@ -9,7 +9,17 @@ The product version is maintained in `version.h` and shared by the launcher,
 player and build manifests. Artifact hashes distinguish rebuilds of the same
 development version. Core/transport protocol identifiers remain independent.
 
-## Unreleased validation extension
+## 0.6.4 Beta
+
+- Model-specific 2/4/8 MiB Fast RAM and A1200 read-only USB SD support.
+- DF0/DF1 session swapping and experimental image-backed PCMCIA on A600/A1200.
+- Version-matched compatible, accelerated, FPU and Cyclone hosts with the exact
+  accepted ARM payloads. Cyclone includes calibrated stock/800 MHz timing.
+- Interpreter remains default. Diagnostic audio tracing, speculative USB caching
+  and unproven Core0 offloading are excluded.
+- [Setup, remaining limits and installation checks](../../docs/release-notes.md).
+
+## Validation preceding 0.6.4
 
 - Record JIT/Cyclone self-modifying-code and FPU arithmetic/rounding checks,
   plus four physical Banshee/Alien Syndrome startup/intro runs. Retain the

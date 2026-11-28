@@ -1,27 +1,25 @@
 {
-  "package_version": "0.6.3-dev",
-  "application_version": "0.6.3-dev",
-  "base_installer_sha256": "8d288de798250c3ba19c79d89452d4ddb2e6370bc52a30b8106a9681f041b0fc",
+  "package_version": "0.6.4-dev",
+  "application_version": "0.6.4-dev",
+  "base_installer_sha256": "f61926688485a7c27078210543b9b28b0c5d92cad3ee7e12dfec949dbc2731be",
   "replacements": {
     "zzuae": {
-      "ZZUAE/ZZUAE": "4debfe7c88073f3835e119251283bfc824d26987fc3bc40c3ae632640aba864b",
-      "ZZUAE/ZZUAE-Player": "e02952dd7131e8e0c4e1599708e36246ca51880cb26e9059545b00cedf1ea1a0",
-      "ZZUAE/ZZUAE-JIT": "10d6c9c3dc0f06e4c4728d8848437d9f6cc4e1706800613ace75cbc7ad38f948",
-      "ZZUAE/ZZUAE-FPU": "e9b6f9ad3f818dd995c451ffb91e0ba9d1c8b7e17e5eb299aeb6cf108b087b66",
-      "ZZUAE/README.md": "be875498b2c2a003924de0272390e0d3be6d1c9865287ddda3764b0c85af4997",
-      "ZZUAE/CHANGELOG.md": "6669bbbae1f34e3f574387849a9ec885265b131a182b52556227551a4886022a",
-      "ZZUAE/Release-notes.md": "3a9e0c2190bc741ecd0086ed84840f2c4c7d125f615da8d1b3b8ebf53c76e682",
-      "ZZUAE/ReadMe.txt": "be875498b2c2a003924de0272390e0d3be6d1c9865287ddda3764b0c85af4997",
-      "ZZUAE/licence.txt": "0204b6796d5ab6ff7e9331dd6e27c34f427d60adfb28977ade360b4beb4d9242",
-      "ZZUAE/about.txt": "0a887c199d6b5111139baaf9f13814ba213983e11460c91b4313b08dad7b15d5"
+      "ZZUAE/ZZUAE": "1f7f9c6329274a8947e6e810bbb89ca64ef83f448562c86fce06bda83bf42437",
+      "ZZUAE/ZZUAE-Player": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688",
+      "ZZUAE/ZZUAE-JIT": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+      "ZZUAE/ZZUAE-FPU": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
+      "ZZUAE/ZZUAE-Cyclone": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9",
+      "ZZUAE/README.md": "0b36548ebdf9e0e49593d9efd76ee6ab3376e91b20f931717cb9b9f79997301c",
+      "ZZUAE/ReadMe.txt": "0b36548ebdf9e0e49593d9efd76ee6ab3376e91b20f931717cb9b9f79997301c",
+      "ZZUAE/CHANGELOG.md": "a681c62fa373c3382369e4d4199cd196a052db84b6e010fa60e93e52a2b17d08",
+      "ZZUAE/Release-notes.md": "9b4f7c56636720825014be27ff22c6138ad114ddd09e5fa6c5f443eabcb60464",
+      "ZZUAE/Production-builds.json": "0c6f9cf3b9fc9e17cb00bc53907dc37888b56c1221bd2482d2ae45674864479c"
     }
   },
-  "player_policy": "Normal, accelerated and FPU cadence integrated; Cyclone retained.",
-  "launcher_sha256": "4debfe7c88073f3835e119251283bfc824d26987fc3bc40c3ae632640aba864b",
-  "release_tag": "v0.6.3-beta",
+  "player_policy": "Four version-matched hosts; exact accepted ARM payloads retained. Reference reproduction verified for every host. Diagnostic audio/cache builds excluded.",
+  "launcher_sha256": "1f7f9c6329274a8947e6e810bbb89ca64ef83f448562c86fce06bda83bf42437",
+  "release_tag": "v0.6.4-beta",
   "launcher_member": "ZZUAE/ZZUAE",
   "readme_member": "ZZUAE/README.md",
-  "retained_players": {
-    "ZZUAE/ZZUAE-Cyclone": "ab21fb92e20968a2cee79390914bec49bd36d901d85ff68423e0792869ad1afd"
-  }
+  "retained_players": {}
 }

@@ -1,6 +1,6 @@
 # ZZUAE remaining work
 
-Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
+Current release: **0.6.4 Beta**. [Release notes](release-notes.md).
 
 ## Active work
 
@@ -10,7 +10,7 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
   runs reach gameplay with identical final guest pixels and clean exits, but
   retain audio gaps. [Results](validation/session-storage/README.md).
   A new Cyclone candidate passes a writable disk-swap run at 800 MHz; the
-  published Cyclone binary retains its stock-clock restriction.
+  0.6.4 Cyclone player includes calibrated stock/800 MHz timing.
 - Continue general audio continuity and Paula/AHI listening checks. Heavy scenes
   may miss audio deadlines; clean exit or sample accounting is not listening approval.
   AGS phase diagnostics locate most gaps in boot/music startup, with subsequent
@@ -26,13 +26,13 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
   one late event per run. Measure their duration and obtain listening acceptance
   before selecting a buffering change; aggregate counts alone are insufficient.
   [Gap classification](validation/extended-compatibility/ags-gap-signal/README.md).
-- Finish broader multi-disk-game checks and promote paired session-menu players.
+- Finish broader multi-disk-game checks. Paired session-menu players are included in 0.6.4.
   Compatible, FPU and Cyclone candidates pass guest writes, swaps, reinsertion
-  and filesystem checks. Public 0.6.3 does not contain them.
-- Complete wider PCMCIA CF image/guest-driver validation and package the paired
-  launcher/player. The experimental adapter passes native, ARM and physical
+  and filesystem checks. Earlier 0.6.3 did not contain them.
+- Complete wider PCMCIA CF image/guest-driver validation with the paired
+  launcher/player included in 0.6.4. The experimental adapter passes native, ARM and physical
   A600/A1200 FAT file read/write checks. [Evidence and setup](validation/storage-compatibility/README.md).
-- Package the model-memory candidate and broaden A1200 physical USB gameplay/controller checks.
+- Broaden A1200 physical USB gameplay/controller checks.
   After reboot, AGS Classic ECS boots from USBSD:2 with zero storage errors or
   writes. The launcher now allows the 68020 interpreter/FPU-off/read-only path.
   [USB results](validation/ags-a1200-usb/README.md). Fast RAM autoconfig now passes
