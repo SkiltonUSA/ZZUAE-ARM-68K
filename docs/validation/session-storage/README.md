@@ -1,8 +1,9 @@
 # In-session disk-change candidate
 
 The published release remains **0.6.3 Beta**. These isolated compatible-68000 and
-accelerated-player candidates add DF0/DF1 controls to **Amiga+Esc**. Installed
-production players and interpreter defaults are unchanged. Subsequent paired
+accelerated-player candidates add DF0/DF1 controls to **Amiga+Esc**. Interpreter
+defaults are unchanged. Later installation is recorded in the
+[model-memory report](../model-memory/README.md); the public 0.6.3 package is unchanged. Subsequent paired
 FPU/Cyclone integration and writable-image checks are recorded in the
 [storage compatibility follow-up](../storage-compatibility/README.md).
 
@@ -45,8 +46,10 @@ The new guest self-modifying-code fixture also passes with the accelerated
 interpreter and JIT: it warms a routine with 1,024 calls, patches its immediate
 byte, then replaces its instruction word. It checks all three results without a
 host-side flush. Cyclone's existing MOVEM relocation/exception regression passes
-in the ARM instruction model; physical Cyclone testing was not performed at
-800 MHz because that player retains its stock-clock restriction.
+in the ARM instruction model. Physical Cyclone testing was not performed in
+this initial pass because the retained player required the stock clock. The
+[paired successor](../storage-compatibility/README.md) subsequently passed
+physical disk-swap checks at 800 MHz; the published binary still has the restriction.
 
 The released 0.6.3 FPU payload also passes A1200 interpreter/JIT arithmetic,
 square-root, rounding, extended-format storage and VFP-state restoration tests.

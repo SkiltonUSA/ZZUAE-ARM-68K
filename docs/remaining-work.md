@@ -34,7 +34,10 @@ with the interpreter and 638 with JIT. Gameplay/listening acceptance remains
 open. A later USB inventory probe stalled despite Ctrl-C. Reboot cleared it. With the AGS card installed, USBSD:2 now opens and reads
 normally. A1200 68020 interpreter tests produce audio through Paula and AHI,
 with delivery gaps still present. A600/68020/Fast8 also reaches the selector
-and produces audio. The A600 compatible-core run remains on
+and produces audio. Longer A600 runs complete 6,000 frames through both
+Paula and AHI with zero storage errors; gaps and listening acceptance remain
+open. [Sustained checks](validation/extended-compatibility/ags-sustained/README.md).
+The A600 compatible-core run remains on
 the AGS launcher text screen and produces silence; its low gap count is not
 an audio improvement. [Results and scope](validation/extended-compatibility/README.md).
 

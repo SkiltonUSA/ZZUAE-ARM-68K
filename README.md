@@ -130,6 +130,9 @@ and A1200 audio through both Paula and AHI, but delivery gaps remain. A 25 FPS d
 reported gaps from 227 to 192 in one A1200/Paula control, without eliminating
 them. A low gap count from a silent boot is excluded from music comparisons.
 [Current AGS checks](docs/validation/extended-compatibility/ags-followup/README.md).
+Longer A600/68020/Fast8 checks complete 6,000 frames with 32 reported Paula gaps
+and 43 AHI gaps, zero disk errors and clean shutdown. Listening remains pending.
+[Sustained selector checks](docs/validation/extended-compatibility/ags-sustained/README.md).
 
 ## A1200 development research
 

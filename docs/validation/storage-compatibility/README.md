@@ -1,7 +1,8 @@
 # Storage compatibility candidates
 
-These are isolated development builds. Installed and published **0.6.3 Beta**
-players are unchanged. Interpreter remains the default. Tests used the physical
+These results record isolated development builds; the published **0.6.3 Beta**
+package is unchanged. A later [model-memory candidate](../model-memory/README.md)
+is installed for continued testing. Interpreter remains the default. Tests used the physical
 Amiga at **800 MHz KEEP**, without a listener or hands-on controller operator.
 No speed gain or listening approval is claimed.
 
@@ -74,17 +75,18 @@ journal. Do not mount the image writable on both host and guest at once.
 
 This is an image-backed CF adapter: no SRAM/network cards, hot insertion,
 simultaneous IDE-plus-PCMCIA images, or physical USB pass-through is promised.
-The candidate launcher is not installed over the released player.
+This report does not promote the PCMCIA package. The later model-memory
+installation is recorded separately with its exact build identities.
 
 ## Remaining physical checks
 
-A read-only scan of USB units 0–7 found no usable RDB card. A diagnostic
-repeat after the user confirmed the card was connected shows `OpenDevice`
-failing on every unit. `usbscsi.device` 4.5 is resident, but Poseidon enumerates
-only the gamepad and internal LCD, not a card reader. This is a host USB
-detection limitation, before guest emulation starts. No A1200 physical
-SD-card pass or write is claimed. Paula/AHI listening and hands-on USB-controller
-checks await an operator. Full 68882 extended-precision arithmetic remains
+The initial USB inventory failed to find a usable card. That result was
+superseded after reboot and reinsertion: USBSD:2 opens normally, contains an RDB,
+and passes read-only AGS boot on the A600/A1200 68020 interpreter with Fast RAM.
+[Installed-card results](../extended-compatibility/ags-followup/README.md).
+Physical USB writes remain disabled; the PCMCIA write checks above use images.
+Broader multi-disk gameplay, Paula/AHI listening and hands-on USB-controller
+checks remain open. Full 68882 extended-precision arithmetic remains
 unimplemented; current FPU arithmetic is double-backed.
 
 ## Reproduction and evidence

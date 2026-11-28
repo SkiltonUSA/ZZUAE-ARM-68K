@@ -1,0 +1,94 @@
+[
+  {
+    "name": "ags-a600-020-paula-6000",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT 68ef06cc RUN \"\" 6000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick205.rom MODEL A600 RAM FAST8 ENGINE INTERPRETER020 FPS 50 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\n6312fd3b16975f42ffe876fa4600a480  SD032G:Emulator/ZZUAE/ZZUAE-JIT",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 6000-frame PAL USB boot/selector, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 32
+    },
+    "storage": {
+      "reads": 836,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 1616522,
+      "rate": 22030,
+      "backend": 1
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 5137,
+      "elapsed_us": 120694886,
+      "p96_us": 36607086,
+      "copy_wait_us": 16821864,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "bf860c73930dc4b3a8b65dc5c2b430db4006123c24d1beb3416468f9346f58fb",
+    "audio_generation_verified": true
+  },
+  {
+    "name": "ags-a600-020-ahi-6000",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT 8d91bdd6 RUN \"\" 6000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick205.rom MODEL A600 RAM FAST8 ENGINE INTERPRETER020 FPS 50 VIDEO PAL LIVE AUDIO AHI RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\n6312fd3b16975f42ffe876fa4600a480  SD032G:Emulator/ZZUAE/ZZUAE-JIT",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 6000-frame PAL USB boot/selector, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 2649088,
+      "submitted": 2649088,
+      "completed": 2649088,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 43
+    },
+    "storage": {
+      "reads": 836,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 1617652,
+      "rate": 22050,
+      "backend": 2
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 5139,
+      "elapsed_us": 121012432,
+      "p96_us": 36031873,
+      "copy_wait_us": 16777844,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "28e77d4f0c0190bdc1e232d86a15b21451e3961da0f72915a5e15f1258b5629c",
+    "audio_generation_verified": true
+  }
+]

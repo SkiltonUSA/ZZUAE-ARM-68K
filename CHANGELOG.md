@@ -2,6 +2,12 @@
 
 ## Unreleased development
 
+- Extend installed A600/68020 AGS selector checks to 6,000 frames through Paula
+  and AHI; record complete audio delivery and clean exits without claiming
+  listening acceptance. Reconcile older storage reports with the installed
+  candidate and successful USB-card checks.
+  [Results](docs/validation/extended-compatibility/ags-sustained/README.md).
+
 - Recheck the installed AGS USB card after reboot: valid RDB, successful reads,
   and bounded Paula/AHI lifecycle checks. Record silent boots separately from
   music playback; retain the interpreter default and the open audio-gap issue.
