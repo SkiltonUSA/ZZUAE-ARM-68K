@@ -17,6 +17,9 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
   sampled selector intervals of about 65 seconds (A600) and 80 seconds (A1200)
   without new gaps. Startup and gameplay coverage remain open.
   [Phase evidence](validation/extended-compatibility/ags-audio-phases/README.md).
+  The optional USB read-cache experiment reduces I/O cost, but the final matched
+  pair has identical gap counts. It is not a promoted audio fix.
+  [USB experiment](validation/extended-compatibility/ags-usb-cache/README.md).
 - Finish broader multi-disk-game checks and promote paired session-menu players.
   Compatible, FPU and Cyclone candidates pass guest writes, swaps, reinsertion
   and filesystem checks. Public 0.6.3 does not contain them.

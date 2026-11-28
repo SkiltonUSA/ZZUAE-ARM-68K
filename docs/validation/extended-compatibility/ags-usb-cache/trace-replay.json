@@ -1,0 +1,98 @@
+{
+  "reads": 836,
+  "total_read_us": 1888290,
+  "max_read_us": 11633,
+  "sizes": {
+    "512": 280,
+    "2048": 13,
+    "1024": 387,
+    "3072": 2,
+    "16384": 38,
+    "8192": 13,
+    "7168": 2,
+    "12800": 1,
+    "1536": 20,
+    "10752": 1,
+    "12288": 2,
+    "5632": 4,
+    "2560": 23,
+    "4096": 8,
+    "4608": 6,
+    "5120": 4,
+    "14848": 2,
+    "6656": 6,
+    "3584": 10,
+    "11264": 3,
+    "13312": 2,
+    "6144": 3,
+    "10240": 2,
+    "8704": 2,
+    "11776": 1,
+    "9728": 1
+  },
+  "exact_duplicate_requests": 154,
+  "bins": {
+    "0": {
+      "count": 199,
+      "elapsed_us": 358351
+    },
+    "5": {
+      "count": 170,
+      "elapsed_us": 337443
+    },
+    "10": {
+      "count": 133,
+      "elapsed_us": 300013
+    },
+    "15": {
+      "count": 52,
+      "elapsed_us": 98492
+    },
+    "20": {
+      "count": 31,
+      "elapsed_us": 71217
+    },
+    "25": {
+      "count": 29,
+      "elapsed_us": 60324
+    },
+    "30": {
+      "count": 18,
+      "elapsed_us": 48996
+    },
+    "35": {
+      "count": 40,
+      "elapsed_us": 124149
+    },
+    "40": {
+      "count": 55,
+      "elapsed_us": 118827
+    },
+    "45": {
+      "count": 106,
+      "elapsed_us": 360780
+    },
+    "50": {
+      "count": 3,
+      "elapsed_us": 9698
+    }
+  },
+  "1_forward_windows": {
+    "predicted_hits": 447,
+    "predicted_reads": 389,
+    "predicted_bytes": 6373376,
+    "scope": "Offline trace replay, not measured performance"
+  },
+  "4_forward_windows": {
+    "predicted_hits": 483,
+    "predicted_reads": 353,
+    "predicted_bytes": 5783552,
+    "scope": "Offline trace replay, not measured performance"
+  },
+  "8_forward_windows": {
+    "predicted_hits": 521,
+    "predicted_reads": 315,
+    "predicted_bytes": 5160960,
+    "scope": "Offline trace replay, not measured performance"
+  }
+}

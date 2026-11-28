@@ -1,0 +1,23 @@
+{
+  "version": "0.6.3-dev",
+  "diagnostic_only": true,
+  "storage_trace": true,
+  "usb_read_cache": true,
+  "reference_reproduced": true,
+  "arm_payload_unchanged": true,
+  "base": ".context/uae-model-ram/r2-020",
+  "base_manifest_sha256": "69afceeb895080021a77207afbb5b30be7d50a503de8419f1caed73dbdeadd4b",
+  "reference_sha256": "e1aab3fd28e69ebd51d4e255c8bf2c9036cca523ef2ed5759dcf6f119fd48a36",
+  "diagnostic_sha256": "bfecbfbb5c860d4f0cf74e3954e046dd477494c9824926bff1e8a7e520625028",
+  "arm_elf_sha256": "a7811915a8f86a26294a842345180c38422b1851e2b6a36c04cfb2bdef2a16aa",
+  "sources": {
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/audio_host.c": "47d7f285d9b370069044d028795e669555df649f4b6389d342474006177b53dc",
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/live_host.h": "46020ae71aeafa4cf9e983cbe353ecdb9d573bd4c6582484db90a79fa85679b7",
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/storage_host.h": "0dd27002e25f82fdc3b4f7a06885dbaca33725c4f730f0e4f73a2e06980c36ca",
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/storage_trace.h": "1ca686ff26c03e8fb503c80dfd56c040510971cee53b1e786918cefff9a27d82",
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/usb_read_cache.h": "371915421b868ab23a264baae37401fccd4db67663fe5c825f73a129b6b36d61",
+    ".context/ZZUAE-ARM-68K/scripts/build_audio_diagnostic.py": "8a5be6aff19af94a07554440d640acdd7e26d025c06992b8d90f0842423c2d22",
+    ".context/uae-usb-startup/candidate/host.c": "285ed5d70bc1841d2c28e909d77370b474d1a3cd392deb0895b3449f0cfb4eae",
+    ".context/uae-usb-startup/candidate/zz_payload.h": "8d54aa7a049e9a05fafa46744b1d6fdb0c64c6efc9c3b24e21604954c4a0eb3c"
+  }
+}

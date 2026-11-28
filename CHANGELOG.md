@@ -2,6 +2,11 @@
 
 ## Unreleased development
 
+- Add opt-in bounded USB read tracing and a diagnostic-only read cache. Native
+  byte/bounds/error tests and four physical AGS comparisons pass; read-service
+  time falls 18–20%, but the final pair has identical audio-gap counts.
+  Keep the production path unchanged. [Results and limits](docs/validation/extended-compatibility/ags-usb-cache/README.md).
+
 - Extend optional host audio diagnostics with non-silent PCM and display-deferral
   counts. Add a recorded-build verifier and interval analyser. Normal player
   output is byte-identical; the diagnostic retains its ARM payload.

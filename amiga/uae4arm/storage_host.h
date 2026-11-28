@@ -2,7 +2,19 @@
 #include "storage_file.h"
 #include "usb_disk.h"
 #include "storage_reply.h"
+#ifdef ZZUAE_STORAGE_DIAGNOSTIC
+#include "storage_trace.h"
+#endif
 static struct zu_usb_disk us_usb;
+#ifdef ZZUAE_USB_READ_CACHE
+#include "usb_read_cache.h"
+static struct zu_read_cache us_cache;
+static int us_cache_read_disk(void *context,uint64_t offset,void *data,unsigned bytes){
+ struct zu_usb_disk *disk=context;
+ if(zu_usb_read(disk,offset,data,bytes))return 1;
+ return disk->io->io_Error?-1:0;
+}
+#endif
 struct us_host_file {char path[512];unsigned size;BPTR lock;char lockpath[1024];};
 static struct us_host_file us_files[3];
 static unsigned us_last,us_reads,us_writes,us_errors;
@@ -16,6 +28,9 @@ static int us_prepare_file(struct us_host_file *f,unsigned unit,const char*path,
  if(unit==2&&!strncmp(path,"USBSD:",6)){
   if(writable){puts("ERROR Physical USB SD is read only; select Read only.");return 0;}
   if(!zu_usb_open(&us_usb,path))return 0;
+#ifdef ZZUAE_USB_READ_CACHE
+  zu_cache_init(&us_cache);
+#endif
   f->size=(unsigned)us_usb.bytes;return 1;
  }
  /* Open an exclusive session marker. A stale marker is reusable after crash. */
@@ -64,8 +79,20 @@ static int us_host_service(){
  int ok=raw ? us_bounds64(us_usb.bytes,offset,n) : (!high&&unit<3&&us_files[unit].size&&us_bounds(us_files[unit].size,off,n));
  static unsigned char data[US_CAPACITY];
  if(ok&&op==US_READ){
+  const unsigned char *read_data=data;
+#ifdef ZZUAE_STORAGE_DIAGNOSTIC
+  unsigned started=us();
+#endif
+#ifdef ZZUAE_USB_READ_CACHE
+  if(raw){read_data=zu_cache_read(&us_cache,&us_usb,us_usb.bytes,offset,n,us_cache_read_disk);ok=read_data!=NULL;}
+  else ok=us_file_read(us_files[unit].path,us_files[unit].size,off,data,n);
+#else
   ok=raw?zu_usb_read(&us_usb,offset,data,n):us_file_read(us_files[unit].path,us_files[unit].size,off,data,n);
-  if(ok){CopyMem(data,(APTR)(shared+US_DATA),n);syncio->push(shared+US_DATA,n,NULL);us_reads++;}
+#endif
+#ifdef ZZUAE_STORAGE_DIAGNOSTIC
+  if(raw)us_trace_read(offset,n,started-live_started,us()-started,ok);
+#endif
+  if(ok){CopyMem((APTR)read_data,(APTR)(shared+US_DATA),n);syncio->push(shared+US_DATA,n,NULL);us_reads++;}
  }else if(ok&&op==US_WRITE&&persistent_mode&&!raw){
   syncio->pull(shared+US_DATA,n,NULL);CopyMem((APTR)(shared+US_DATA),data,n);
   ok=us_file_write(us_files[unit].path,us_files[unit].size,off,data,n);if(ok)us_writes++;
@@ -75,8 +102,14 @@ static int us_host_service(){
  return ok;
 }
 static void us_host_close(){
+#ifdef ZZUAE_USB_READ_CACHE
+ if(us_usb.opened)printf("USB_CACHE hits=%u misses=%u physical_reads=%u fetched_bytes=%u\n",us_cache.hits,us_cache.misses,us_cache.reads,us_cache.fetched);
+#endif
  zu_usb_close(&us_usb);
  for(unsigned i=0;i<3;i++)us_close_file(&us_files[i]);
+#ifdef ZZUAE_STORAGE_DIAGNOSTIC
+ us_trace_dump();
+#endif
  printf("STORAGE reads=%u writes=%u errors=%u\n",us_reads,us_writes,us_errors);
 }
 

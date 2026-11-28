@@ -137,6 +137,9 @@ and 43 AHI gaps, zero disk errors and clean shutdown. Listening remains pending.
 locate most gap events during boot/music startup. Later sampled selector playback
 has no additional gaps for about 65 seconds on A600 and 80 seconds on A1200;
 this is not listening acceptance.
+A [USB cache experiment](docs/validation/extended-compatibility/ags-usb-cache/README.md)
+reduces read-service cost but shows no repeatable audio improvement; it remains
+disabled in normal builds.
 
 ## A1200 development research
 
