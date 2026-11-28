@@ -1,0 +1,11 @@
+VERIFIED SD032G:Dev/ZZExt/USBKnown 15084
+[OK]
+USBSD:2 read-only open/capacity/RDB starting
+OpenDevice usbscsi.device unit=2
+OpenDevice succeeded
+SCSI command=25 bytes=8 starting
+SCSI completion/abort wait
+SCSI request returned
+SCSI result io=45 status=1 actual=0 expected=8 sense=02/3a/00
+USBSD:2 RDB=unavailable
+USBSD:2 closed

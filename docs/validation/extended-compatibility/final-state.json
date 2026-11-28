@@ -1,0 +1,7 @@
+{
+  "core1_idle": true,
+  "inventory_tasks_absent": true,
+  "clock": "[OK]\nCLOCK_HOST command=0 elapsed_us=74 (includes 20ms polling)\nCLOCK_SESSION error=0 target_div=48 temp=59.9 C ctrl=00030008 cfg=000fa240 cpu=1f000200 nonce=800171117 fault=0 core1_idle=1\nCLOCK_KEEP held=1",
+  "usb_medium_present": false,
+  "installed_players_changed": false
+}

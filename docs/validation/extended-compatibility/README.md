@@ -45,3 +45,12 @@ and Poseidon was not reset. Future inventory must start with the known AGS unit
 and flush a diagnostic before each open/read. This failure does not establish
 that the previously validated A600/A1200 AGS path is broken, nor does it count
 as a successful new multi-disk/PCMCIA/USB-controller check.
+
+### Reboot follow-up
+
+The user rebooted. The bridge returned, the old inventory process was absent,
+Core1 was idle and 800 MHz KEEP remained active. A narrowed read-only probe of
+USBSD:2 opened and closed normally, but READ CAPACITY returned sense
+02/3A/00 (medium not present), with zero data bytes. No AGS run was attempted on
+that result. [Known-unit diagnostic](usb-known-unit.log). The reader/card needs
+checking before further physical USB gameplay tests; no other units were probed.

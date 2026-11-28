@@ -17,6 +17,9 @@ development version. Core/transport protocol identifiers remain independent.
   matched Banshee sequence. Stop further hardware work after a USB inventory
   probe fails to return. No installed player or package changes.
   [Results and limitations](../../docs/validation/extended-compatibility/README.md).
+- Reboot clears the stalled inventory. A known-unit-only USBSD:2 probe opens
+  and closes normally but returns medium-not-present; further AGS tests await
+  readable media. No other USB units are scanned.
 
 ## 0.6.3 Beta
 
