@@ -346,11 +346,15 @@ int ua_audio_host_close(void){
 #ifdef ZZUAE_AUDIO_DIAGNOSTIC
 /* Main task only, outside the real-time worker and short critical section. */
 void ua_audio_host_report(void){
- ULONG gaps,submitted,completed,queued,inflight;
+ ULONG gaps,submitted,completed,queued,inflight,nonzero,deferred;
  if(!audio_opened)return;
  Forbid();gaps=audio_gaps;submitted=audio_submitted;completed=audio_completed;
  queued=audio_write-audio_read;inflight=audio_inflight;Permit();
- printf("AUDIO_PROGRESS submitted=%u completed=%u gaps=%u queued=%u inflight=%u\n",
-        submitted,completed,gaps,queued,inflight);
+ /* Diagnostic only: read cumulative ARM counters from the main task, never
+  * from the audio worker or inside its short scheduling critical section. */
+ syncio->pull(shared+UA_NONZERO,8,NULL);
+ nonzero=ad_get(shared,UA_NONZERO);deferred=ad_get(shared,UA_DEFERRED);
+ printf("AUDIO_PROGRESS submitted=%u completed=%u gaps=%u queued=%u inflight=%u nonzero_frames=%u deferred=%u\n",
+        submitted,completed,gaps,queued,inflight,nonzero,deferred);
 }
 #endif

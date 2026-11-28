@@ -13,6 +13,10 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
   published Cyclone binary retains its stock-clock restriction.
 - Continue general audio continuity and Paula/AHI listening checks. Heavy scenes
   may miss audio deadlines; clean exit or sample accounting is not listening approval.
+  AGS phase diagnostics locate most gaps in boot/music startup, with subsequent
+  sampled selector intervals of about 65 seconds (A600) and 80 seconds (A1200)
+  without new gaps. Startup and gameplay coverage remain open.
+  [Phase evidence](validation/extended-compatibility/ags-audio-phases/README.md).
 - Finish broader multi-disk-game checks and promote paired session-menu players.
   Compatible, FPU and Cyclone candidates pass guest writes, swaps, reinsertion
   and filesystem checks. Public 0.6.3 does not contain them.

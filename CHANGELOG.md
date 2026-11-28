@@ -2,6 +2,14 @@
 
 ## Unreleased development
 
+- Extend optional host audio diagnostics with non-silent PCM and display-deferral
+  counts. Add a recorded-build verifier and interval analyser. Normal player
+  output is byte-identical; the diagnostic retains its ARM payload.
+- Separate AGS startup gaps from sampled selector playback: A600/A1200 traces
+  show long intervals without new gaps after the initial transition. Listening
+  and gameplay acceptance remain open; no production audio algorithm changes.
+  [Evidence](docs/validation/extended-compatibility/ags-audio-phases/README.md).
+
 - Extend installed A600/68020 AGS selector checks to 6,000 frames through Paula
   and AHI; record complete audio delivery and clean exits without claiming
   listening acceptance. Reconcile older storage reports with the installed

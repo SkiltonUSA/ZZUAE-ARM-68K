@@ -1,0 +1,98 @@
+STARTUP Preparing ZZ9000...
+OWNED amiga=50000040 arm_candidate=101f0040 size=75497472 nonce=4f7f649d
+BOOTSTRAP amiga=4060c700 arm=007fc700 (P96 allocated/locked)
+MAP status=4d415031 SCTLR=08c50878 MIDR=413fc090 MPIDR=80000001
+MAPPING PASS (eight nonce-derived words)
+ARM ready=41524d31 SCTLR=08c5187d MIDR=413fc090 MPIDR=80000001
+UAE MACHINE DIAGNOSTIC; private inner WB/WA; MMU/I/D ON; shared and outer NC
+TIMER estimated_hz=399998761 calibration_us=2002702
+STARTUP ARM timer: 400 ticks/us
+STORAGE USB SD sectors=62333952 read only
+STARTUP Loading Kickstart and DF0...
+STARTUP Picture shift: 0 lines up
+STARTUP Kickstart 37.350 verified
+MEDIA df0= target_frames=6000 input=0 volatile_write=0
+STARTUP Window: 640x480 (4:3)
+STARTUP Direct bitmap: 32 bits per pixel
+STARTUP Guest audio clock; display limit 50 FPS
+STARTUP ZZScanlines requires low-resolution fullscreen; disabled for window/HiRes
+STARTUP Sound: Paula direct 8-bit, 22030 Hz stereo, 4-block prebuffer
+STARTUP Booting A600...
+STARTUP First frame ready
+PROGRESS frames=250 elapsed_us=8503972
+AUDIO_PROGRESS submitted=181248 completed=179200 gaps=2 queued=3 inflight=2048 nonzero_frames=0 deferred=168
+PROGRESS frames=500 elapsed_us=15376016
+AUDIO_PROGRESS submitted=332800 completed=330752 gaps=2 queued=2 inflight=2048 nonzero_frames=0 deferred=262
+PROGRESS frames=750 elapsed_us=22079071
+AUDIO_PROGRESS submitted=480256 completed=478208 gaps=5 queued=1 inflight=2048 nonzero_frames=0 deferred=344
+PROGRESS frames=1000 elapsed_us=27503314
+AUDIO_PROGRESS submitted=599040 completed=596992 gaps=5 queued=4 inflight=2048 nonzero_frames=0 deferred=369
+PROGRESS frames=1250 elapsed_us=34175214
+AUDIO_PROGRESS submitted=746496 completed=744448 gaps=5 queued=7 inflight=2048 nonzero_frames=0 deferred=468
+PROGRESS frames=1500 elapsed_us=40307987
+AUDIO_PROGRESS submitted=881664 completed=879616 gaps=5 queued=4 inflight=2048 nonzero_frames=0 deferred=509
+PROGRESS frames=1750 elapsed_us=53250430
+AUDIO_PROGRESS submitted=1155072 completed=1153024 gaps=29 queued=4 inflight=2048 nonzero_frames=136490 deferred=879
+PROGRESS frames=2000 elapsed_us=58142003
+AUDIO_PROGRESS submitted=1263616 completed=1261568 gaps=29 queued=6 inflight=2048 nonzero_frames=244443 deferred=879
+PROGRESS frames=2250 elapsed_us=63088077
+AUDIO_PROGRESS submitted=1372160 completed=1370112 gaps=29 queued=8 inflight=2048 nonzero_frames=353330 deferred=879
+PROGRESS frames=2500 elapsed_us=68010009
+AUDIO_PROGRESS submitted=1480704 completed=1478656 gaps=29 queued=8 inflight=2048 nonzero_frames=463053 deferred=879
+PROGRESS frames=2750 elapsed_us=72965642
+AUDIO_PROGRESS submitted=1590272 completed=1588224 gaps=29 queued=7 inflight=2048 nonzero_frames=572794 deferred=879
+PROGRESS frames=3000 elapsed_us=77979942
+AUDIO_PROGRESS submitted=1699840 completed=1697792 gaps=29 queued=8 inflight=2048 nonzero_frames=681411 deferred=879
+PROGRESS frames=3250 elapsed_us=82946980
+AUDIO_PROGRESS submitted=1809408 completed=1807360 gaps=29 queued=8 inflight=2048 nonzero_frames=791752 deferred=879
+PROGRESS frames=3500 elapsed_us=88023067
+AUDIO_PROGRESS submitted=1922048 completed=1920000 gaps=29 queued=7 inflight=2048 nonzero_frames=902109 deferred=879
+PROGRESS frames=3750 elapsed_us=92967094
+AUDIO_PROGRESS submitted=2030592 completed=2028544 gaps=29 queued=7 inflight=2048 nonzero_frames=1011439 deferred=879
+PROGRESS frames=4000 elapsed_us=97967238
+AUDIO_PROGRESS submitted=2140160 completed=2138112 gaps=29 queued=8 inflight=2048 nonzero_frames=1122008 deferred=879
+PROGRESS frames=4250 elapsed_us=102983036
+AUDIO_PROGRESS submitted=2250752 completed=2248704 gaps=29 queued=8 inflight=2048 nonzero_frames=1232569 deferred=879
+PROGRESS frames=4500 elapsed_us=108002554
+AUDIO_PROGRESS submitted=2361344 completed=2359296 gaps=29 queued=8 inflight=2048 nonzero_frames=1343139 deferred=879
+PROGRESS frames=4750 elapsed_us=113007077
+AUDIO_PROGRESS submitted=2471936 completed=2469888 gaps=29 queued=8 inflight=2048 nonzero_frames=1453719 deferred=879
+PROGRESS frames=5000 elapsed_us=117996665
+AUDIO_PROGRESS submitted=2581504 completed=2579456 gaps=29 queued=8 inflight=2048 nonzero_frames=1563280 deferred=879
+MEMORY startup_heap_peak=14331264 metadata_limit=1222976
+DRAW frames=5121 skipped=879
+BITPLANES neon_rows=1096942 scalar_rows=1
+PIXELS neon_rows=1310976 scalar_rows=0 simd_checks=5121 simd_errors=0
+BOOT elapsed_us=120441820 rendered_frames=6000
+JIT_PLAYER translated_sites=0 fallback_sites=0 engine=2
+UAE_MACHINE dispatches=42415797 cycles=852531199 hash=323406b5 pc=00f8115c frames=6000 ticks=838660194
+FAST_MEMORY configured=8388608 address=00200000 exec_total=8388576 verified=1
+MEMORY chip=2097152 slow=0 verified=1
+UAE_MACHINE PASS; execution and transport check; audible quality requires listening
+AUDIO_PACING deferred=879
+AUDIO_PCM nonzero_frames=1616522 rate=22030 backend=1
+AUDIO_TASK queued=2647040 submitted=2647040 completed=2647040 highwater=8 error=0 stopped=1 gaps=30
+EXIT epilogue=52455431 cache_echoes=0 rounds=0
+CACHE original=08c50878 running=08c5187d restored=08c50878
+MMU_RESTORE phase=3 register_mismatches=00000000 cpsr_control=1d3 expected=1d3 ttbr=105f4000 ccsidr=701fe019 witness_bad=0 mailbox_rounds=3
+REGISTER n=0 original=08c50878 restored=08c50878
+REGISTER n=1 original=00000000 restored=00000000
+REGISTER n=2 original=02000001 restored=02000001
+REGISTER n=3 original=00000000 restored=00000000
+REGISTER n=4 original=00000000 restored=00000000
+REGISTER n=5 original=00000001 restored=00000001
+REGISTER n=6 original=600f01d3 restored=600f01d3
+REGISTER n=7 original=00000006 restored=00000006
+REGISTER n=8 original=00000000 restored=00000000
+REGISTER n=9 original=00098aa4 restored=00098aa4
+REGISTER n=10 original=44e048e0 restored=44e048e0
+REGISTER n=11 original=00000000 restored=00000000
+REGISTER n=12 original=00000001 restored=00000001
+REGISTER n=13 original=72360000 restored=72360000
+MOUSE cleanup: handler removed; overflow=0
+STATUS drive=DF0 disk_on=0 disk_off=0 read_bursts=0
+STATUS drive=DF1 disk_on=0 disk_off=0 read_bursts=0
+LIVE direct=1 frames=5121 elapsed_us=120676550 p96_us=36502824 copy_wait_us=16504462 input_events=0 overflow=0 user_exit=0 failed=0
+STORAGE reads=836 writes=0 errors=0
+LAUNCHER exit=0; owned memory released
+PLAYER_RC=0

@@ -1,0 +1,741 @@
+[
+  {
+    "snapshots": [
+      {
+        "frames": 250,
+        "elapsed_us": 8503972,
+        "submitted": 181248,
+        "completed": 179200,
+        "gaps": 2,
+        "queued": 3,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 168
+      },
+      {
+        "frames": 500,
+        "elapsed_us": 15376016,
+        "submitted": 332800,
+        "completed": 330752,
+        "gaps": 2,
+        "queued": 2,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 262
+      },
+      {
+        "frames": 750,
+        "elapsed_us": 22079071,
+        "submitted": 480256,
+        "completed": 478208,
+        "gaps": 5,
+        "queued": 1,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 344
+      },
+      {
+        "frames": 1000,
+        "elapsed_us": 27503314,
+        "submitted": 599040,
+        "completed": 596992,
+        "gaps": 5,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 369
+      },
+      {
+        "frames": 1250,
+        "elapsed_us": 34175214,
+        "submitted": 746496,
+        "completed": 744448,
+        "gaps": 5,
+        "queued": 7,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 468
+      },
+      {
+        "frames": 1500,
+        "elapsed_us": 40307987,
+        "submitted": 881664,
+        "completed": 879616,
+        "gaps": 5,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 509
+      },
+      {
+        "frames": 1750,
+        "elapsed_us": 53250430,
+        "submitted": 1155072,
+        "completed": 1153024,
+        "gaps": 29,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 136490,
+        "deferred": 879
+      },
+      {
+        "frames": 2000,
+        "elapsed_us": 58142003,
+        "submitted": 1263616,
+        "completed": 1261568,
+        "gaps": 29,
+        "queued": 6,
+        "inflight": 2048,
+        "nonzero_frames": 244443,
+        "deferred": 879
+      },
+      {
+        "frames": 2250,
+        "elapsed_us": 63088077,
+        "submitted": 1372160,
+        "completed": 1370112,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 353330,
+        "deferred": 879
+      },
+      {
+        "frames": 2500,
+        "elapsed_us": 68010009,
+        "submitted": 1480704,
+        "completed": 1478656,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 463053,
+        "deferred": 879
+      },
+      {
+        "frames": 2750,
+        "elapsed_us": 72965642,
+        "submitted": 1590272,
+        "completed": 1588224,
+        "gaps": 29,
+        "queued": 7,
+        "inflight": 2048,
+        "nonzero_frames": 572794,
+        "deferred": 879
+      },
+      {
+        "frames": 3000,
+        "elapsed_us": 77979942,
+        "submitted": 1699840,
+        "completed": 1697792,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 681411,
+        "deferred": 879
+      },
+      {
+        "frames": 3250,
+        "elapsed_us": 82946980,
+        "submitted": 1809408,
+        "completed": 1807360,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 791752,
+        "deferred": 879
+      },
+      {
+        "frames": 3500,
+        "elapsed_us": 88023067,
+        "submitted": 1922048,
+        "completed": 1920000,
+        "gaps": 29,
+        "queued": 7,
+        "inflight": 2048,
+        "nonzero_frames": 902109,
+        "deferred": 879
+      },
+      {
+        "frames": 3750,
+        "elapsed_us": 92967094,
+        "submitted": 2030592,
+        "completed": 2028544,
+        "gaps": 29,
+        "queued": 7,
+        "inflight": 2048,
+        "nonzero_frames": 1011439,
+        "deferred": 879
+      },
+      {
+        "frames": 4000,
+        "elapsed_us": 97967238,
+        "submitted": 2140160,
+        "completed": 2138112,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 1122008,
+        "deferred": 879
+      },
+      {
+        "frames": 4250,
+        "elapsed_us": 102983036,
+        "submitted": 2250752,
+        "completed": 2248704,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 1232569,
+        "deferred": 879
+      },
+      {
+        "frames": 4500,
+        "elapsed_us": 108002554,
+        "submitted": 2361344,
+        "completed": 2359296,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 1343139,
+        "deferred": 879
+      },
+      {
+        "frames": 4750,
+        "elapsed_us": 113007077,
+        "submitted": 2471936,
+        "completed": 2469888,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 1453719,
+        "deferred": 879
+      },
+      {
+        "frames": 5000,
+        "elapsed_us": 117996665,
+        "submitted": 2581504,
+        "completed": 2579456,
+        "gaps": 29,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 1563280,
+        "deferred": 879
+      }
+    ],
+    "intervals": [
+      {
+        "start_us": 0,
+        "end_us": 8503972,
+        "gap_events": 2,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 8503972,
+        "end_us": 15376016,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 15376016,
+        "end_us": 22079071,
+        "gap_events": 3,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 22079071,
+        "end_us": 27503314,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 27503314,
+        "end_us": 34175214,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 34175214,
+        "end_us": 40307987,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 40307987,
+        "end_us": 53250430,
+        "gap_events": 24,
+        "nonzero_pcm_frames": 136490
+      },
+      {
+        "start_us": 53250430,
+        "end_us": 58142003,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 107953
+      },
+      {
+        "start_us": 58142003,
+        "end_us": 63088077,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 108887
+      },
+      {
+        "start_us": 63088077,
+        "end_us": 68010009,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109723
+      },
+      {
+        "start_us": 68010009,
+        "end_us": 72965642,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109741
+      },
+      {
+        "start_us": 72965642,
+        "end_us": 77979942,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 108617
+      },
+      {
+        "start_us": 77979942,
+        "end_us": 82946980,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110341
+      },
+      {
+        "start_us": 82946980,
+        "end_us": 88023067,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110357
+      },
+      {
+        "start_us": 88023067,
+        "end_us": 92967094,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109330
+      },
+      {
+        "start_us": 92967094,
+        "end_us": 97967238,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110569
+      },
+      {
+        "start_us": 97967238,
+        "end_us": 102983036,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110561
+      },
+      {
+        "start_us": 102983036,
+        "end_us": 108002554,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110570
+      },
+      {
+        "start_us": 108002554,
+        "end_us": 113007077,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110580
+      },
+      {
+        "start_us": 113007077,
+        "end_us": 117996665,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109561
+      }
+    ],
+    "first_nonzero_snapshot_us": 53250430,
+    "gaps_at_first_nonzero_snapshot": 29,
+    "gaps_after_first_nonzero_snapshot": 1,
+    "unsampled_tail_gaps": 1,
+    "final_audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 30
+    },
+    "scope": "Interval totals; neither exact gap timing nor audible-quality acceptance.",
+    "name": "a600-paula-phases"
+  },
+  {
+    "snapshots": [
+      {
+        "frames": 250,
+        "elapsed_us": 12836185,
+        "submitted": 219136,
+        "completed": 217088,
+        "gaps": 124,
+        "queued": 7,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 269
+      },
+      {
+        "frames": 500,
+        "elapsed_us": 19024176,
+        "submitted": 355328,
+        "completed": 353280,
+        "gaps": 124,
+        "queued": 6,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 320
+      },
+      {
+        "frames": 750,
+        "elapsed_us": 26508401,
+        "submitted": 509952,
+        "completed": 507904,
+        "gaps": 151,
+        "queued": 0,
+        "inflight": 2048,
+        "nonzero_frames": 0,
+        "deferred": 410
+      },
+      {
+        "frames": 1000,
+        "elapsed_us": 37047790,
+        "submitted": 695296,
+        "completed": 693248,
+        "gaps": 224,
+        "queued": 0,
+        "inflight": 1024,
+        "nonzero_frames": 44204,
+        "deferred": 578
+      },
+      {
+        "frames": 1250,
+        "elapsed_us": 42977124,
+        "submitted": 825344,
+        "completed": 823296,
+        "gaps": 227,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 176330,
+        "deferred": 631
+      },
+      {
+        "frames": 1500,
+        "elapsed_us": 48044248,
+        "submitted": 936960,
+        "completed": 934912,
+        "gaps": 227,
+        "queued": 3,
+        "inflight": 2048,
+        "nonzero_frames": 285900,
+        "deferred": 632
+      },
+      {
+        "frames": 1750,
+        "elapsed_us": 53004263,
+        "submitted": 1046528,
+        "completed": 1044480,
+        "gaps": 227,
+        "queued": 5,
+        "inflight": 2048,
+        "nonzero_frames": 395589,
+        "deferred": 634
+      },
+      {
+        "frames": 2000,
+        "elapsed_us": 58015276,
+        "submitted": 1157120,
+        "completed": 1155072,
+        "gaps": 227,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 505013,
+        "deferred": 634
+      },
+      {
+        "frames": 2250,
+        "elapsed_us": 63035133,
+        "submitted": 1267712,
+        "completed": 1265664,
+        "gaps": 227,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 614627,
+        "deferred": 634
+      },
+      {
+        "frames": 2500,
+        "elapsed_us": 68029223,
+        "submitted": 1377280,
+        "completed": 1375232,
+        "gaps": 227,
+        "queued": 5,
+        "inflight": 2048,
+        "nonzero_frames": 723702,
+        "deferred": 634
+      },
+      {
+        "frames": 2750,
+        "elapsed_us": 73051217,
+        "submitted": 1487872,
+        "completed": 1485824,
+        "gaps": 227,
+        "queued": 5,
+        "inflight": 2048,
+        "nonzero_frames": 834005,
+        "deferred": 634
+      },
+      {
+        "frames": 3000,
+        "elapsed_us": 78036992,
+        "submitted": 1598464,
+        "completed": 1596416,
+        "gaps": 227,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 944374,
+        "deferred": 634
+      },
+      {
+        "frames": 3250,
+        "elapsed_us": 83119081,
+        "submitted": 1710080,
+        "completed": 1708032,
+        "gaps": 227,
+        "queued": 3,
+        "inflight": 2048,
+        "nonzero_frames": 1054810,
+        "deferred": 634
+      },
+      {
+        "frames": 3500,
+        "elapsed_us": 88146197,
+        "submitted": 1820672,
+        "completed": 1818624,
+        "gaps": 227,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 1165366,
+        "deferred": 636
+      },
+      {
+        "frames": 3750,
+        "elapsed_us": 93084381,
+        "submitted": 1929216,
+        "completed": 1927168,
+        "gaps": 227,
+        "queued": 6,
+        "inflight": 2048,
+        "nonzero_frames": 1275945,
+        "deferred": 636
+      },
+      {
+        "frames": 4000,
+        "elapsed_us": 98127928,
+        "submitted": 2040832,
+        "completed": 2038784,
+        "gaps": 227,
+        "queued": 4,
+        "inflight": 2048,
+        "nonzero_frames": 1386525,
+        "deferred": 636
+      },
+      {
+        "frames": 4250,
+        "elapsed_us": 103053986,
+        "submitted": 2149376,
+        "completed": 2147328,
+        "gaps": 227,
+        "queued": 6,
+        "inflight": 2048,
+        "nonzero_frames": 1496077,
+        "deferred": 636
+      },
+      {
+        "frames": 4500,
+        "elapsed_us": 108119202,
+        "submitted": 2260992,
+        "completed": 2258944,
+        "gaps": 227,
+        "queued": 5,
+        "inflight": 2048,
+        "nonzero_frames": 1606651,
+        "deferred": 636
+      },
+      {
+        "frames": 4750,
+        "elapsed_us": 113087815,
+        "submitted": 2370560,
+        "completed": 2368512,
+        "gaps": 227,
+        "queued": 6,
+        "inflight": 2048,
+        "nonzero_frames": 1717237,
+        "deferred": 636
+      },
+      {
+        "frames": 5000,
+        "elapsed_us": 118022297,
+        "submitted": 2479104,
+        "completed": 2477056,
+        "gaps": 227,
+        "queued": 7,
+        "inflight": 2048,
+        "nonzero_frames": 1827824,
+        "deferred": 636
+      },
+      {
+        "frames": 5250,
+        "elapsed_us": 123003840,
+        "submitted": 2588672,
+        "completed": 2586624,
+        "gaps": 227,
+        "queued": 8,
+        "inflight": 2048,
+        "nonzero_frames": 1937388,
+        "deferred": 636
+      }
+    ],
+    "intervals": [
+      {
+        "start_us": 0,
+        "end_us": 12836185,
+        "gap_events": 124,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 12836185,
+        "end_us": 19024176,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 19024176,
+        "end_us": 26508401,
+        "gap_events": 27,
+        "nonzero_pcm_frames": 0
+      },
+      {
+        "start_us": 26508401,
+        "end_us": 37047790,
+        "gap_events": 73,
+        "nonzero_pcm_frames": 44204
+      },
+      {
+        "start_us": 37047790,
+        "end_us": 42977124,
+        "gap_events": 3,
+        "nonzero_pcm_frames": 132126
+      },
+      {
+        "start_us": 42977124,
+        "end_us": 48044248,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109570
+      },
+      {
+        "start_us": 48044248,
+        "end_us": 53004263,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109689
+      },
+      {
+        "start_us": 53004263,
+        "end_us": 58015276,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109424
+      },
+      {
+        "start_us": 58015276,
+        "end_us": 63035133,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109614
+      },
+      {
+        "start_us": 63035133,
+        "end_us": 68029223,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109075
+      },
+      {
+        "start_us": 68029223,
+        "end_us": 73051217,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110303
+      },
+      {
+        "start_us": 73051217,
+        "end_us": 78036992,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110369
+      },
+      {
+        "start_us": 78036992,
+        "end_us": 83119081,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110436
+      },
+      {
+        "start_us": 83119081,
+        "end_us": 88146197,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110556
+      },
+      {
+        "start_us": 88146197,
+        "end_us": 93084381,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110579
+      },
+      {
+        "start_us": 93084381,
+        "end_us": 98127928,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110580
+      },
+      {
+        "start_us": 98127928,
+        "end_us": 103053986,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109552
+      },
+      {
+        "start_us": 103053986,
+        "end_us": 108119202,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110574
+      },
+      {
+        "start_us": 108119202,
+        "end_us": 113087815,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110586
+      },
+      {
+        "start_us": 113087815,
+        "end_us": 118022297,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 110587
+      },
+      {
+        "start_us": 118022297,
+        "end_us": 123003840,
+        "gap_events": 0,
+        "nonzero_pcm_frames": 109564
+      }
+    ],
+    "first_nonzero_snapshot_us": 37047790,
+    "gaps_at_first_nonzero_snapshot": 224,
+    "gaps_after_first_nonzero_snapshot": 4,
+    "unsampled_tail_gaps": 1,
+    "final_audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 228
+    },
+    "scope": "Interval totals; neither exact gap timing nor audible-quality acceptance.",
+    "name": "a1200-paula-phases"
+  }
+]

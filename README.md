@@ -133,6 +133,10 @@ them. A low gap count from a silent boot is excluded from music comparisons.
 Longer A600/68020/Fast8 checks complete 6,000 frames with 32 reported Paula gaps
 and 43 AHI gaps, zero disk errors and clean shutdown. Listening remains pending.
 [Sustained selector checks](docs/validation/extended-compatibility/ags-sustained/README.md).
+[Periodic diagnostics](docs/validation/extended-compatibility/ags-audio-phases/README.md)
+locate most gap events during boot/music startup. Later sampled selector playback
+has no additional gaps for about 65 seconds on A600 and 80 seconds on A1200;
+this is not listening acceptance.
 
 ## A1200 development research
 

@@ -1,0 +1,18 @@
+{
+  "version": "0.6.3-dev",
+  "diagnostic_only": true,
+  "reference_reproduced": true,
+  "arm_payload_unchanged": true,
+  "base": ".context/uae-model-ram/r2-020",
+  "base_manifest_sha256": "69afceeb895080021a77207afbb5b30be7d50a503de8419f1caed73dbdeadd4b",
+  "reference_sha256": "e1aab3fd28e69ebd51d4e255c8bf2c9036cca523ef2ed5759dcf6f119fd48a36",
+  "diagnostic_sha256": "dbf7a04be66b03f8b4781479d9412502842f10eadf8885b90bb868e1c6116896",
+  "arm_elf_sha256": "a7811915a8f86a26294a842345180c38422b1851e2b6a36c04cfb2bdef2a16aa",
+  "sources": {
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/audio_host.c": "47d7f285d9b370069044d028795e669555df649f4b6389d342474006177b53dc",
+    ".context/ZZUAE-ARM-68K/amiga/uae4arm/live_host.h": "46020ae71aeafa4cf9e983cbe353ecdb9d573bd4c6582484db90a79fa85679b7",
+    ".context/ZZUAE-ARM-68K/scripts/build_audio_diagnostic.py": "243d48f10b5c2908ccfcf13a584c6afcd3980cbe7174b5e02edc89f5700ba737",
+    ".context/uae-audio-phases/checked/host.c": "285ed5d70bc1841d2c28e909d77370b474d1a3cd392deb0895b3449f0cfb4eae",
+    ".context/uae-audio-phases/checked/zz_payload.h": "8d54aa7a049e9a05fafa46744b1d6fdb0c64c6efc9c3b24e21604954c4a0eb3c"
+  }
+}
