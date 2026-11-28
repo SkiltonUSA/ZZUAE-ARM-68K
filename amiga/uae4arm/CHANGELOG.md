@@ -9,6 +9,15 @@ The product version is maintained in `version.h` and shared by the launcher,
 player and build manifests. Artifact hashes distinguish rebuilds of the same
 development version. Core/transport protocol identifiers remain independent.
 
+## Unreleased validation extension
+
+- Record JIT/Cyclone self-modifying-code and FPU arithmetic/rounding checks,
+  plus four physical Banshee/Alien Syndrome startup/intro runs. Retain the
+  interpreter default; JIT has substantially more reported audio gaps in the
+  matched Banshee sequence. Stop further hardware work after a USB inventory
+  probe fails to return. No installed player or package changes.
+  [Results and limitations](../../docs/validation/extended-compatibility/README.md).
+
 ## 0.6.3 Beta
 
 - Fix sound-off slow motion at reduced display caps in the normal, accelerated

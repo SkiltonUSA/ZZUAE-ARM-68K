@@ -39,6 +39,10 @@ boot, Banshee gameplay, audio delivery and clean exit. Heavy-game audio gaps rem
 Stock timing was checked in the instruction model; physical tests kept 800 MHz.
 JIT remains experimental and the interpreter stays the default.
 
+[Extended CPU/audio checks](docs/validation/extended-compatibility/README.md)
+pass clean exit for four further bounded runs. Banshee records zero gaps with
+the interpreter and 638 with JIT; no new listening or performance gain is claimed.
+
 With sound off, 25/30 FPS now limits drawing rather than slowing the emulated
 Amiga. [Cadence and lifecycle checks](docs/validation/cadence-integration/README.md).
 

@@ -28,6 +28,12 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
 - Broaden A600 game/peripheral and physical USB joystick validation.
 - Guest FPU remains double-backed, not full 68882 extended precision.
 
+The latest extension passes JIT/Cyclone self-modification and FPU instruction
+checks, plus four physical startup/intro runs. Banshee records zero audio gaps
+with the interpreter and 638 with JIT. Gameplay/listening acceptance remains
+open. A later USB inventory probe stalled despite Ctrl-C; further physical
+tests stopped pending reboot. [Results and scope](validation/extended-compatibility/README.md).
+
 ## Completed
 
 - FPU-player clock scaling and bounded PAL/NTSC boot, Banshee gameplay, delivery

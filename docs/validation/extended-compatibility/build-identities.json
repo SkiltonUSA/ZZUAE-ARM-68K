@@ -1,0 +1,17 @@
+[
+  {
+    "artifact": ".context/uae-model-ram/r2-020/uae.elf",
+    "bytes": 3288476,
+    "sha256": "a7811915a8f86a26294a842345180c38422b1851e2b6a36c04cfb2bdef2a16aa"
+  },
+  {
+    "artifact": ".context/uae-storage-next/cyclone-r4/machine/uae.elf",
+    "bytes": 1758604,
+    "sha256": "f22f98be62b77dde0e6c455ebadc7616950a85ba3011d705bb7645c882d7f365"
+  },
+  {
+    "artifact": ".context/uae-storage-next/fpu-r2/uae-machine.elf",
+    "bytes": 3347136,
+    "sha256": "325e9161a7a455934e74b4e57de60a1707970b5fa32edb035bb76f0906bcf7c4"
+  }
+]

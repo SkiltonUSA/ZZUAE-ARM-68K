@@ -1,0 +1,54 @@
+VERIFIED SD032G:Dev/UAEWriteSwap2/USBInventory 14488
+  + Exception Group Traceback (most recent call last):
+  |   File "<workspace>/.context/uae-storage-next/usb_inventory.py", line 11, in <module>
+  |     asyncio.run(connect(go))
+  |   File "/Users/dskilton/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ^^^^^^^^^^^^^^^^
+  |   File "/Users/dskilton/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/Users/dskilton/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+  |     return future.result()
+  |            ^^^^^^^^^^^^^^^
+  |   File "<workspace>/.context/uae-session-work/link.py", line 8, in connect
+  |     async with streamable_http_client('http://127.0.0.1:55110/mcp') as(r,w,_):
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/Users/dskilton/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/contextlib.py", line 231, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "<workspace>/.tools/amiga-venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 672, in streamable_http_client
+  |     async with anyio.create_task_group() as tg:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "<workspace>/.tools/amiga-venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 847, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "<workspace>/.tools/amiga-venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 695, in streamable_http_client
+    |     yield (
+    |   File "<workspace>/.context/uae-session-work/link.py", line 9, in connect
+    |     async with ClientSession(r,w) as s:
+    |                ^^^^^^^^^^^^^^^^^^
+    |   File "<workspace>/.tools/amiga-venv/lib/python3.12/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "<workspace>/.tools/amiga-venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 847, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "<workspace>/.context/uae-session-work/link.py", line 17, in connect
+      |     await action(call,shell)
+      |   File "<workspace>/.context/uae-storage-next/usb_inventory.py", line 9, in go
+      |     print(await shell('Protect '+dest+' +E\nStack 65536\n'+dest),flush=True)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "<workspace>/.context/uae-session-work/link.py", line 16, in shell
+      |     async def shell(cmd):return await call('amiga_run_script',{'script':cmd,'timeout':40})
+      |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "<workspace>/.context/uae-session-work/link.py", line 13, in call
+      |     if v.isError or any(x in t for x in ['[ERROR]','Not connected','Timed out','[STILL RUNNING]']):raise RuntimeError(t)
+      |                                                                                                    ^^^^^^^^^^^^^^^^^^^^^
+      | RuntimeError: [STILL RUNNING] Command did not finish within 40s, but the bridge stayed responsive.
+Partial output:
+(none yet)
+      +------------------------------------

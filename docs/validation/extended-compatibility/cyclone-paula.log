@@ -1,0 +1,70 @@
+STARTUP Preparing ZZ9000...
+OWNED amiga=50000040 arm_candidate=101f0040 size=67108864 nonce=0e8e0e28
+BOOTSTRAP amiga=40c96080 arm=00e86080 (P96 allocated/locked)
+MAP status=4d415031 SCTLR=08c50878 MIDR=413fc090 MPIDR=80000001
+MAPPING PASS (eight nonce-derived words)
+ARM ready=41524d31 SCTLR=08c5187d MIDR=413fc090 MPIDR=80000001
+UAE MACHINE DIAGNOSTIC; private inner WB/WA; MMU/I/D ON; shared and outer NC
+TIMER estimated_hz=399999041 calibration_us=2013711
+STARTUP ARM timer: 400 ticks/us
+STARTUP Loading Kickstart and DF0...
+STARTUP Picture shift: 0 lines up
+STARTUP Kickstart 34.5 verified
+MEDIA df0=SD032G:Emulator/ZZUAE/Disks/AlienSyndrome.adf target_frames=1800 input=0 volatile_write=0
+STARTUP Window: 640x480 (4:3)
+STARTUP Direct bitmap: 32 bits per pixel
+STARTUP Guest audio clock; display limit 50 FPS
+STARTUP ZZScanlines requires low-resolution fullscreen; disabled for window/HiRes
+STARTUP Sound: Paula direct 8-bit, 22030 Hz stereo, 2-block prebuffer
+STARTUP CPU: ZZUAE-Cyclone Experimental Core (68000; no prefetch or FPU)
+STARTUP Booting A500...
+STARTUP First frame ready
+PROGRESS frames=250 elapsed_us=4875618
+PROGRESS frames=500 elapsed_us=9893753
+PROGRESS frames=750 elapsed_us=14892018
+PROGRESS frames=1000 elapsed_us=19901937
+PROGRESS frames=1250 elapsed_us=24912346
+PROGRESS frames=1500 elapsed_us=29927580
+PROGRESS frames=1750 elapsed_us=34921879
+MEMORY startup_heap_peak=5742784 metadata_limit=0
+DRAW frames=1800 skipped=0
+BITPLANES neon_rows=13566 scalar_rows=334857
+PIXELS neon_rows=459776 scalar_rows=0 simd_checks=1796 simd_errors=0
+STAGE id=0 ticks_hi=1 ticks_lo=172744419 calls=18000
+STAGE id=1 ticks_hi=0 ticks_lo=266024949 calls=348423
+STAGE id=2 ticks_hi=1 ticks_lo=185188649 calls=563314
+STAGE id=3 ticks_hi=0 ticks_lo=4246320736 calls=775
+STAGE id=4 ticks_hi=0 ticks_lo=1753025793 calls=1796
+STAGE id=5 ticks_hi=0 ticks_lo=3349709499 calls=1800
+BOOT elapsed_us=35911142 rendered_frames=1800
+UAE_MACHINE instructions=4022145 cycles=44857246 hash=742b7982 pc=00fc0d14 frames=1800 ticks=1361794278
+FAST_MEMORY configured=0 address=00000000 exec_total=0 verified=1
+MEMORY chip=524288 slow=524288 verified=1
+UAE_MACHINE PASS; execution and transport check; audible quality requires listening
+AUDIO_PACING deferred=4
+AUDIO_PCM nonzero_frames=0 rate=22030 backend=1
+AUDIO_TASK queued=793600 submitted=793600 completed=793600 highwater=4 error=0 stopped=1 gaps=1
+EXIT epilogue=52455431 cache_echoes=0 rounds=0
+CACHE original=08c50878 running=08c5187d restored=08c50878
+MMU_RESTORE phase=3 register_mismatches=00000000 cpsr_control=1d3 expected=1d3 ttbr=105f4000 ccsidr=701fe019 witness_bad=0 mailbox_rounds=3
+REGISTER n=0 original=08c50878 restored=08c50878
+REGISTER n=1 original=00800000 restored=00800000
+REGISTER n=2 original=00000000 restored=00000000
+REGISTER n=3 original=00000000 restored=00000000
+REGISTER n=4 original=00000000 restored=00000000
+REGISTER n=5 original=00000001 restored=00000001
+REGISTER n=6 original=600f01d3 restored=600f01d3
+REGISTER n=7 original=00000006 restored=00000006
+REGISTER n=8 original=00000000 restored=00000000
+REGISTER n=9 original=00098aa4 restored=00098aa4
+REGISTER n=10 original=44e048e0 restored=44e048e0
+REGISTER n=11 original=00000000 restored=00000000
+REGISTER n=12 original=00000001 restored=00000001
+REGISTER n=13 original=72360000 restored=72360000
+MOUSE cleanup: handler removed; overflow=0
+STATUS drive=DF0 disk_on=50 disk_off=50 read_bursts=493
+STATUS drive=DF1 disk_on=0 disk_off=0 read_bursts=0
+LIVE direct=1 frames=1796 elapsed_us=36138913 p96_us=12366899 copy_wait_us=5768107 input_events=0 overflow=0 user_exit=0 failed=0
+STORAGE reads=0 writes=0 errors=0
+LAUNCHER exit=0; owned memory released
+PLAYER_RC=0
