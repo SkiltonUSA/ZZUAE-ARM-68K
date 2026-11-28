@@ -52,5 +52,14 @@ The user rebooted. The bridge returned, the old inventory process was absent,
 Core1 was idle and 800 MHz KEEP remained active. A narrowed read-only probe of
 USBSD:2 opened and closed normally, but READ CAPACITY returned sense
 02/3A/00 (medium not present), with zero data bytes. No AGS run was attempted on
-that result. [Known-unit diagnostic](usb-known-unit.log). The reader/card needs
-checking before further physical USB gameplay tests; no other units were probed.
+that result. [Known-unit diagnostic](usb-known-unit.log). No other units were probed. The subsequent installed-card check below supersedes
+this medium-not-present result.
+
+
+### Installed AGS card
+
+After the card was confirmed installed, USBSD:2 reported a valid RDB and
+62,333,952 sectors of 512 bytes. Bounded AGS boot and audio checks resumed
+without writes. [Results, build identities and screen captures](ags-followup/README.md).
+This establishes readable media; broader gameplay, physical controller and
+listening acceptance remain separate checks.

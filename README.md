@@ -125,6 +125,12 @@ A600 2/4/8 MiB Fast RAM. Select **68000 compatible** or **68020 interpreter**,
 with **FPU off**. [A600 68020 boot fix](amiga/uae4arm/records/ags-audio/A600-68020.md).
 These features are retained in the current 0.6.3 Beta installer.
 
+The installed development build's latest USB checks confirm readable AGS media
+and A1200 audio through both Paula and AHI, but delivery gaps remain. A 25 FPS display cap reduces
+reported gaps from 227 to 192 in one A1200/Paula control, without eliminating
+them. A low gap count from a silent boot is excluded from music comparisons.
+[Current AGS checks](docs/validation/extended-compatibility/ags-followup/README.md).
+
 ## A1200 development research
 
 A private zero-cycle blitter-service shortcut improved Banshee by **1.68–1.83%**

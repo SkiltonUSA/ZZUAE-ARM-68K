@@ -2,6 +2,11 @@
 
 ## Unreleased development
 
+- Recheck the installed AGS USB card after reboot: valid RDB, successful reads,
+  and bounded Paula/AHI lifecycle checks. Record silent boots separately from
+  music playback; retain the interpreter default and the open audio-gap issue.
+  [Evidence](docs/validation/extended-compatibility/ags-followup/README.md).
+
 - Share Fast RAM configuration across A1000, A500, A500 Plus, A600 and A1200,
   retaining each model's Chip/Slow RAM layout and interpreter/FPU restrictions.
   Correct the expansion diagnostic to follow Exec memory lists in Slow RAM.

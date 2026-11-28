@@ -1,0 +1,232 @@
+[
+  {
+    "name": "ags-a1200-ahi",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT ccc3d298 RUN \"\" 3000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick31.rom MODEL A1200 RAM FAST8 ENGINE INTERPRETER020 FPS 50 VIDEO PAL LIVE AUDIO AHI RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\n6312fd3b16975f42ffe876fa4600a480  SD032G:Emulator/ZZUAE/ZZUAE-JIT",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 3000-frame PAL USB boot, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 1324032,
+      "submitted": 1324032,
+      "completed": 1324032,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 230
+    },
+    "storage": {
+      "reads": 828,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 664717,
+      "rate": 22050,
+      "backend": 2
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 2365,
+      "elapsed_us": 66787088,
+      "p96_us": 16287593,
+      "copy_wait_us": 7627860,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "7e0f39cb0e1fd977a4ede6afc00beae2dac2852ca65cf11745382e4c3212bfa8",
+    "audio_generation_verified": true
+  },
+  {
+    "name": "ags-a600-paula",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-Player 379e9f35 RUN \"\" 3000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick205.rom MODEL A600 RAM FAST8 FPS 50 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\nf3504caf235d91de9e3c0f22391fd9ab  SD032G:Emulator/ZZUAE/ZZUAE-Player",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 3000-frame PAL USB boot, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 1323008,
+      "submitted": 1323008,
+      "completed": 1323008,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 5
+    },
+    "storage": {
+      "reads": 728,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 0,
+      "rate": 22030,
+      "backend": 1
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 2637,
+      "elapsed_us": 60649077,
+      "p96_us": 18891032,
+      "copy_wait_us": 8877626,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "244f86bafc0851525cb4b9b60e393e22fa993fc71a4b53420c357293fe44e444",
+    "audio_generation_verified": false
+  },
+  {
+    "name": "ags-a1200-paula",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT 246ae06a RUN \"\" 3000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick31.rom MODEL A1200 RAM FAST8 ENGINE INTERPRETER020 FPS 50 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\n6312fd3b16975f42ffe876fa4600a480  SD032G:Emulator/ZZUAE/ZZUAE-JIT",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 3000-frame PAL USB boot, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 1323008,
+      "submitted": 1323008,
+      "completed": 1323008,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 227
+    },
+    "storage": {
+      "reads": 828,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 664330,
+      "rate": 22030,
+      "backend": 1
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 2367,
+      "elapsed_us": 65760099,
+      "p96_us": 16662090,
+      "copy_wait_us": 7561204,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "4978e3bf3d12032996f1761a8dc952bcec111304f6717388d60e2addb1ef038c",
+    "audio_generation_verified": true
+  },
+  {
+    "name": "ags-a600-020-paula",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT cbe9adbe RUN \"\" 3000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick205.rom MODEL A600 RAM FAST8 ENGINE INTERPRETER020 FPS 50 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\n6312fd3b16975f42ffe876fa4600a480  SD032G:Emulator/ZZUAE/ZZUAE-JIT",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 3000-frame PAL USB boot, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 1323008,
+      "submitted": 1323008,
+      "completed": 1323008,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 30
+    },
+    "storage": {
+      "reads": 836,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 296251,
+      "rate": 22030,
+      "backend": 1
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 2137,
+      "elapsed_us": 60901923,
+      "p96_us": 15095826,
+      "copy_wait_us": 6946083,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "6134d7b9640042a1c312dab42ea54434fcff42340573341f92fb0017699d31d8",
+    "audio_generation_verified": true
+  },
+  {
+    "name": "ags-a1200-paula-display25",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT fa44a547 RUN \"\" 3000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick31.rom MODEL A1200 RAM FAST8 ENGINE INTERPRETER020 FPS 25 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF HDF USBSD:2",
+    "identity": "[OK]\n6312fd3b16975f42ffe876fa4600a480  SD032G:Emulator/ZZUAE/ZZUAE-JIT",
+    "clean": true,
+    "listening": false,
+    "coverage": "Bounded 3000-frame PAL USB boot, no gameplay input or listening judgment; see screenshot for reached screen",
+    "audio": {
+      "queued": 1323008,
+      "submitted": 1323008,
+      "completed": 1323008,
+      "highwater": 8,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 192
+    },
+    "storage": {
+      "reads": 828,
+      "writes": 0,
+      "errors": 0
+    },
+    "pcm": {
+      "nonzero_frames": 664330,
+      "rate": 22030,
+      "backend": 1
+    },
+    "fast_ram": {
+      "configured": 8388608,
+      "address": 2097152,
+      "exec_total": 8388576,
+      "verified": 1
+    },
+    "display": {
+      "direct": 1,
+      "frames": 1233,
+      "elapsed_us": 64224156,
+      "p96_us": 8506901,
+      "copy_wait_us": 3852917,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "log_sha256": "a047f268e90a904d69c584811be7c536c16c59057b4b55d7bb00e19a26f68228",
+    "audio_generation_verified": true
+  }
+]

@@ -31,9 +31,12 @@ Current release: **0.6.3 Beta**. [Release notes](release-notes.md).
 The latest extension passes JIT/Cyclone self-modification and FPU instruction
 checks, plus four physical startup/intro runs. Banshee records zero audio gaps
 with the interpreter and 638 with JIT. Gameplay/listening acceptance remains
-open. A later USB inventory probe stalled despite Ctrl-C. Reboot cleared it; the narrowed USBSD:2 probe
-now returns medium-not-present and closes normally. AGS physical tests await
-readable media. [Results and scope](validation/extended-compatibility/README.md).
+open. A later USB inventory probe stalled despite Ctrl-C. Reboot cleared it. With the AGS card installed, USBSD:2 now opens and reads
+normally. A1200 68020 interpreter tests produce audio through Paula and AHI,
+with delivery gaps still present. A600/68020/Fast8 also reaches the selector
+and produces audio. The A600 compatible-core run remains on
+the AGS launcher text screen and produces silence; its low gap count is not
+an audio improvement. [Results and scope](validation/extended-compatibility/README.md).
 
 ## Completed
 
