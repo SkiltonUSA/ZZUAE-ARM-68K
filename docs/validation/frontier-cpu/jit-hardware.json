@@ -1,0 +1,104 @@
+[
+  {
+    "label": "jit-020-reference-0",
+    "candidate": "reference",
+    "elapsed_us": 143709444,
+    "state": {
+      "dispatches": "47122109",
+      "cycles": "710464959",
+      "hash": "59b07960",
+      "pc": "000839f8",
+      "frames": "5000"
+    },
+    "frame_sha256": "07e3778790807bd02d0e100f3ffbc4fd02c4c32febdd482a21e784f4ea86bbd6",
+    "player_sha256": "5e8856cf862bde9e5e7d6c01d7d5a3d6b292bec3fbd417b42d49b9bd36225065",
+    "clean": true,
+    "last_1000_us": 37356489,
+    "last_1000_emulated_fps": 26.769110983636605
+  },
+  {
+    "label": "jit-020-memory-1",
+    "candidate": "memory",
+    "elapsed_us": 147398223,
+    "state": {
+      "dispatches": "47122109",
+      "cycles": "710464959",
+      "hash": "59b07960",
+      "pc": "000839f8",
+      "frames": "5000"
+    },
+    "frame_sha256": "07e3778790807bd02d0e100f3ffbc4fd02c4c32febdd482a21e784f4ea86bbd6",
+    "player_sha256": "ce6bc6083ac06c5cc5f4abdd0a82d3d007ec85962a1c5e6f1d23436f6b503048",
+    "clean": true,
+    "last_1000_us": 38517920,
+    "last_1000_emulated_fps": 25.961941870173675
+  },
+  {
+    "label": "jit-020-groups-2",
+    "candidate": "groups",
+    "elapsed_us": 144038249,
+    "state": {
+      "dispatches": "46634659",
+      "cycles": "710464959",
+      "hash": "59b07960",
+      "pc": "000839f8",
+      "frames": "5000"
+    },
+    "frame_sha256": "07e3778790807bd02d0e100f3ffbc4fd02c4c32febdd482a21e784f4ea86bbd6",
+    "player_sha256": "d8b5f883d608227677384d6bd3cd93bb5d97b826c6ed314882bea897d7d51d76",
+    "clean": true,
+    "last_1000_us": 37549316,
+    "last_1000_emulated_fps": 26.631643569752377
+  },
+  {
+    "label": "jit-020-groups-3",
+    "candidate": "groups",
+    "elapsed_us": 143915240,
+    "state": {
+      "dispatches": "46634659",
+      "cycles": "710464959",
+      "hash": "59b07960",
+      "pc": "000839f8",
+      "frames": "5000"
+    },
+    "frame_sha256": "07e3778790807bd02d0e100f3ffbc4fd02c4c32febdd482a21e784f4ea86bbd6",
+    "player_sha256": "d8b5f883d608227677384d6bd3cd93bb5d97b826c6ed314882bea897d7d51d76",
+    "clean": true,
+    "last_1000_us": 37511429,
+    "last_1000_emulated_fps": 26.658541854004017
+  },
+  {
+    "label": "jit-020-memory-4",
+    "candidate": "memory",
+    "elapsed_us": 147212137,
+    "state": {
+      "dispatches": "47122109",
+      "cycles": "710464959",
+      "hash": "59b07960",
+      "pc": "000839f8",
+      "frames": "5000"
+    },
+    "frame_sha256": "07e3778790807bd02d0e100f3ffbc4fd02c4c32febdd482a21e784f4ea86bbd6",
+    "player_sha256": "ce6bc6083ac06c5cc5f4abdd0a82d3d007ec85962a1c5e6f1d23436f6b503048",
+    "clean": true,
+    "last_1000_us": 38559400,
+    "last_1000_emulated_fps": 25.934013496060622
+  },
+  {
+    "label": "jit-020-reference-5",
+    "candidate": "reference",
+    "elapsed_us": 143928948,
+    "state": {
+      "dispatches": "47122109",
+      "cycles": "710464959",
+      "hash": "59b07960",
+      "pc": "000839f8",
+      "frames": "5000"
+    },
+    "frame_sha256": "07e3778790807bd02d0e100f3ffbc4fd02c4c32febdd482a21e784f4ea86bbd6",
+    "player_sha256": "5e8856cf862bde9e5e7d6c01d7d5a3d6b292bec3fbd417b42d49b9bd36225065",
+    "clean": true,
+    "last_1000_us": 37578253,
+    "last_1000_emulated_fps": 26.611135967390503
+  }
+]

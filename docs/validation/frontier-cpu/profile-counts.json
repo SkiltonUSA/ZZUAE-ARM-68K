@@ -1,0 +1,23 @@
+[
+  {
+    "frames": "0-1999",
+    "signed_division_calls": 25,
+    "zero_clear_attempts": 2,
+    "bulk_clear_acceptances": 0,
+    "bulk_bytes": 0
+  },
+  {
+    "frames": "2000-3999",
+    "signed_division_calls": 24347,
+    "zero_clear_attempts": 251,
+    "bulk_clear_acceptances": 251,
+    "bulk_bytes": 1696960
+  },
+  {
+    "frames": "4000-5999",
+    "signed_division_calls": 12113,
+    "zero_clear_attempts": 123,
+    "bulk_clear_acceptances": 123,
+    "bulk_bytes": 826560
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "000",
+    "candidate": "division",
+    "fixture": "division",
+    "pass": true
+  },
+  {
+    "engine": "000",
+    "candidate": "division",
+    "fixture": "irq",
+    "pass": true
+  },
+  {
+    "engine": "000",
+    "candidate": "clear",
+    "fixture": "zero-blit",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "groups",
+    "fixture": "multiply",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "memory",
+    "fixture": "irq",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "groups",
+    "fixture": "irq",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "memory",
+    "fixture": "beam",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "groups",
+    "fixture": "beam",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "groups",
+    "fixture": "bits",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "memory",
+    "fixture": "memory",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "memory",
+    "fixture": "smc",
+    "pass": true
+  },
+  {
+    "engine": "020",
+    "candidate": "groups",
+    "fixture": "smc",
+    "pass": true
+  }
+]

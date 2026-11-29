@@ -1,0 +1,104 @@
+[
+  {
+    "label": "compare-000-reference-0",
+    "candidate": "reference",
+    "elapsed_us": 95133452,
+    "state": {
+      "instructions": "41468829",
+      "cycles": "480073988",
+      "hash": "7bde6640",
+      "pc": "00f8115c",
+      "frames": "5000"
+    },
+    "frame_sha256": "75877a97fe0ea2ec70ed3d34dabee04d5807eabad3512c0566825539d0d22b17",
+    "player_sha256": "f3e5b3b4d4b63f41f53d4a65f4bcd1f3338636f14e823f3c75d52d65d8fa0d93",
+    "clean": true,
+    "last_1000_us": 22965700,
+    "last_1000_emulated_fps": 43.543197028612234
+  },
+  {
+    "label": "compare-000-division-1",
+    "candidate": "division",
+    "elapsed_us": 94560835,
+    "state": {
+      "instructions": "41468829",
+      "cycles": "480073988",
+      "hash": "7bde6640",
+      "pc": "00f8115c",
+      "frames": "5000"
+    },
+    "frame_sha256": "75877a97fe0ea2ec70ed3d34dabee04d5807eabad3512c0566825539d0d22b17",
+    "player_sha256": "f67c1c442e9d2bde56f84580c3ca7ce7327f79d212fdc4874596b2a3b6077b05",
+    "clean": true,
+    "last_1000_us": 22994552,
+    "last_1000_emulated_fps": 43.48856198633485
+  },
+  {
+    "label": "compare-000-clear-2",
+    "candidate": "clear",
+    "elapsed_us": 94718360,
+    "state": {
+      "instructions": "41468829",
+      "cycles": "480073988",
+      "hash": "7bde6640",
+      "pc": "00f8115c",
+      "frames": "5000"
+    },
+    "frame_sha256": "75877a97fe0ea2ec70ed3d34dabee04d5807eabad3512c0566825539d0d22b17",
+    "player_sha256": "830a82fa15850e32b2b1bac31f79d506b3c28682953290bf4e2f77565dd8c3dd",
+    "clean": true,
+    "last_1000_us": 22940861,
+    "last_1000_emulated_fps": 43.59034301284507
+  },
+  {
+    "label": "compare-000-clear-3",
+    "candidate": "clear",
+    "elapsed_us": 94690130,
+    "state": {
+      "instructions": "41468829",
+      "cycles": "480073988",
+      "hash": "7bde6640",
+      "pc": "00f8115c",
+      "frames": "5000"
+    },
+    "frame_sha256": "75877a97fe0ea2ec70ed3d34dabee04d5807eabad3512c0566825539d0d22b17",
+    "player_sha256": "830a82fa15850e32b2b1bac31f79d506b3c28682953290bf4e2f77565dd8c3dd",
+    "clean": true,
+    "last_1000_us": 22896118,
+    "last_1000_emulated_fps": 43.67552613067421
+  },
+  {
+    "label": "compare-000-division-4",
+    "candidate": "division",
+    "elapsed_us": 94675848,
+    "state": {
+      "instructions": "41468829",
+      "cycles": "480073988",
+      "hash": "7bde6640",
+      "pc": "00f8115c",
+      "frames": "5000"
+    },
+    "frame_sha256": "75877a97fe0ea2ec70ed3d34dabee04d5807eabad3512c0566825539d0d22b17",
+    "player_sha256": "f67c1c442e9d2bde56f84580c3ca7ce7327f79d212fdc4874596b2a3b6077b05",
+    "clean": true,
+    "last_1000_us": 22984883,
+    "last_1000_emulated_fps": 43.50685622371887
+  },
+  {
+    "label": "compare-000-reference-5",
+    "candidate": "reference",
+    "elapsed_us": 94683862,
+    "state": {
+      "instructions": "41468829",
+      "cycles": "480073988",
+      "hash": "7bde6640",
+      "pc": "00f8115c",
+      "frames": "5000"
+    },
+    "frame_sha256": "75877a97fe0ea2ec70ed3d34dabee04d5807eabad3512c0566825539d0d22b17",
+    "player_sha256": "f3e5b3b4d4b63f41f53d4a65f4bcd1f3338636f14e823f3c75d52d65d8fa0d93",
+    "clean": true,
+    "last_1000_us": 22843889,
+    "last_1000_emulated_fps": 43.775383429677845
+  }
+]

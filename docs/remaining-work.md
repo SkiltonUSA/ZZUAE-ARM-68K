@@ -16,6 +16,10 @@ Current release: **0.6.4 Beta**. [Release notes](release-notes.md).
   FPU-enabled paths. JIT still reports audio gaps; the tested games do not
   establish FPU arithmetic acceleration.
   [CPU follow-up](validation/cpu-compatibility-064/README.md).
+  The [Frontier experiments](validation/frontier-cpu/README.md) add exact event,
+  memory and multiply-group checks. All four candidate hardware
+  comparisons finish cleanly but establish no worthwhile speed gain; none is
+  promoted. Guarded Chip/Slow RAM is about 2.8% slower in this workload.
 - Continue general audio continuity and Paula/AHI listening checks. Heavy scenes
   may miss audio deadlines; clean exit or sample accounting is not listening approval.
   AGS phase diagnostics locate most gaps in boot/music startup, with subsequent

@@ -1,0 +1,12 @@
+{
+  "clock": "[OK]\nCLOCK_HOST command=0 elapsed_us=76 (includes 20ms polling)\nCLOCK_SESSION error=0 target_div=48 temp=59.1 C ctrl=00030008 cfg=000fa240 cpu=1f000200 nonce=800171117 fault=0 core1_idle=1\nCLOCK_KEEP held=1",
+  "production_verified_sha256": {
+    "ZZUAE": "1f7f9c6329274a8947e6e810bbb89ca64ef83f448562c86fce06bda83bf42437",
+    "ZZUAE-Player": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688",
+    "ZZUAE-JIT": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+    "ZZUAE-FPU": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
+    "ZZUAE-Cyclone": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9"
+  },
+  "core1_owner_absent": true,
+  "reservation_released": true
+}

@@ -9,6 +9,15 @@ The product version is maintained in `version.h` and shared by the launcher,
 player and build manifests. Artifact hashes distinguish rebuilds of the same
 development version. Core/transport protocol identifiers remain independent.
 
+## Development after 0.6.4 — isolated experiments
+
+- Add reproducible Frontier division, guarded-RAM, multiply-group and zero-clear
+  candidates, differential tests and physical measurement records. Diagnose
+  fractional-cycle loss in the existing per-dispatch reporting counter; compare
+  raw guest clocks and beam reads without changing guest timing. Production
+  players and defaults remain unchanged.
+  [Results and limits](../../docs/validation/frontier-cpu/README.md).
+
 ## 0.6.4 Beta
 
 - Model-specific 2/4/8 MiB Fast RAM and A1200 read-only USB SD support.

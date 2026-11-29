@@ -19,6 +19,18 @@ for at in rel:struct.pack_into('<I',image,at,struct.unpack_from('<I',image,at)[0
 symbol_rows=[p for line in subprocess.check_output(['/opt/homebrew/opt/llvm/bin/llvm-nm',elf],text=True).splitlines() if len(p:=line.split())==3]
 sym={p[2]:int(p[0],16)+base for p in symbol_rows}
 u=Uc(UC_ARCH_ARM,UC_MODE_ARM);u.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A9)
+beam_read_cycles=[]
+if '--exact-event-state' in sys.argv:
+ def beam_read(uc,*args):
+  if uc.reg_read(UC_ARM_REG_R0)&0x1ff==6:
+   beam_read_cycles.append(struct.unpack('<I',uc.mem_read(sym['currcycle'],4))[0])
+ u.hook_add(UC_HOOK_CODE,beam_read,begin=sym['_ZL11custom_wgetm'],end=sym['_ZL11custom_wgetm'])
+frontier_calls={}
+if '--frontier-counters' in sys.argv:
+ def frontier_entry(uc,address,size,name):frontier_calls[name]=frontier_calls.get(name,0)+1
+ for name,address in sym.items():
+  if any(part in name for part in ('getDivs68kCycles','blitdofast_0','zu_contiguous_zero')):
+   u.hook_add(UC_HOOK_CODE,frontier_entry,user_data=name,begin=address,end=address)
 buffer_calls = {}
 if '--buffer-report' in sys.argv:
  # Count actual out-of-line calls, not elapsed time or all memory traffic.
@@ -58,6 +70,22 @@ if '--neon' in sys.argv:
  if '--require-neon-half' in sys.argv:
   u.hook_add(UC_HOOK_CODE,lambda *args:neon_half_calls.append(1),begin=sym['zu_convert_neon320'],end=sym['zu_convert_neon320'])
 u.mem_map(base&~4095,block+8192);u.mem_write(base,bytes(image));u.mem_map(0xf8f00000,4096)
+cycle_accounting={'started':False,'raw':0,'reported':0,'remainders':0,'writes':0}
+if '--exact-event-state' in sys.argv and 'zzuae_run_accelerated' in sym:
+ def cycle_entry(uc,*args):
+  if not cycle_accounting['started']:
+   cycle_accounting.update(started=True,last=struct.unpack('<I',uc.mem_read(sym['currcycle'],4))[0])
+ def cycle_write(uc,kind,address,size,value,data):
+  if not cycle_accounting['started']:return
+  now=struct.unpack('<I',uc.mem_read(sym['currcycle'],4))[0]
+  delta=(now-cycle_accounting['last'])&0xffffffff
+  previous=struct.unpack('<I',uc.mem_read(address,4))[0]
+  assert value-previous==delta//256,(value,previous,delta)
+  cycle_accounting['last']=now;cycle_accounting['raw']+=delta
+  cycle_accounting['reported']+=value-previous
+  cycle_accounting['remainders']+=delta%256;cycle_accounting['writes']+=1
+ u.hook_add(UC_HOOK_CODE,cycle_entry,begin=sym['zzuae_run_accelerated'],end=sym['zzuae_run_accelerated'])
+ u.hook_add(UC_HOOK_MEM_WRITE,cycle_write,begin=base+0x480208,end=base+0x480208)
 u.mem_write(base+0x480000,bytes.fromhex('0000a0e31eff2fe1'))
 u.mem_write(sym['uae_shared'],struct.pack('<I',base))
 timer_divisor=int(sys.argv[sys.argv.index('--timer-divisor')+1]) if '--timer-divisor' in sys.argv else 333
@@ -230,7 +258,7 @@ if audio:
 if '--timing-fixture' in sys.argv:
  assert '--synthetic-rom' in sys.argv and profile is not None
  kind=sys.argv[sys.argv.index('--timing-fixture')+1]
- assert kind in ('beam','branch','irq','pressure','groups','bits','memory')
+ assert kind in ('beam','branch','irq','pressure','groups','bits','memory','multiply','division','zero-blit')
  program=bytearray.fromhex('13fc000200bfe001') # remove ROM overlay
  if kind=='irq':
   vector=len(program)
@@ -241,7 +269,22 @@ if '--timing-fixture' in sys.argv:
   program.extend(bytes.fromhex('7c7f528751cefffc')) # warm one translated site
  loop=len(program)
  program.extend(bytes.fromhex('303900dff006')) # VHPOSR before work
- if kind in ('pressure','groups'):
+ if kind=='division':
+  program.extend(bytes.fromhex('203c00012345720381c172fd203cffff123481c1')*16)
+ elif kind=='multiply':
+  # Register multiplies mixed with moves and shifts, including signed extremes.
+  program.extend(bytes.fromhex('203cffff80007203c1c1e280243c0000ffff7607c4c3e28a')*32)
+ elif kind=='zero-blit':
+  # Initialise a nonzero buffer; zero-minterm clear must preserve DMA timing.
+  program.extend(bytes.fromhex('207c00004000303c03ff30fc55aa51c8fffa'))
+  def blitword(value,address):program.extend(struct.pack('>HHI',0x33fc,value,address))
+  for value,address in [(0x8240,0xdff096),(0x0100,0xdff040),(0,0xdff042),
+    (0,0xdff066),(0,0xdff054),(0x4000,0xdff056),(0x0820,0xdff058)]:
+   blitword(value,address)
+  # BTST #6,DMACONR high byte; BNE until Blitter busy clears.
+  program.extend(bytes.fromhex('0839000600dff00266f6'))
+  program.extend(bytes.fromhex('23f90000400000002100'))
+ elif kind in ('pressure','groups'):
   # Memory operations force separate traces even when register grouping is on.
   program.extend(bytes.fromhex('4a10' if kind=='pressure' else '4e71')*(20000 if kind=='pressure' else 1024))
  elif kind=='memory':
@@ -370,6 +413,7 @@ if '--timing-fixture' in sys.argv and kind=='memory':
  assert values==(0x11223344,0x22334400,0x2233,0x44,0x20000),values
  print('PASS actual 68020 aligned/unaligned Chip RAM and ROM reads',values)
 if '--state-report' in sys.argv:
+ if '--frontier-counters' in sys.argv:print('FRONTIER_CALLS',frontier_calls,flush=True)
  # Pinned ARM ABI: addrbank.baseaddr follows eight 32-bit function pointers.
  # Compare guest RAM, register/CCR prefix (no native pointers), frame and PCM.
  chip=struct.unpack('<I',u.mem_read(sym['chipmem_bank']+32,4))[0]
@@ -386,6 +430,14 @@ if '--state-report' in sys.argv:
  state={'result':result,'cpu_registers_ccr':hashlib.sha256(cpu_state).hexdigest(),
         'chip_ram':digest(chip,chip_size),'pixels':digest(base+0x490000,640*256*2),
         'pcm':hashlib.sha256(b''.join(pcm_blocks)).hexdigest()}
+ if '--frontier-mailbox' in sys.argv:
+  state['frontier_counts']=list(struct.unpack('>12I',u.mem_read(base+0x482900,48)))
+  print('FRONTIER_COUNTERS',state['frontier_counts'])
+ if '--exact-event-state' in sys.argv:
+  state['events']={name:struct.unpack('<I',u.mem_read(sym[name],4))[0]
+                   for name in ('currcycle','nextevent','vpos','hsync_counter','timeframes')}
+  state['beam_read_cycles']=beam_read_cycles
+  state['cycle_accounting']=cycle_accounting
  if live and not audio and (direct_live or '--copper-fixture' in sys.argv):
   assert len(live_seen)==requested
   state['frame_hashes']=[hashlib.sha256(held[n]).hexdigest() for n in live_seen]

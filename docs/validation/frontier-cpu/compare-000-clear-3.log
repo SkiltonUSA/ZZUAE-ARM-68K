@@ -1,0 +1,72 @@
+STARTUP Preparing ZZ9000...
+OWNED amiga=50000040 arm_candidate=101f0040 size=67108864 nonce=a2792891
+BOOTSTRAP amiga=40cebc00 arm=00edbc00 (P96 allocated/locked)
+MAP status=4d415031 SCTLR=08c50878 MIDR=413fc090 MPIDR=80000001
+MAPPING PASS (eight nonce-derived words)
+ARM ready=41524d31 SCTLR=08c5187d MIDR=413fc090 MPIDR=80000001
+UAE MACHINE DIAGNOSTIC; private inner WB/WA; MMU/I/D ON; shared and outer NC
+TIMER estimated_hz=399999255 calibration_us=2012680
+STARTUP ARM timer: 400 ticks/us
+STARTUP Loading Kickstart and DF0...
+STARTUP Picture shift: 0 lines up
+STARTUP Kickstart 37.350 verified
+MEDIA df0=SD032G:Emulator/ZZUAE/Disks/FrontierEliteII-1.adf target_frames=5000 input=0 volatile_write=0
+STARTUP Window: 640x480 (4:3)
+STARTUP Direct bitmap: 32 bits per pixel
+STARTUP Frame rate: MAX FPS (uncapped)
+STARTUP ZZScanlines requires low-resolution fullscreen; disabled for window/HiRes
+STARTUP Booting A600...
+STARTUP First frame ready
+PROGRESS frames=250 elapsed_us=3800227
+PROGRESS frames=500 elapsed_us=7481275
+PROGRESS frames=750 elapsed_us=11000465
+PROGRESS frames=1000 elapsed_us=14527456
+PROGRESS frames=1250 elapsed_us=18131077
+PROGRESS frames=1500 elapsed_us=21688116
+PROGRESS frames=1750 elapsed_us=25236197
+PROGRESS frames=2000 elapsed_us=28837564
+PROGRESS frames=2250 elapsed_us=32429246
+PROGRESS frames=2500 elapsed_us=36987950
+PROGRESS frames=2750 elapsed_us=42499718
+PROGRESS frames=3000 elapsed_us=48321782
+PROGRESS frames=3250 elapsed_us=54110490
+PROGRESS frames=3500 elapsed_us=60023817
+PROGRESS frames=3750 elapsed_us=65995842
+PROGRESS frames=4000 elapsed_us=71759566
+PROGRESS frames=4250 elapsed_us=77518967
+PROGRESS frames=4500 elapsed_us=83317764
+PROGRESS frames=4750 elapsed_us=88975745
+PROGRESS frames=5000 elapsed_us=94655684
+MEMORY startup_heap_peak=6843968 metadata_limit=0
+DRAW frames=5000 skipped=0
+BITPLANES neon_rows=0 scalar_rows=0
+PIXELS neon_rows=1280000 scalar_rows=0 simd_checks=5000 simd_errors=0
+BOOT elapsed_us=94690130 rendered_frames=5000
+UAE_MACHINE instructions=41468829 cycles=480073988 hash=7bde6640 pc=00f8115c frames=5000 ticks=3422079950
+FAST_MEMORY configured=0 address=00000000 exec_total=0 verified=1
+MEMORY chip=2097152 slow=0 verified=1
+UAE_MACHINE PASS; execution and transport check; audible quality requires listening
+EXIT epilogue=52455431 cache_echoes=0 rounds=0
+CACHE original=08c50878 running=08c5187d restored=08c50878
+MMU_RESTORE phase=3 register_mismatches=00000000 cpsr_control=1d3 expected=1d3 ttbr=105f4000 ccsidr=701fe019 witness_bad=0 mailbox_rounds=3
+REGISTER n=0 original=08c50878 restored=08c50878
+REGISTER n=1 original=00000000 restored=00000000
+REGISTER n=2 original=02000001 restored=02000001
+REGISTER n=3 original=00000000 restored=00000000
+REGISTER n=4 original=00000000 restored=00000000
+REGISTER n=5 original=00000001 restored=00000001
+REGISTER n=6 original=600f01d3 restored=600f01d3
+REGISTER n=7 original=00000006 restored=00000006
+REGISTER n=8 original=00000000 restored=00000000
+REGISTER n=9 original=00098aa4 restored=00098aa4
+REGISTER n=10 original=44e048e0 restored=44e048e0
+REGISTER n=11 original=00000000 restored=00000000
+REGISTER n=12 original=00000001 restored=00000001
+REGISTER n=13 original=72360000 restored=72360000
+MOUSE cleanup: handler removed; overflow=0
+STATUS drive=DF0 disk_on=236 disk_off=236 read_bursts=3618
+STATUS drive=DF1 disk_on=0 disk_off=0 read_bursts=0
+LIVE direct=1 frames=5000 elapsed_us=94912226 p96_us=34331259 copy_wait_us=17505965 input_events=0 overflow=0 user_exit=0 failed=0
+STORAGE reads=0 writes=0 errors=0
+LAUNCHER exit=0; owned memory released
+PLAYER_RC=0

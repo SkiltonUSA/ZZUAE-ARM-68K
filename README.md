@@ -44,6 +44,10 @@ JIT remains experimental and the interpreter stays the default.
 extends self-modifying-code, FPU rounding/register restoration and game checks.
 It retains the released ARM payloads and documents the remaining limits.
 
+[Frontier CPU experiments](docs/validation/frontier-cpu/README.md) cover division
+timing, guarded RAM access, multiply grouping and Blitter clears. These are
+isolated test builds; the release and interpreter default remain unchanged.
+
 [Extended CPU/audio checks](docs/validation/extended-compatibility/README.md)
 pass clean exit for four further bounded runs. Banshee records zero gaps with
 the interpreter and 638 with JIT; no new listening or performance gain is claimed.

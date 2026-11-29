@@ -1,0 +1,110 @@
+{
+  "accounting-reference-2": {
+    "result": [
+      52832,
+      0,
+      276516,
+      0,
+      0,
+      0,
+      0,
+      16253330,
+      0,
+      2,
+      0
+    ],
+    "cpu_registers_ccr": "024cfc546d57963205998f4043add781b923fd93d195aa48a9af33580935f760",
+    "chip_ram": "bfd1c91f6e2b30bb14c46c6022fa46f65da5990f593cb6f4b26ac50cc95122e1",
+    "pixels": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+    "pcm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events": {
+      "currcycle": 72524033,
+      "nextevent": 72640000,
+      "vpos": 0,
+      "hsync_counter": 624,
+      "timeframes": 2
+    },
+    "cycle_accounting": {
+      "started": true,
+      "raw": 72524033,
+      "reported": 276516,
+      "remainders": 1735937,
+      "writes": 52832,
+      "last": 72524033
+    },
+    "beam_read_count": 405,
+    "beam_read_sha256": "79c90275052db9894a73384d71509e1b32a3d11a4472a956fee459b0b1b3b448"
+  },
+  "accounting-reference-1": {
+    "result": [
+      27441,
+      0,
+      276516,
+      0,
+      0,
+      0,
+      0,
+      16253330,
+      0,
+      2,
+      0
+    ],
+    "cpu_registers_ccr": "024cfc546d57963205998f4043add781b923fd93d195aa48a9af33580935f760",
+    "chip_ram": "bfd1c91f6e2b30bb14c46c6022fa46f65da5990f593cb6f4b26ac50cc95122e1",
+    "pixels": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+    "pcm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events": {
+      "currcycle": 72524033,
+      "nextevent": 72640000,
+      "vpos": 0,
+      "hsync_counter": 624,
+      "timeframes": 2
+    },
+    "cycle_accounting": {
+      "started": true,
+      "raw": 72524033,
+      "reported": 276516,
+      "remainders": 1735937,
+      "writes": 27441,
+      "last": 72524033
+    },
+    "beam_read_count": 405,
+    "beam_read_sha256": "79c90275052db9894a73384d71509e1b32a3d11a4472a956fee459b0b1b3b448"
+  },
+  "accounting-groups-1": {
+    "result": [
+      7467,
+      0,
+      282194,
+      0,
+      0,
+      0,
+      0,
+      16253330,
+      0,
+      2,
+      0
+    ],
+    "cpu_registers_ccr": "024cfc546d57963205998f4043add781b923fd93d195aa48a9af33580935f760",
+    "chip_ram": "bfd1c91f6e2b30bb14c46c6022fa46f65da5990f593cb6f4b26ac50cc95122e1",
+    "pixels": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+    "pcm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events": {
+      "currcycle": 72524033,
+      "nextevent": 72640000,
+      "vpos": 0,
+      "hsync_counter": 624,
+      "timeframes": 2
+    },
+    "cycle_accounting": {
+      "started": true,
+      "raw": 72524033,
+      "reported": 282194,
+      "remainders": 282369,
+      "writes": 7467,
+      "last": 72524033
+    },
+    "beam_read_count": 405,
+    "beam_read_sha256": "79c90275052db9894a73384d71509e1b32a3d11a4472a956fee459b0b1b3b448"
+  }
+}
