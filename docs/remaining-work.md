@@ -6,11 +6,16 @@ Current release: **0.6.4 Beta**. [Release notes](release-notes.md).
 
 - Broaden experimental JIT, self-modifying-code, Cyclone and FPU compatibility,
   sustained gameplay and input coverage. The interpreter remains the default;
-  the tested A1200 JIT was slower. The latest 6,000-frame Banshee interpreter/JIT
+  the tested A1200 JIT was slower. The recorded 6,000-frame Banshee interpreter/JIT
   runs reach gameplay with identical final guest pixels and clean exits, but
   retain audio gaps. [Results](validation/session-storage/README.md).
-  A new Cyclone candidate passes a writable disk-swap run at 800 MHz; the
+  The paired Cyclone candidate passes a writable disk-swap run at 800 MHz; the
   0.6.4 Cyclone player includes calibrated stock/800 MHz timing.
+  The 0.6.4 follow-up adds first-level Rick Dangerous 1/2 captures and four
+  6,000-frame input/PCM/teardown passes across compatible, Cyclone, JIT and
+  FPU-enabled paths. JIT still reports audio gaps; the tested games do not
+  establish FPU arithmetic acceleration.
+  [CPU follow-up](validation/cpu-compatibility-064/README.md).
 - Continue general audio continuity and Paula/AHI listening checks. Heavy scenes
   may miss audio deadlines; clean exit or sample accounting is not listening approval.
   AGS phase diagnostics locate most gaps in boot/music startup, with subsequent
@@ -41,7 +46,7 @@ Current release: **0.6.4 Beta**. [Release notes](release-notes.md).
 - Broaden A600 game/peripheral and physical USB joystick validation.
 - Guest FPU remains double-backed, not full 68882 extended precision.
 
-The latest extension passes JIT/Cyclone self-modification and FPU instruction
+The earlier extension passes JIT/Cyclone self-modification and FPU instruction
 checks, plus four physical startup/intro runs. Banshee records zero audio gaps
 with the interpreter and 638 with JIT. Gameplay/listening acceptance remains
 open. A later USB inventory probe stalled despite Ctrl-C. Reboot cleared it. With the AGS card installed, USBSD:2 now opens and reads
@@ -55,6 +60,13 @@ the AGS launcher text screen and produces silence; its low gap count is not
 an audio improvement. [Results and scope](validation/extended-compatibility/README.md).
 
 ## Completed
+
+- Extended SMC coverage (byte/word/long rewrites, guest code copies, branch
+  retargeting and a 64-KiB boundary) passes the instruction model and physical
+  interpreter/JIT/Cyclone runs. Additional FPU negative rounding, remainder,
+  scaling and register save/restore pass both interpreter and JIT-selected
+  physical runs. Full 68882 precision and all-game compatibility are not implied.
+  [0.6.4 CPU follow-up](validation/cpu-compatibility-064/README.md).
 
 - FPU-player clock scaling and bounded PAL/NTSC boot, Banshee gameplay, delivery
   and teardown checks. [Evidence](validation/fpu-clock/README.md).

@@ -276,9 +276,10 @@ if '--copper-fixture' in sys.argv:
  u.mem_write(base+0x4e0040,copper_program(fixture,audio))
 if '--smc-fixture' in sys.argv:
  from smc_machine import program as smc_program
+ smc_suite='extended' if '--smc-extended' in sys.argv else 'basic'
  assert '--synthetic-rom' in sys.argv
  assert not any(x in sys.argv for x in ('--timing-fixture','--fpu-fixture','--copper-fixture'))
- u.mem_write(base+0x4e0040,smc_program())
+ u.mem_write(base+0x4e0040,smc_program(smc_suite))
 u.reg_write(UC_ARM_REG_SP,base+block-4112);u.reg_write(UC_ARM_REG_LR,base+0x480100)
 for r,v in zip([UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3],[0 if len(sys.argv)>1 else 1,base+0x480200,base+0x480000,base+0x480000]):u.reg_write(r,v)
 clock=int(sys.argv[sys.argv.index('--timer-us')+1],0)*timer_divisor if '--timer-us' in sys.argv else 0
@@ -299,7 +300,12 @@ except Exception as e:print('ERROR',repr(e),'PC',hex(u.reg_read(UC_ARM_REG_PC)),
 if media_test:media_test.verify()
 if '--smc-fixture' in sys.argv:
  from smc_machine import verify as verify_smc
- verify_smc(u,sym)
+ verify_smc(u,sym,smc_suite)
+if '--expect-border' in sys.argv:
+ color=int(sys.argv[sys.argv.index('--expect-border')+1],0)
+ pixels=struct.unpack('<163840H',u.mem_read(base+0x490000,640*256*2))
+ assert pixels.count(color)>len(pixels)//2,(hex(color),pixels.count(color))
+ print('PASS guest diagnostic border:',hex(color),pixels.count(color),'pixels')
 # Include the final published PCM block regardless of which hook drained it.
 if audio:consume_audio(u)
 if '--require-neon-bitplanes' in sys.argv:
@@ -347,12 +353,17 @@ if '--no-fpu-fixture' in sys.argv:
  u.mem_write(base+0x4e0040,bytes(program))
 if '--fpu-fixture' in sys.argv:
  chip=struct.unpack('<I',u.mem_read(sym['chipmem_bank']+32,4))[0]
- values=struct.unpack('>10I',u.mem_read(chip+0x10000,40))
- expected=(0,)*10 if '--fpu-off' in sys.argv else (16,4,0x40030000,0x80000000,0,2,3,2,4,0x46505531)
+ if '--fpu-extended' in sys.argv:
+  values=struct.unpack('>17i',u.mem_read(chip+0x11000,68))
+  expected=(0,)*17 if '--fpu-off' in sys.argv else (-3,-2,-3,-2,1,-1,12,-12,1,2,3,4,5,6,7,8,0x46505532)
+ else:
+  values=struct.unpack('>10I',u.mem_read(chip+0x10000,40))
+  expected=(0,)*10 if '--fpu-off' in sys.argv else (16,4,0x40030000,0x80000000,0,2,3,2,4,0x46505531)
  assert values==expected,(values,expected)
  for i in range(32):assert u.reg_read(UC_ARM_REG_D0+i)==(0x123456789abcdef0^i),i
  assert u.reg_read(UC_ARM_REG_FPSCR)==host_fpscr,(hex(u.reg_read(UC_ARM_REG_FPSCR)),hex(host_fpscr))
- print('PASS: FPU Off rejects guest instructions' if '--fpu-off' in sys.argv else 'PASS: guest FPU arithmetic, sqrt, extended storage, directed rounding, ties-even and full VFP restoration',values)
+ label='negative rounding, modulo/remainder, scaling, comparison and FP0-FP7 memory restore' if '--fpu-extended' in sys.argv else 'arithmetic, sqrt, extended storage, directed rounding and ties-even'
+ print('PASS: FPU Off rejects guest instructions' if '--fpu-off' in sys.argv else 'PASS: guest FPU '+label+'; full host VFP restoration',values)
 if '--timing-fixture' in sys.argv and kind=='memory':
  chip=struct.unpack('<I',u.mem_read(sym['chipmem_bank']+32,4))[0]
  values=struct.unpack('>5I',u.mem_read(chip+0x2100,20))

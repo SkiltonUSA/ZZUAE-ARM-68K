@@ -1,5 +1,14 @@
 # ZZUAE changelog
 
+## Validation follow-up to 0.6.4
+
+- Extend guest self-modifying-code and FPU regression fixtures; add original
+  diagnostic ROMs with guest-side result checks and a bounded gameplay-input
+  host builder. Production ARM payloads and defaults are unchanged.
+- Record the coverage and remaining limits in the
+  [CPU compatibility report](docs/validation/cpu-compatibility-064/README.md).
+- Correct the historical disk-swap report to point to its 0.6.4 promotion.
+
 ## 0.6.4 Beta
 
 - Promote the validated model-memory, A1200 read-only USB, session disk-swap,

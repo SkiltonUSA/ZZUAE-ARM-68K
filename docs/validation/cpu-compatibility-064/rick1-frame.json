@@ -1,0 +1,8 @@
+{
+  "sha256": "b8ce7665ad6643b18d9a598a4a8f08afd4bd91ec0e62d157cf2985fe9d9c34a9",
+  "format": "little-endian RGB565, 640x256",
+  "same_final_frame": [
+    "compatible",
+    "cyclone"
+  ]
+}

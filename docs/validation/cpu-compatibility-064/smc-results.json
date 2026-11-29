@@ -1,0 +1,66 @@
+[
+  {
+    "case": "smc-accelerated-2",
+    "returncode": 0,
+    "elf_sha256": "a7811915a8f86a26294a842345180c38422b1851e2b6a36c04cfb2bdef2a16aa",
+    "command": [
+      "${WORKSPACE}/.tools/amiga-venv/bin/python",
+      "${WORKSPACE}/.context/ZZUAE-ARM-68K/tests/amiga/uae4arm/check_machine.py",
+      "30",
+      "--elf",
+      "${WORKSPACE}/.context/uae-release064/accelerated/uae.elf",
+      "--allocation-mib",
+      "72",
+      "--profile",
+      "4",
+      "--synthetic-rom",
+      "--smc-fixture",
+      "--smc-extended",
+      "--neon",
+      "--engine",
+      "2"
+    ]
+  },
+  {
+    "case": "smc-accelerated-1",
+    "returncode": 0,
+    "elf_sha256": "a7811915a8f86a26294a842345180c38422b1851e2b6a36c04cfb2bdef2a16aa",
+    "command": [
+      "${WORKSPACE}/.tools/amiga-venv/bin/python",
+      "${WORKSPACE}/.context/ZZUAE-ARM-68K/tests/amiga/uae4arm/check_machine.py",
+      "30",
+      "--elf",
+      "${WORKSPACE}/.context/uae-release064/accelerated/uae.elf",
+      "--allocation-mib",
+      "72",
+      "--profile",
+      "4",
+      "--synthetic-rom",
+      "--smc-fixture",
+      "--smc-extended",
+      "--neon",
+      "--engine",
+      "1"
+    ]
+  },
+  {
+    "case": "smc-cyclone-None",
+    "returncode": 0,
+    "elf_sha256": "f22f98be62b77dde0e6c455ebadc7616950a85ba3011d705bb7645c882d7f365",
+    "command": [
+      "${WORKSPACE}/.tools/amiga-venv/bin/python",
+      "${WORKSPACE}/.context/ZZUAE-ARM-68K/tests/amiga/uae4arm/check_machine.py",
+      "30",
+      "--elf",
+      "${WORKSPACE}/.context/uae-release064/cyclone/uae.elf",
+      "--allocation-mib",
+      "64",
+      "--profile",
+      "1",
+      "--synthetic-rom",
+      "--smc-fixture",
+      "--smc-extended",
+      "--neon"
+    ]
+  }
+]

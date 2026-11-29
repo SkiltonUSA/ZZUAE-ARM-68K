@@ -1,0 +1,37 @@
+[
+  {
+    "case": "fixture-smc-interp",
+    "pass": true,
+    "green_pixels": 163840,
+    "capture_sha256": "80e523b990a0a60a879147222acb61a1cc510edf64207527220a21b0fee58a87",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT 77b355e8 RUN SD032G:Emulator/ZZUAE/Disks/Workbench20.adf 30 ROM SD032G:Dev/CPUCompat/smc.rom MODEL A600 RAM EXPANDED FPS MAX ENGINE INTERPRETER020 VIDEO PAL LIVE AUDIO OFF SCANLINES 0 JOY OFF"
+  },
+  {
+    "case": "fixture-smc-jit",
+    "pass": true,
+    "green_pixels": 163840,
+    "capture_sha256": "80e523b990a0a60a879147222acb61a1cc510edf64207527220a21b0fee58a87",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT 206b67f3 RUN SD032G:Emulator/ZZUAE/Disks/Workbench20.adf 30 ROM SD032G:Dev/CPUCompat/smc.rom MODEL A600 RAM EXPANDED FPS MAX ENGINE JIT VIDEO PAL LIVE AUDIO OFF SCANLINES 0 JOY OFF"
+  },
+  {
+    "case": "fixture-smc-cyclone",
+    "pass": true,
+    "green_pixels": 163840,
+    "capture_sha256": "80e523b990a0a60a879147222acb61a1cc510edf64207527220a21b0fee58a87",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-Cyclone c44d8797 RUN SD032G:Emulator/ZZUAE/Disks/Workbench20.adf 30 ROM SD032G:Dev/CPUCompat/smc.rom MODEL A600 RAM EXPANDED FPS MAX  VIDEO PAL LIVE AUDIO OFF SCANLINES 0 JOY OFF"
+  },
+  {
+    "case": "fixture-fpu-interp",
+    "pass": true,
+    "green_pixels": 163840,
+    "capture_sha256": "80e523b990a0a60a879147222acb61a1cc510edf64207527220a21b0fee58a87",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-FPU 85974a1c RUN SD032G:Emulator/ZZUAE/Disks/Workbench20.adf 30 ROM SD032G:Dev/CPUCompat/fpu.rom MODEL A600 RAM EXPANDED FPS MAX ENGINE INTERPRETER020 FPU 68882 VIDEO PAL LIVE AUDIO OFF SCANLINES 0 JOY OFF"
+  },
+  {
+    "case": "fixture-fpu-jit",
+    "pass": true,
+    "green_pixels": 163840,
+    "capture_sha256": "80e523b990a0a60a879147222acb61a1cc510edf64207527220a21b0fee58a87",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-FPU 1a53f16e RUN SD032G:Emulator/ZZUAE/Disks/Workbench20.adf 30 ROM SD032G:Dev/CPUCompat/fpu.rom MODEL A600 RAM EXPANDED FPS MAX ENGINE JIT FPU 68882 VIDEO PAL LIVE AUDIO OFF SCANLINES 0 JOY OFF"
+  }
+]

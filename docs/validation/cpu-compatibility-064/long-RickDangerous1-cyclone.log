@@ -1,0 +1,79 @@
+DIAGNOSTIC compatibility input; production ARM payload unchanged
+STARTUP Preparing ZZ9000...
+OWNED amiga=50000040 arm_candidate=101f0040 size=67108864 nonce=3de0f395
+BOOTSTRAP amiga=40cebc00 arm=00edbc00 (P96 allocated/locked)
+MAP status=4d415031 SCTLR=08c50878 MIDR=413fc090 MPIDR=80000001
+MAPPING PASS (eight nonce-derived words)
+ARM ready=41524d31 SCTLR=08c5187d MIDR=413fc090 MPIDR=80000001
+UAE MACHINE DIAGNOSTIC; private inner WB/WA; MMU/I/D ON; shared and outer NC
+TIMER estimated_hz=399997641 calibration_us=2002983
+STARTUP ARM timer: 400 ticks/us
+STARTUP Loading Kickstart and DF0...
+STARTUP Picture shift: 0 lines up
+STARTUP Kickstart 34.5 verified
+MEDIA df0=SD032G:Emulator/ZZUAE/Disks/RickDangerous1.adf target_frames=6000 input=2 volatile_write=0
+STARTUP Window: 640x480 (4:3)
+STARTUP Direct bitmap: 32 bits per pixel
+STARTUP Guest audio clock; display limit 30 FPS
+STARTUP ZZScanlines requires low-resolution fullscreen; disabled for window/HiRes
+STARTUP Sound: Paula direct 8-bit, 22030 Hz stereo, 2-block prebuffer
+STARTUP CPU: ZZUAE-Cyclone Experimental Core (68000; no prefetch or FPU)
+STARTUP Booting A500...
+STARTUP First frame ready
+PROGRESS frames=250 elapsed_us=8207224
+PROGRESS frames=500 elapsed_us=16574081
+TEST_INPUT fire pulses and left/right movement active
+PROGRESS frames=750 elapsed_us=24944984
+PROGRESS frames=1000 elapsed_us=33261304
+PROGRESS frames=1250 elapsed_us=41613126
+PROGRESS frames=1500 elapsed_us=49954037
+PROGRESS frames=1750 elapsed_us=58301350
+PROGRESS frames=2000 elapsed_us=66638875
+PROGRESS frames=2250 elapsed_us=74995469
+PROGRESS frames=2500 elapsed_us=83327475
+PROGRESS frames=2750 elapsed_us=91684373
+PROGRESS frames=3000 elapsed_us=100041584
+PROGRESS frames=3250 elapsed_us=108371360
+PROGRESS frames=3500 elapsed_us=116726979
+MEMORY startup_heap_peak=5742784 metadata_limit=0
+DRAW frames=3600 skipped=2400
+BITPLANES neon_rows=646836 scalar_rows=8002
+PIXELS neon_rows=921088 scalar_rows=0 simd_checks=3598 simd_errors=0
+STAGE id=0 ticks_hi=1 ticks_lo=3879333626 calls=36000
+STAGE id=1 ticks_hi=0 ticks_lo=353059487 calls=654838
+STAGE id=2 ticks_hi=4 ticks_lo=1924850808 calls=4138111
+STAGE id=3 ticks_hi=4 ticks_lo=427661401 calls=2585
+STAGE id=4 ticks_hi=0 ticks_lo=3494496879 calls=3598
+STAGE id=5 ticks_hi=1 ticks_lo=2363672808 calls=3600
+BOOT elapsed_us=120035937 rendered_frames=6000
+UAE_MACHINE instructions=57199652 cycles=747868764 hash=2bc918e0 pc=0004294e frames=6000 ticks=656521436
+FAST_MEMORY configured=0 address=00000000 exec_total=0 verified=1
+MEMORY chip=524288 slow=524288 verified=1
+UAE_MACHINE PASS; execution and transport check; audible quality requires listening
+AUDIO_PACING deferred=2
+AUDIO_PCM nonzero_frames=422735 rate=22030 backend=1
+AUDIO_TASK queued=2647040 submitted=2647040 completed=2647040 highwater=4 error=0 stopped=1 gaps=1
+EXIT epilogue=52455431 cache_echoes=0 rounds=0
+CACHE original=08c50878 running=08c5187d restored=08c50878
+MMU_RESTORE phase=3 register_mismatches=00000000 cpsr_control=1d3 expected=1d3 ttbr=105f4000 ccsidr=701fe019 witness_bad=0 mailbox_rounds=3
+REGISTER n=0 original=08c50878 restored=08c50878
+REGISTER n=1 original=00000000 restored=00000000
+REGISTER n=2 original=02000001 restored=02000001
+REGISTER n=3 original=00000000 restored=00000000
+REGISTER n=4 original=00000000 restored=00000000
+REGISTER n=5 original=00000001 restored=00000001
+REGISTER n=6 original=600f01d3 restored=600f01d3
+REGISTER n=7 original=00000006 restored=00000006
+REGISTER n=8 original=00000000 restored=00000000
+REGISTER n=9 original=00098aa4 restored=00098aa4
+REGISTER n=10 original=44e048e0 restored=44e048e0
+REGISTER n=11 original=00000000 restored=00000000
+REGISTER n=12 original=00000001 restored=00000001
+REGISTER n=13 original=72360000 restored=72360000
+MOUSE cleanup: handler removed; overflow=0
+STATUS drive=DF0 disk_on=144 disk_off=144 read_bursts=1392
+STATUS drive=DF1 disk_on=0 disk_off=0 read_bursts=0
+LIVE direct=1 frames=3598 elapsed_us=120286093 p96_us=24638216 copy_wait_us=11523815 input_events=28 overflow=0 user_exit=0 failed=0
+STORAGE reads=0 writes=0 errors=0
+LAUNCHER exit=0; owned memory released
+PLAYER_RC=0

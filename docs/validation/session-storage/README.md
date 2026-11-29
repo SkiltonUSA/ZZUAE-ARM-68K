@@ -1,9 +1,11 @@
 # In-session disk-change candidate
 
-The published release remains **0.6.3 Beta**. These isolated compatible-68000 and
+This report records the candidates tested before **0.6.4 Beta**. The paired
+players are now included in [0.6.4](../production-064/README.md). The original
+compatible-68000 and
 accelerated-player candidates add DF0/DF1 controls to **Amiga+Esc**. Interpreter
 defaults are unchanged. Later installation is recorded in the
-[model-memory report](../model-memory/README.md); the public 0.6.3 package is unchanged. Subsequent paired
+[model-memory report](../model-memory/README.md). Subsequent paired
 FPU/Cyclone integration and writable-image checks are recorded in the
 [storage compatibility follow-up](../storage-compatibility/README.md).
 
@@ -49,7 +51,8 @@ host-side flush. Cyclone's existing MOVEM relocation/exception regression passes
 in the ARM instruction model. Physical Cyclone testing was not performed in
 this initial pass because the retained player required the stock clock. The
 [paired successor](../storage-compatibility/README.md) subsequently passed
-physical disk-swap checks at 800 MHz; the published binary still has the restriction.
+physical disk-swap checks at 800 MHz; the 0.6.4 Cyclone player now includes
+calibrated stock/800 MHz timing.
 
 The released 0.6.3 FPU payload also passes A1200 interpreter/JIT arithmetic,
 square-root, rounding, extended-format storage and VFP-state restoration tests.
@@ -57,12 +60,13 @@ Extended-format storage does not establish extended-precision arithmetic.
 These are instruction-model checks; prior physical FPU gameplay is recorded in
 [the FPU clock investigation](../fpu-clock/README.md).
 
-## Limits before promotion
+## Limits recorded before promotion
 
 - Broaden interrupted-write recovery scenarios. Guest write/swap/reinsert passes
   in the linked follow-up.
 - Test actual multi-disk game prompts and additional guest operating systems.
-- Promote the paired FPU/Cyclone candidates after broader gameplay coverage.
+- Paired FPU/Cyclone promotion was completed in 0.6.4; wider gameplay coverage
+  remains ongoing.
 - Audio queue accounting is not listening approval. No performance gain is claimed.
 - The follow-up adds an experimental PCMCIA CF image adapter. Full 68882
   extended precision remains unimplemented.

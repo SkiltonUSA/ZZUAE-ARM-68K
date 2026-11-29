@@ -1,0 +1,78 @@
+[
+  {
+    "case": "long-RickDangerous1-compatible",
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 2
+    },
+    "player_sha256": "cb962fd949de138e7b0e422f8db43284b4c72ac3b2f8569344a8a0eaeeee7fbe",
+    "command": "SD032G:Dev/CPUCompat/compatible-input 05465e81 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous1.adf 6000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30  VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE",
+    "accepted": true,
+    "capture_sha256": "b8ce7665ad6643b18d9a598a4a8f08afd4bd91ec0e62d157cf2985fe9d9c34a9",
+    "input_events": 28,
+    "presented_frames": 3597,
+    "visual_review": "First-level gameplay scene"
+  },
+  {
+    "case": "long-RickDangerous1-cyclone",
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1
+    },
+    "player_sha256": "4be5b2f2cb17f6f0495715f285d59b8a9c8c8eb2e82d5cf6eecbbdb0fc840ab5",
+    "command": "SD032G:Dev/CPUCompat/cyclone-input 3de0f395 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous1.adf 6000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30  VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE",
+    "accepted": true,
+    "capture_sha256": "b8ce7665ad6643b18d9a598a4a8f08afd4bd91ec0e62d157cf2985fe9d9c34a9",
+    "input_events": 28,
+    "presented_frames": 3598,
+    "visual_review": "First-level gameplay scene"
+  },
+  {
+    "case": "long-RickDangerous2-jit",
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 190
+    },
+    "player_sha256": "a18ff4d3e0c06329cb94a9e8c8b4eed1ffec3d468e92f40af7bc5a83746bdc9b",
+    "command": "SD032G:Dev/CPUCompat/jit-input 82f85dfa RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 6000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30 ENGINE JIT VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE",
+    "accepted": true,
+    "capture_sha256": "c146b23d78ccfbc1749ef781c5baf38e7d73d8565ff4b468fb8eee23b714dc65",
+    "input_events": 22,
+    "presented_frames": 2842,
+    "visual_review": "First-level gameplay scene"
+  },
+  {
+    "case": "long-RickDangerous2-fpu",
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1
+    },
+    "player_sha256": "a37a1dd8ef79c9226ede9eda4287c315e1885fd0e81f3c22cc312761b463a91f",
+    "command": "SD032G:Dev/CPUCompat/fpu-input 1b8cea84 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 6000 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30 ENGINE INTERPRETER020 FPU 68882 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE",
+    "accepted": true,
+    "capture_sha256": "33ed07cbf8108538fd7843a788a53a6f558d356418ca15a126db491150cfd49b",
+    "input_events": 28,
+    "presented_frames": 3597,
+    "visual_review": "First-level gameplay scene"
+  }
+]

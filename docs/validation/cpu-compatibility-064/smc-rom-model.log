@@ -1,0 +1,17 @@
+START 2453692 relocations 9716
+PROGRESS 0 0x12215228 0x524f52
+PROGRESS 1 0x1207ba64 0x1207b9e8
+PASS guest diagnostic border: 0x7e0 163840 pixels
+ENGINE 1 translated sites 28 fallback sites 0
+PASS: profile 3 Chip 1048576 Slow 0 chipset 3 overlay 0
+END 0x12480140 0 (483288, 0, 4249446, 2600468480, 0, 0, 0, 16253724, 0, 30, 0)
+PASS: big-endian 68K frame request decoded by little-endian ARM: 30
+PASS: DF0 activity on/off and write state; unrelated LEDs leave it unchanged
+PASS: metadata budget fits startup heap headroom: 5795392 2097152
+PASS: independent DF0/DF1 read counters; writes and other drives excluded
+PASS: Gayle identity; empty-slot status checked when no IDE fixture attached
+PASS: guest mouse/fire active-low CIA bits; Space press/release keyboard queue
+PASS: mouse X/Y reach JOY0DAT across guest frames and counter wrap
+PASS: three guest fire buttons, POTGOR pins, all directions and focus-loss release
+PASS: volatile image write/read; original staged ADF unchanged
+PASS: Paula manual audio word raises channel interrupt after resetting DMA state

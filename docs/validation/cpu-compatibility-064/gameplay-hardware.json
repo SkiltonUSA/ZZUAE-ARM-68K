@@ -1,0 +1,56 @@
+[
+  {
+    "case": "play-rd2-compatible",
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 2
+    },
+    "player_sha256": "cb962fd949de138e7b0e422f8db43284b4c72ac3b2f8569344a8a0eaeeee7fbe",
+    "command": "SD032G:Dev/CPUCompat/compatible-input 4ab00240 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30  VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF",
+    "input_acceptance": true,
+    "clean_exit": true,
+    "input_events": 16,
+    "presented_frames": 2157
+  },
+  {
+    "case": "play-rd2-cyclone",
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1
+    },
+    "player_sha256": "4be5b2f2cb17f6f0495715f285d59b8a9c8c8eb2e82d5cf6eecbbdb0fc840ab5",
+    "command": "SD032G:Dev/CPUCompat/cyclone-input bcf99533 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30  VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF",
+    "input_acceptance": true,
+    "clean_exit": true,
+    "input_events": 16,
+    "presented_frames": 2158
+  },
+  {
+    "case": "play-rd2-jit",
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 720
+    },
+    "player_sha256": "a18ff4d3e0c06329cb94a9e8c8b4eed1ffec3d468e92f40af7bc5a83746bdc9b",
+    "command": "SD032G:Dev/CPUCompat/jit-input 0418eb72 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30 ENGINE JIT VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF",
+    "input_acceptance": false,
+    "clean_exit": true,
+    "input_events": 0,
+    "presented_frames": 650
+  }
+]

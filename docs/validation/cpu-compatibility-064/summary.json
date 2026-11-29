@@ -1,0 +1,12 @@
+{
+  "instruction_model_cases": 14,
+  "physical_cpu_fixtures": 5,
+  "physical_title_runs": 4,
+  "short_input_runs": {
+    "intro": 2,
+    "schedule_not_reached": 1
+  },
+  "long_gameplay_passes": 4,
+  "production_version": "0.6.4",
+  "production_binaries_changed": false
+}

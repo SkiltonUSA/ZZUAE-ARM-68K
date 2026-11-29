@@ -1,0 +1,62 @@
+[
+  {
+    "case": "rd2-compatible",
+    "clean": true,
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1
+    },
+    "player_sha256": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-Player 46303bca RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30  VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE"
+  },
+  {
+    "case": "rd2-cyclone",
+    "clean": true,
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1
+    },
+    "player_sha256": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-Cyclone 34a6d873 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30  VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE"
+  },
+  {
+    "case": "rd2-jit",
+    "clean": true,
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 289
+    },
+    "player_sha256": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-JIT a3f7e5e9 RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30 ENGINE JIT VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE"
+  },
+  {
+    "case": "rd2-fpu",
+    "clean": true,
+    "audio": {
+      "queued": 1588224,
+      "submitted": 1588224,
+      "completed": 1588224,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1
+    },
+    "player_sha256": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
+    "command": "SD032G:Emulator/ZZUAE/ZZUAE-FPU 690dea9f RUN SD032G:Emulator/ZZUAE/Disks/RickDangerous2.adf 3600 ROM SD032G:Emulator/ZZUAE/ROMs/Kick13.rom MODEL A500 RAM EXPANDED FPS 30 ENGINE INTERPRETER020 FPU 68882 VIDEO PAL LIVE AUDIO PAULA RATE 22050 SCANLINES 0 JOY OFF FIRE"
+  }
+]
