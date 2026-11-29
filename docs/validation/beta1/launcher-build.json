@@ -1,0 +1,17 @@
+{
+  "application_version": "1.0.0 Beta",
+  "launcher_sha256": "f41b6db53f2a7840b728d0248768cb1743615081f01b057a9fee80de62f3fa6a",
+  "command": [
+    "python3",
+    "scripts/build_uae4arm_launcher.py",
+    "--output",
+    "<workspace>/.context/ZZUAE-ARM-68K/.context/beta1"
+  ],
+  "player_policy": "Retain validated runtime binaries unchanged; source version changes apply to the launcher.",
+  "base_source_commit": "3c4d8e53f6face9737e839ae5e3a8ff470b2532e",
+  "source_inputs_sha256": {
+    "amiga/uae4arm/version.h": "0dd7f290f4af48b00e314277f06ad1e53420ab024663e518fc4d5a0f214d0b04",
+    "scripts/uae4arm_version.py": "5e95d5ecfa101a188d8a580c753c203aa9cb5a1d13d54df0c59fe44228630b16"
+  },
+  "source_policy": "Built from the versioned source changes in this release; base_source_commit identifies the starting tree, not the final release commit."
+}

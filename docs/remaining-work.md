@@ -1,6 +1,6 @@
 # ZZUAE remaining work
 
-Current release: **0.6.4 Beta**. [Release notes](release-notes.md).
+Current release: **1.0.0 Beta**. [Release notes](release-notes.md).
 
 ## Active work
 

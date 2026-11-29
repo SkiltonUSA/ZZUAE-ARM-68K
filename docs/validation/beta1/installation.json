@@ -1,0 +1,24 @@
+{
+  "application_version": "1.0.0 Beta",
+  "installer_sha256": "bf43cade6b41010cf375947fc6c4293f966177ea25d5e92ef1d4d6c54d7e12ff",
+  "fresh_repeat_production": true,
+  "configuration_preserved": true,
+  "checked_files": {
+    "Install-Scanlines": "cf300fb5169aefd224205fa14feaf79eac18c933ecc37300e5250ae8205ed00a",
+    "README.md": "6e4f6649bf334b5cccaa1f83e9a8b78cdea2187ce6569b37b0691c38d03d4cb9",
+    "Scanlines/Source/vendor/README.md": "deb29b7119d49bcac7bd2aeeeb34a3bb833854f27f5b0c14a37fdc17c6e48dfe",
+    "Scanlines/ZZScanlines": "973a23c9bf0a867cba8fe8ed069baeaf90a632ac47ed32a7f5635197492e5757",
+    "Scanlines/ZZScanlinesGUI": "5eeabbb5a691ee5d6c99e134b9e5909599415f2a6d35961c4f2150f158d0cedd",
+    "ZZClock": "b0ab72855e3e1aa9e5a9cf072ff3f7e2892b70f4b2b7193f000ff26381edf4d0",
+    "ZZUAE": "f41b6db53f2a7840b728d0248768cb1743615081f01b057a9fee80de62f3fa6a",
+    "ZZUAE-Cyclone": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9",
+    "ZZUAE-FPU": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
+    "ZZUAE-JIT": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+    "ZZUAE-MakeIcon": "656e415b2e7e4774b33ef0ceb20a23cecd6aa3ee2ce1ad792e7868ac23106a9a",
+    "ZZUAE-Player": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688",
+    "about.txt": "40ada0579ec545e15f489ff62a19101c32f8d148c8cee6300b30de693d299f93",
+    "licence.txt": "0204b6796d5ab6ff7e9331dd6e27c34f427d60adfb28977ade360b4beb4d9242"
+  },
+  "initial_installer_sha256": "c859225412b1d427dd3f3353ace50f493f369b691e801735c487a66d5706bfc3",
+  "documentation_refresh": "Final package changes README documentation only; initial fresh/repeat checks retained; final production reinstall and installed-file hashes verified."
+}

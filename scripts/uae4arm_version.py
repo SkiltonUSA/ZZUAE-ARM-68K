@@ -4,7 +4,7 @@ import re
 
 HEADER = Path(__file__).resolve().parents[1] / 'amiga/uae4arm/version.h'
 VERSION = re.search(
-    r'^#define ZU_VERSION "(\d+\.\d+\.\d+(?:-(?:dev|beta\.\d+|rc\.\d+))?)"$',
+    r'^#define ZU_VERSION "(\d+\.\d+\.\d+(?: Beta|-(?:dev|beta\.\d+|rc\.\d+))?)"$',
     HEADER.read_text(), re.MULTILINE,
 )
 if VERSION is None:

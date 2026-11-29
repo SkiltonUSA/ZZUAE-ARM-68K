@@ -1,0 +1,11 @@
+{
+  "ZZUAE-1.0.0-beta-amipkg.lha": {
+    "native_signature_and_tamper_rejection": true,
+    "recipes_preserved": true,
+    "retained_executables": 9,
+    "component_member_counts": {
+      "zzuae": 31
+    },
+    "sha256": "bf43cade6b41010cf375947fc6c4293f966177ea25d5e92ef1d4d6c54d7e12ff"
+  }
+}

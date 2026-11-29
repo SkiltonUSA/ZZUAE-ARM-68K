@@ -1,5 +1,11 @@
 # ZZUAE changelog
 
+## 1.0.0 Beta
+
+- Versioned Beta launcher and signed offline AmiPkg release; validated emulation players are retained byte-for-byte and identified separately.
+- Include current README, licence, credits, changelog and documented compatibility limits. Existing settings, games and saves are preserved.
+
+
 ## Validation follow-up to 0.6.4
 
 - Extend guest self-modifying-code and FPU regression fixtures; add original

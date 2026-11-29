@@ -1,20 +1,23 @@
-# ZZUAE 0.6.4 Beta — Amiga OCS/ECS and experimental AGA emulation on ZZ9000
+# ZZUAE 1.0.0 Beta — Amiga OCS/ECS and experimental AGA emulation on ZZ9000
 
 <!-- current-release -->
 
+**1.0.0 Beta:** refreshed launcher and signed AmiPkg installation. Validated player binaries are retained unchanged with their original build IDs; [package identities](docs/installer-refresh-inputs.json) record their hashes. Known compatibility and experimental-feature limits still apply.
+
+
 [Remaining work and validation limits](docs/remaining-work.md). Historical results retain their tested build labels.
-## Current release — 0.6.4 Beta
+## Current release — 1.0.0 Beta
 
-[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v0.6.4-beta) · [Changes and installation](docs/release-notes.md)
+[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v1.0.0-beta) · [Changes and installation](docs/release-notes.md)
 
-- DF0/DF1 session swapping, model-specific Fast RAM, A1200 read-only USB SD and an experimental PCMCIA image option. [Setup and limits](docs/release-notes.md).
+- DF0/DF1 session swapping, model-specific Fast RAM, A1200 read-only USB SD and an experimental PCMCIA image option. [Setup and limits](amiga/uae4arm/HARD-DISKS.md).
 - **Settings → ZZOverclock:** 666.7 MHz or experimental 800 MHz, with Apply and Refresh.
 - The clock service is optional; standard XACP installations can still run the emulator.
 - Destination selection and dependency checks; existing settings and saves are preserved.
 - Archives include the main README as `readme.txt`, plus `about.txt` and `licence.txt`.
 - Launcher and release use the same version number. No automatic clock change or firmware installation.
 
-**Packaged application build: 0.6.4-dev; published release: 0.6.4 Beta.**
+**Packaged application build: 1.0.0 Beta; published release: 1.0.0 Beta.**
 
 The normal, accelerated and FPU players now keep guest timing independent of
 the display cap when sound is off. Cyclone remains experimental; its paired player supports calibrated stock/800 MHz timing.
@@ -71,10 +74,10 @@ See the [changelog](amiga/uae4arm/CHANGELOG.md),
 
 ## Download and install
 
-The current installer is 0.6.4 Beta, with matching launcher and updated players.
+The current installer is 1.0.0 Beta, with a refreshed launcher and the validated 0.6.4 players retained unchanged.
 Cyclone remains optional and experimental; its recorded core is unchanged.
 
-[Download the ZZUAE installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v0.6.4-beta).
+[Download the ZZUAE installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v1.0.0-beta).
 Choose the **AmiPkg LHA** for guided offline installation. Extract the installer, open its drawer and double-click **Install**.
 The installer includes Xanxi’s scanline tools; supply your own ROMs and disks.
 [Installation and dependency checks](docs/amiga-uae4arm-installer.md).
@@ -136,7 +139,7 @@ involving nonzero audio remain; listening acceptance is pending.
 The packaged build supports read-only physical USB SD access and optional
 A600 2/4/8 MiB Fast RAM. Select **68000 compatible** or **68020 interpreter**,
 with **FPU off**. [A600 68020 boot fix](amiga/uae4arm/records/ags-audio/A600-68020.md).
-These features are retained in the current 0.6.4 Beta installer.
+These features are retained in the current 1.0.0 Beta installer.
 
 The installed development build's latest USB checks confirm readable AGS media
 and A1200 audio through both Paula and AHI, but delivery gaps remain. A 25 FPS display cap reduces
