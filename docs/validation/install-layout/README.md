@@ -33,3 +33,17 @@ fit its saved window and internal support files are hidden in icons-only view.
 Startup and production drawer appearance are physically checked. A separate
 in-session loading-panel capture remains pending; the loading and startup
 panels use the same native renderer.
+
+## Setup window follow-up
+
+The status/log pane is 132 pixels high on screens at least 640 pixels tall,
+with a 44-pixel compact fallback. The bold ZZOverclock heading sits inside
+the frame to avoid the clipped frame-caption rendering. The installed
+620×571 setup window is visually checked on the 1920×800 Workbench.
+
+![Setup window](setup.png)
+
+A600 boot without the USB HDF passes clean exit, register restoration and
+owned-memory release (`loading-exit.log`); storage reports no accesses. The
+first loading capture showed an empty panel, so loading appearance is still
+not accepted. No new gameplay, audio-listening or performance claim.

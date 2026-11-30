@@ -402,14 +402,16 @@ int main(int argc,char **argv){
     if(!MUIMasterBase||!AslBase||!ExpansionBase){puts("ZZUAE requires MUI and AmigaOS 3.x libraries.");goto done;}
     GfxBase=(struct GfxBase*)OpenLibrary("graphics.library",39);if(!GfxBase)goto done;
     {struct TextAttr font={(STRPTR)"topaz.font",8,0,0};launcher_font=OpenFont(&font);}
+    ULONG log_height=132;
+    {struct Screen *screen=LockPubScreen(NULL);if(screen){if(screen->Height<640)log_height=44;UnlockPubScreen(NULL,screen);}}
     joy_class=MUI_CreateCustomClass(NULL,MUIC_Area,NULL,sizeof(struct joy_data),(APTR)joy_dispatch);if(!joy_class)goto done;
     app=ApplicationObject,MUIA_Application_Title,(ULONG)"ZZUAE",MUIA_Application_Version,(ULONG)ver,
         MUIA_Application_Base,(ULONG)"ZZUAE",MUIA_Application_Description,(ULONG)"Amiga OCS/ECS/AGA Emulation on ZZ9000",
         SubWindow,joywin=joy_window(),
         SubWindow,win=WindowObject,MUIA_Window_Title,(ULONG)(config.testing?"ZZUAE Testing " ZU_VERSION:"ZZUAE Setup " ZU_VERSION),MUIA_Window_ID,0x5a554145,
-        MUIA_Window_Width,620,MUIA_Window_Height,430,
+        MUIA_Window_Width,620,MUIA_Window_Height,620,
         WindowContents,VGroup,MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,MUIA_Group_Spacing,4,
-            Child,ListviewObject,MUIA_VertWeight,100,MUIA_Listview_Input,FALSE,
+            Child,ListviewObject,MUIA_VertWeight,100,MUIA_FixHeight,log_height,MUIA_Listview_Input,FALSE,
                 MUIA_Listview_List,loglist=ListObject,ReadListFrame,MUIA_Font,MUIV_Font_Fixed,
                 MUIA_List_ConstructHook,MUIV_List_ConstructHook_String,MUIA_List_DestructHook,MUIV_List_DestructHook_String,End,End,
             Child,settings=VGroup,MUIA_VertWeight,0,

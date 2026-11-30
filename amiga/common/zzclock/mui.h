@@ -22,7 +22,9 @@ static Object *zzclock_button(const char *s){
   MUIA_Text_PreParse,(ULONG)"\33c",MUIA_Text_Contents,(ULONG)s,End;
 }
 static Object *zzclock_panel(void){
- return VGroup,GroupFrameT("ZZOverclock"),MUIA_VertWeight,0,
+ return VGroup,GroupFrame,MUIA_VertWeight,0,
+  Child,TextObject,MUIA_Text_PreParse,(ULONG)"\33b",
+   MUIA_Text_Contents,(ULONG)"ZZOverclock",End,
   Child,HGroup,MUIA_VertWeight,0,
    Child,zzclock_choice=CycleObject,MUIA_Cycle_Entries,(ULONG)zzclock_labels,
     MUIA_CycleChain,TRUE,MUIA_FixWidth,216,MUIA_Disabled,TRUE,End,
