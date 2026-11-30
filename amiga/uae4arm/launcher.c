@@ -68,6 +68,12 @@ static Object *cycle(const char **entries){return CycleObject,MUIA_CycleChain,1,
 static struct TextFont *launcher_font;
 static Object *button(const char*s){return TextObject,ButtonFrame,MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_Background,MUII_ButtonBack,MUIA_Text_Contents,(ULONG)s,MUIA_Text_PreParse,(ULONG)"\33c",MUIA_CycleChain,1,MUIA_FixWidthTxt,(ULONG)s,MUIA_InnerTop,2,MUIA_InnerBottom,2,MUIA_HorizWeight,0,End;}
 static Object *media_button(const char*s,unsigned width){Object*b=button(s);set(b,MUIA_FixWidth,width);return b;}
+static Object *launch_button(void){return TextObject,ButtonFrame,
+    MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,
+    MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_CycleChain,1,
+    MUIA_Background,(ULONG)"2:re0e0e0e0,40404040,40404040",
+    MUIA_Text_Contents,(ULONG)"Launch",MUIA_Text_PreParse,(ULONG)"\33c\33b",
+    MUIA_FixWidth,128,MUIA_HorizWeight,0,MUIA_InnerTop,2,MUIA_InnerBottom,2,End;}
 static Object *field(void){return StringObject,StringFrame,MUIA_CycleChain,1,MUIA_String_MaxLen,ZU_PATH,End;}
 static void note(const char *s){
     if(loglines>=200){DoMethod(loglist,MUIM_List_Remove,MUIV_List_Remove_First);loglines--;}
@@ -450,7 +456,7 @@ int main(int argc,char **argv){
                     Child,HGroup,MUIA_FixWidth,208,MUIA_Group_Spacing,4,Child,disk1button=media_button("Browse...",80),Child,HSpace(0),Child,eject1button=media_button("Eject",48),End,
                     Child,hdfbus=cycle(disk_buses),Child,hdffield=field(),
                     Child,HGroup,MUIA_FixWidth,208,MUIA_Group_Spacing,4,Child,hdfbutton=media_button("Mount...",80),Child,HSpace(0),Child,usbbutton=media_button("USB SD",64),Child,ejecthdfbutton=media_button("Eject",48),End,End,End,
-            Child,HGroup,MUIA_VertWeight,0,Child,HSpace(0),Child,save=button("Save"),Child,start=button("Start"),Child,cancel=button("Cancel"),End,
+            Child,HGroup,MUIA_VertWeight,0,Child,HSpace(0),Child,save=button("Save"),Child,start=launch_button(),Child,cancel=button("Cancel"),End,
         End,End,End;
     if(!app)goto done;
     zzclock_wire(app);
@@ -486,7 +492,7 @@ int main(int argc,char **argv){
     notify(start,MUIA_Pressed,FALSE,ID_START);notify(save,MUIA_Pressed,FALSE,ID_SAVE);
     notify(rombutton,MUIA_Pressed,FALSE,ID_ROM);notify(diskbutton,MUIA_Pressed,FALSE,ID_DISK);
     notify(disk1button,MUIA_Pressed,FALSE,ID_DISK1);notify(eject1button,MUIA_Pressed,FALSE,ID_EJECT1);
-    set(disk1field,MUIA_ShortHelp,(ULONG)"Optional second ADF. Selected before Start; games must support DF1.");
+    set(disk1field,MUIA_ShortHelp,(ULONG)"Optional second ADF. Selected before Launch; games must support DF1.");
     notify(usbbutton,MUIA_Pressed,FALSE,ID_USB_SD);
     notify(eject0button,MUIA_Pressed,FALSE,ID_EJECT0);notify(hdfbutton,MUIA_Pressed,FALSE,ID_HDF);notify(ejecthdfbutton,MUIA_Pressed,FALSE,ID_EJECT_HDF);
     notify(testoutput,MUIA_Cycle_Active,MUIV_EveryTime,ID_OUTPUT);

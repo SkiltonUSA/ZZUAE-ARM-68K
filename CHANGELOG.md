@@ -5,6 +5,7 @@
 - Enlarge the status/log pane on taller screens, retaining compact sizing on small screens.
 - Place the bold ZZOverclock heading inside its frame so it remains fully visible.
 - Remove the two clock explanation lines; Refresh/Apply results remain in the main log.
+- Rename Start to Launch, with a wider red button and centred bold text.
 
 - Give media folders labelled, purpose-specific icons instead of reusing the launcher logo.
 - Save an icons-only Workbench drawer with aligned icons and a useful window size.

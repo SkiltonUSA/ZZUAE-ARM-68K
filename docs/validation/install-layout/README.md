@@ -61,3 +61,9 @@ configuration checks and AmiPkg doctor. The updated setup screenshot shows the
 620×547 window with both explanatory lines removed. See `clock-clean-install.log`,
 `clock-clean-verification.log` and `clock-clean-verified.json`. This check opens
 and closes the launcher only; it is not gameplay or loading-panel acceptance.
+
+The later Launch-button update uses `.context/layout-101-launch-button`.
+The 128-pixel red button has centred bold text and retains the existing launch
+action. Physical setup screenshot confirms its appearance. Installation, all
+14 file/configuration checks and AmiPkg doctor pass; see `launch-button-*.log`
+and `launch-button-verified.json`. Players are retained unchanged.
