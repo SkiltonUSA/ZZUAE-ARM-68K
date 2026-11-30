@@ -1,7 +1,7 @@
 {
   "application_version": "1.0.1 Beta",
   "package_version": "1.0.1-beta",
-  "launcher_sha256": "38cd51f81e277316be08b53360aca56eaedf3233c58f4418acac2131fbbe9f32",
+  "launcher_sha256": "1395bd308bb64b0cd16442e1fa77e34357ea71489ef3f36be193c457ca7a30f5",
   "layout": 1,
   "base_installer_sha256": "bf43cade6b41010cf375947fc6c4293f966177ea25d5e92ef1d4d6c54d7e12ff",
   "retained_executables": {

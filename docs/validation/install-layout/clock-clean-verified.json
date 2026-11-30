@@ -1,0 +1,21 @@
+{
+  "installer_sha256": "5a9528b36e8de8e9914a520d617b14040f02119369060e73d6607011fc2d8d73",
+  "files_checked": [
+    "Support/PackageManager/ZZDocIcons",
+    "Support/PackageManager/ZZOrganize",
+    "Support/PackageManager/ZZUAE-MakeIcon",
+    "Support/Runtime/Install-Scanlines",
+    "Support/Runtime/Scanlines/ZZScanlines",
+    "Support/Runtime/Scanlines/ZZScanlinesGUI",
+    "Support/Runtime/ZZClock",
+    "Support/Runtime/ZZUAE-Cyclone",
+    "Support/Runtime/ZZUAE-FPU",
+    "Support/Runtime/ZZUAE-JIT",
+    "Support/Runtime/ZZUAE-Player",
+    "ZZUAE",
+    "licence.txt",
+    "readme.txt"
+  ],
+  "configurations_preserved": true,
+  "doctor": "[OK]\namipkg                   OK (1 file(s))\nzzuae                    OK (32 file(s))\nAll packages healthy."
+}

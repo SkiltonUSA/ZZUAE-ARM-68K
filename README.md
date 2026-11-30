@@ -3,7 +3,7 @@
 <!-- current-release -->
 
 The main drawer contains the launcher, README, licence and media folders. Settings, players, logs and supporting files are grouped under `Support`. [Folder layout and upgrades](docs/installation-layout.md).
-The setup window includes a larger status/log pane on taller screens and a clear ZZOverclock heading inside its settings box.
+The setup window includes a larger status/log pane on taller screens and a clear ZZOverclock heading inside its settings box. Clock results appear in the main log.
 
 
 **1.0.1 Beta:** organised installation folders, a fitted Workbench drawer and readable launch panels. Validated player binaries are retained unchanged with their original build IDs; [package identities](docs/installer-refresh-inputs.json) record their hashes. Known compatibility and experimental-feature limits still apply. Media folders have distinct, labelled icons.

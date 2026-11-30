@@ -9,7 +9,7 @@
 #include "policy.h"
 
 enum { ZZCLOCK_REFRESH=7901, ZZCLOCK_APPLY=7902 };
-static Object *zzclock_choice,*zzclock_apply,*zzclock_refresh,*zzclock_text;
+static Object *zzclock_choice,*zzclock_apply,*zzclock_refresh;
 static struct zo_status zzclock_status;
 static int zzclock_valid;
 static const char *zzclock_labels[]={"666.7 MHz (standard)","800 MHz (experimental)",NULL};
@@ -30,9 +30,6 @@ static Object *zzclock_panel(void){
     MUIA_CycleChain,TRUE,MUIA_FixWidth,216,MUIA_Disabled,TRUE,End,
    Child,zzclock_apply=zzclock_button("Apply"),
    Child,zzclock_refresh=zzclock_button("Refresh"),Child,HSpace(0),End,
-  Child,zzclock_text=TextObject,MUIA_Text_SetMin,FALSE,
-   MUIA_Text_Contents,(ULONG)"Refresh to check clock firmware.",End,
-  Child,TextObject,MUIA_Text_Contents,(ULONG)"Optional. Standard speed works without the clock service.",End,
   End;
 }
 static void zzclock_wire(Object *application){
@@ -103,7 +100,6 @@ static const char *zzclock_event(ULONG id,int busy){
  snprintf(zzclock_message,sizeof zzclock_message,"Current: %u.%u MHz   Temperature: %u.%u C",
   zzclock_status.mhz10/10,zzclock_status.mhz10%10,zzclock_status.temp10/10,zzclock_status.temp10%10);
 done:
- set(zzclock_text,MUIA_Text_Contents,(ULONG)zzclock_message);
  set(zzclock_choice,MUIA_Disabled,busy||!zzclock_valid);
  set(zzclock_apply,MUIA_Disabled,busy||!zzclock_valid||!zo_can_apply(&zzclock_status));
  return zzclock_message;

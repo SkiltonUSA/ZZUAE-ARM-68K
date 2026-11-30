@@ -52,3 +52,12 @@ The pane-update signed installer completed with RC 0. All 14 checked binaries/
 documents match, configuration hashes are preserved, and AmiPkg doctor reports
 both packages healthy. The previous installation evidence describes the earlier
 presentation build; `verified.json` records the current installer hash.
+
+The two explanatory clock lines have been removed. Refresh and Apply continue
+to report status/errors to the top log pane; clock controls and checks are unchanged.
+
+The installed clock wording cleanup passes all 14 recorded file checks, preserved
+configuration checks and AmiPkg doctor. The updated setup screenshot shows the
+620×547 window with both explanatory lines removed. See `clock-clean-install.log`,
+`clock-clean-verification.log` and `clock-clean-verified.json`. This check opens
+and closes the launcher only; it is not gameplay or loading-panel acceptance.
