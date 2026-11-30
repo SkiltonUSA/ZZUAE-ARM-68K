@@ -124,6 +124,16 @@ def refresh(spec, key, signer, lha, output):
             files = read_lha(old_data)
             for doc in documents:
                 files.pop(doc, None)
+            # Explicit layout upgrades move/remove only members in the verified base.
+            for old, new in spec.get('relocations', {}).get(ident, {}).items():
+                data = files.pop(old)
+                if new is not None:
+                    path = PurePosixPath(new)
+                    if path.is_absolute() or '..' in path.parts or ':' in new or new in files:
+                        raise ValueError('Invalid/conflicting relocation: ' + new)
+                    files[new] = data
+            if ident in spec.get('recipes', {}):
+                package['recipe'] = spec['recipes'][ident]
             for name, change in spec['changes'].get(ident, {}).items():
                 data = Path(change['source']).read_bytes()
                 if sha(data) != change['sha256']:
@@ -196,6 +206,11 @@ def refresh(spec, key, signer, lha, output):
         for name in outer:
             if name.endswith(('.secret', '.pem')) or '/lease' in name:
                 raise ValueError('Private file in installer: ' + name)
+        new_folder = spec.get('installer_folder', folder)
+        if new_folder != folder:
+            if PurePosixPath(new_folder).name != new_folder or any(c in new_folder for c in '\\:\r\n') or new_folder in ('.', '..'):
+                raise ValueError('Invalid installer folder')
+            outer = {(new_folder + n[len(folder):] if n == folder + '.info' or n.startswith(folder + '/') else n): b for n, b in outer.items()}
         output = output.resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         write_lha(outer, output, lha)

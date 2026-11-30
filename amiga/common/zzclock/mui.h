@@ -46,7 +46,7 @@ static int zzclock_helper(const char *args){
  char tool[512],quoted[1026],command[1100],logpath[64];LONG rc;FILE *f;
  zzclock_report[0]=0;
  if(!NameFromLock(GetProgramDir(),(STRPTR)tool,sizeof tool)||
-    !AddPart((STRPTR)tool,"ZZClock",sizeof tool))return 0;
+    !AddPart((STRPTR)tool,"Support/Runtime/ZZClock",sizeof tool))return 0;
  /* PROGDIR changes inside SystemTags' shell. Resolve it in this process. */
  {
   unsigned i,n=0;quoted[n++]='"';

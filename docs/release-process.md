@@ -31,3 +31,20 @@ project licence, and `about.txt` with credits. Retain all component licence
 notices. Root component-archive documents stay outside the application
 copyTree, so they do not consume installed-file receipt slots. The release
 checker verifies these documents against the source repository.
+
+## Organised installation layout
+
+Build the launcher and migration helpers in an isolated directory:
+
+```sh
+python3 scripts/build_install_layout.py --output-dir "$PWD/.context/layout-release"
+python3 scripts/package_layout_release.py --base /path/to/accepted-amipkg.lha \
+  --output-dir "$PWD/.context/layout-release" --version 1.0.1 \
+  --signing-key /private/release.key --signer /path/to/amipkg-repo-sign \
+  --lha /path/to/lha
+```
+
+The repacker retains accepted player executables and records their hashes in
+`Support/Docs/Release-builds.json`. Validate fresh installation, repeat
+installation, migration, preserved preferences, player launch/exit and package
+receipts on the Amiga. Folder details: [installation layout](installation-layout.md).

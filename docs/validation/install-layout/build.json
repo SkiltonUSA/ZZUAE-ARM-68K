@@ -1,0 +1,28 @@
+{
+  "version": "1.0.1",
+  "scope": "Launcher, saved Workbench drawer view and installation paths; retained player/core binaries.",
+  "outputs": {
+    "ZZUAE": "c0e4ca1d4e615a6298c9964a833de17e0d36c7a86ce3936ca377df720e8e4d4e",
+    "ZZDocIcons": "401ecd815c6db0d7a2c39eb26e87ee59b09a98624d1fd3d30d962ffac76bed2b",
+    "ZZOrganize": "de14108c9321ea087de7a80f312bcbae34d5d2cd30a5c19aa91fe10c34c37453"
+  },
+  "status": "Installed production package: executable/document hashes and AmiPkg doctor pass; configuration hashes preserved.",
+  "installer_sha256": "d9d3511b744022b095da9d11e5f9d7adcc6dfd467134aa8d0256dbb196950561",
+  "installed_files_verified": [
+    "Support/PackageManager/ZZDocIcons",
+    "Support/PackageManager/ZZOrganize",
+    "Support/PackageManager/ZZUAE-MakeIcon",
+    "Support/Runtime/Install-Scanlines",
+    "Support/Runtime/Scanlines/ZZScanlines",
+    "Support/Runtime/Scanlines/ZZScanlinesGUI",
+    "Support/Runtime/ZZClock",
+    "Support/Runtime/ZZUAE-Cyclone",
+    "Support/Runtime/ZZUAE-FPU",
+    "Support/Runtime/ZZUAE-JIT",
+    "Support/Runtime/ZZUAE-Player",
+    "ZZUAE",
+    "licence.txt",
+    "readme.txt"
+  ],
+  "configuration_hashes_preserved": true
+}

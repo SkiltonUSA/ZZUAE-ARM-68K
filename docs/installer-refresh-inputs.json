@@ -1,34 +1,22 @@
 {
-  "application_version": "1.0.0 Beta",
-  "package_version": "1.0.0-beta",
-  "launcher_sha256": "f41b6db53f2a7840b728d0248768cb1743615081f01b057a9fee80de62f3fa6a",
-  "previous_release": "v0.6.4-beta",
-  "base_installer_sha256": "95889f67bc81b387dadeed028b625c214f42e7200b77e6e3158e5156df5bffcd",
+  "application_version": "1.0.1 Beta",
+  "package_version": "1.0.1-beta",
+  "launcher_sha256": "c0e4ca1d4e615a6298c9964a833de17e0d36c7a86ce3936ca377df720e8e4d4e",
+  "layout": 1,
+  "base_installer_sha256": "bf43cade6b41010cf375947fc6c4293f966177ea25d5e92ef1d4d6c54d7e12ff",
   "retained_executables": {
-    "ZZUAE/Install-Scanlines": "cf300fb5169aefd224205fa14feaf79eac18c933ecc37300e5250ae8205ed00a",
-    "ZZUAE/Scanlines/ZZScanlines": "973a23c9bf0a867cba8fe8ed069baeaf90a632ac47ed32a7f5635197492e5757",
-    "ZZUAE/Scanlines/ZZScanlinesGUI": "5eeabbb5a691ee5d6c99e134b9e5909599415f2a6d35961c4f2150f158d0cedd",
-    "ZZUAE/ZZClock": "b0ab72855e3e1aa9e5a9cf072ff3f7e2892b70f4b2b7193f000ff26381edf4d0",
-    "ZZUAE/ZZUAE-Cyclone": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9",
-    "ZZUAE/ZZUAE-FPU": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
-    "ZZUAE/ZZUAE-JIT": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
-    "ZZUAE/ZZUAE-MakeIcon": "656e415b2e7e4774b33ef0ceb20a23cecd6aa3ee2ce1ad792e7868ac23106a9a",
-    "ZZUAE/ZZUAE-Player": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688"
+    "ZZUAE/Support/Runtime/Install-Scanlines": "cf300fb5169aefd224205fa14feaf79eac18c933ecc37300e5250ae8205ed00a",
+    "ZZUAE/Support/Runtime/Scanlines/ZZScanlines": "973a23c9bf0a867cba8fe8ed069baeaf90a632ac47ed32a7f5635197492e5757",
+    "ZZUAE/Support/Runtime/Scanlines/ZZScanlinesGUI": "5eeabbb5a691ee5d6c99e134b9e5909599415f2a6d35961c4f2150f158d0cedd",
+    "ZZUAE/Support/Runtime/ZZClock": "b0ab72855e3e1aa9e5a9cf072ff3f7e2892b70f4b2b7193f000ff26381edf4d0",
+    "ZZUAE/Support/Runtime/ZZUAE-Cyclone": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9",
+    "ZZUAE/Support/Runtime/ZZUAE-FPU": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
+    "ZZUAE/Support/Runtime/ZZUAE-JIT": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+    "ZZUAE/Support/PackageManager/ZZUAE-MakeIcon": "656e415b2e7e4774b33ef0ceb20a23cecd6aa3ee2ce1ad792e7868ac23106a9a",
+    "ZZUAE/Support/Runtime/ZZUAE-Player": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688"
   },
-  "player_policy": "Exact validated runtime executables retained. Their original embedded versions remain distinct from the current launcher/package version.",
-  "release_tag": "v1.0.0-beta",
+  "player_policy": "Exact accepted 1.0.0 runtime executables; launcher/install paths changed.",
+  "release_tag": "v1.0.1-beta",
   "launcher_member": "ZZUAE/ZZUAE",
-  "readme_member": "ZZUAE/README.md",
-  "replacements": {
-    "zzuae": {
-      "ZZUAE/CHANGELOG.md": "d524fffe99647297a0f097215a03eae810e6276fb1196784664ede64379210f8",
-      "ZZUAE/README.md": "6e4f6649bf334b5cccaa1f83e9a8b78cdea2187ce6569b37b0691c38d03d4cb9",
-      "ZZUAE/ReadMe.txt": "6e4f6649bf334b5cccaa1f83e9a8b78cdea2187ce6569b37b0691c38d03d4cb9",
-      "ZZUAE/Release-notes.md": "bfcf95389db1b291635475d00998bbcadc852e2c92b6fa69c28de4d12408dbdc",
-      "ZZUAE/ZZUAE": "f41b6db53f2a7840b728d0248768cb1743615081f01b057a9fee80de62f3fa6a",
-      "ZZUAE/Release-builds.json": "fb72e9cb43896a8beed4842d54d6e31f5532334e2889b308cefefc7c69872b3b",
-      "ZZUAE/licence.txt": "0204b6796d5ab6ff7e9331dd6e27c34f427d60adfb28977ade360b4beb4d9242",
-      "ZZUAE/about.txt": "40ada0579ec545e15f489ff62a19101c32f8d148c8cee6300b30de693d299f93"
-    }
-  }
+  "readme_member": "ZZUAE/readme.txt"
 }

@@ -1,0 +1,59 @@
+{
+  "app": "ZZUAE",
+  "version": 1,
+  "keep": [
+    "ROMs",
+    "Disks",
+    "Games",
+    "Programs",
+    "Music",
+    "Shared",
+    "Snapshots",
+    "Artwork"
+  ],
+  "moves": {
+    "States": "Support/States",
+    "Profiles": "Support/Config/Profiles",
+    "Players": "Support/Runtime/Players",
+    "Tools": "Support/Runtime/Tools",
+    "Assets": "Support/Runtime/Assets",
+    "Scanlines": "Support/Runtime/Scanlines",
+    "PackageManager": "Support/PackageManager",
+    "Backup": "Support/Backup",
+    "Licenses": "Support/Licenses",
+    "Notices": "Support/Licenses/Notices",
+    "zx84": "Support/Licenses/zx84",
+    "records": "Support/Docs/records",
+    "Screenshots": "Support/Runtime/Screenshots",
+    "Cache": "Support/Cache"
+  },
+  "runtime": [
+    "ZZClock",
+    "Install-Scanlines",
+    "ZZNextAudio",
+    "ZZNextDisk",
+    "ZZC64Player",
+    "ZZFceux-ui",
+    "ZZSnes-ui",
+    "ZZSnes-FX",
+    "ZZUAE-Player",
+    "ZZUAE-JIT",
+    "ZZUAE-FPU",
+    "ZZUAE-Cyclone"
+  ],
+  "installer": [
+    "MakeIcon",
+    "ZZUAE-MakeIcon",
+    "ZZ8-Bit-MakeIcon"
+  ],
+  "config": [
+    "InstalledModels",
+    "InstalledModels.bak",
+    "Library.pre-browser"
+  ],
+  "cache": [
+    "Run-player",
+    "Player.exit",
+    "Player.ready"
+  ]
+}

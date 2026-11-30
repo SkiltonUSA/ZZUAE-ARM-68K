@@ -1,0 +1,23 @@
+[OK]
+SD032G:Dev/AppLayout/TestUAE/States -> SD032G:Dev/AppLayout/TestUAE/Support/States
+SD032G:Dev/AppLayout/TestUAE/PackageManager -> SD032G:Dev/AppLayout/TestUAE/Support/PackageManager
+SD032G:Dev/AppLayout/TestUAE/Library.cfg -> SD032G:Dev/AppLayout/TestUAE/Support/Config/Library.cfg
+SD032G:Dev/AppLayout/TestUAE/LICENSE-test -> SD032G:Dev/AppLayout/TestUAE/Support/Licenses/LICENSE-test
+CHECK: 4 moves, no files changed.
+SD032G:Dev/AppLayout/TestUAE/States -> SD032G:Dev/AppLayout/TestUAE/Support/States
+SD032G:Dev/AppLayout/TestUAE/PackageManager -> SD032G:Dev/AppLayout/TestUAE/Support/PackageManager
+SD032G:Dev/AppLayout/TestUAE/Library.cfg -> SD032G:Dev/AppLayout/TestUAE/Support/Config/Library.cfg
+SD032G:Dev/AppLayout/TestUAE/LICENSE-test -> SD032G:Dev/AppLayout/TestUAE/Support/Licenses/LICENSE-test
+Layout complete: 4 moves; ROM/media paths retained.
+Organised layout already installed.
+CHECK=0
+MIGRATE=0
+REPEAT=0
+settings-preserved
+media-preserved
+state-preserved
+receipt-preserved
+Directory "SD032G:Dev/AppLayout/TestUAE" on Saturday 04-Feb-78
+ROMs                            Dir ----rwed Today     23:06:18
+Support                         Dir ----rwed Today     23:06:19
+2 directories - 4 blocks used

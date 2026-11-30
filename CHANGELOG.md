@@ -1,5 +1,18 @@
 # ZZUAE changelog
 
+## 1.0.1 Beta
+
+- Give media folders labelled, purpose-specific icons instead of reusing the launcher logo.
+- Save an icons-only Workbench drawer with aligned icons and a useful window size.
+- Paint launch feedback immediately in an Intuition window, with refresh handling.
+
+- Organise settings, players, guides, licences, logs and installation records under `Support`.
+- Keep the launcher, README, licence and media folders in the main drawer.
+- Preserve media paths and existing saves during same-volume upgrades; refuse collisions.
+- Retain the validated player binaries and ARM payloads unchanged.
+- [Installation layout](docs/installation-layout.md).
+
+
 ## 1.0.0 Beta
 
 - Versioned Beta launcher and signed offline AmiPkg release; validated emulation players are retained byte-for-byte and identified separately.

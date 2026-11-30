@@ -74,7 +74,8 @@ static void note(const char *s){
     DoMethod(loglist,MUIM_List_InsertSingle,(ULONG)s,MUIV_List_Insert_Bottom);loglines++;
     set(loglist,MUIA_List_Active,MUIV_List_Active_Bottom);
 }
-static int path(char *dst,const char *name){strcpy(dst,appdir);return AddPart(dst,(STRPTR)name,ZU_PATH);}
+#include "../../distribution/layout/layout.h"
+static int path(char *dst,const char *name){char rel[ZU_PATH];if(!zz_relative(rel,sizeof rel,name))return 0;strcpy(dst,appdir);return AddPart(dst,rel,ZU_PATH);}
 static void notify(Object *o,ULONG attr,ULONG value,ULONG id){DoMethod(o,MUIM_Notify,attr,value,(ULONG)app,2,MUIM_Application_ReturnID,id);}
 #include "../common/zzclock/mui.h"
 #include "joystick_ui.h"

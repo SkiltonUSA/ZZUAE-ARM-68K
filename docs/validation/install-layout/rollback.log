@@ -1,0 +1,8 @@
+[OK]
+SD032G:Dev/AppLayout/Rollback/Library.cfg -> SD032G:Dev/AppLayout/Rollback/Support/Config/Library.cfg
+SD032G:Dev/AppLayout/Rollback/LICENSE-test -> SD032G:Dev/AppLayout/Rollback/Support/Licenses/LICENSE-test
+Migration failed; restoring original paths.
+ROLLBACK=20
+old-settings
+licence
+SD032G:Dev/AppLayout/Rollback/Library.cfg -> SD032G:Dev/AppLayout/Rollback/Support/Config/Library.cfg
