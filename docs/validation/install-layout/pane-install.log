@@ -1,0 +1,16 @@
+UAE-icons-download 0 [OK] (no output)
+UAE-icons-extract 0 g: (       0/   31944)  ZZUAE-1.0.1-Installer/readme.txtK14C   3194414C   31944
+27m Extracting: (       0/    3716)  ZZUAE-1.0.1-Installer.infoK14C    371614C    3716
+27m27 files extracted, all files OK.K
+
+Operation successful.
+ p27m
+WAIT UAE-icons-install 60
+UAE-icons-install 0 tilities/ZZScanlines/ZZScanlinesGUI
+Xanxi scanline tools ready.
+0 added; existing tools preserved.
+Compatible FPGA firmware is required.
+Firmware and startup files were not changed.
+Installation complete. Open ZZUAE in the selected drawer.
+CHILD_RC=0
+ALL FINAL INSTALLERS COMPLETED

@@ -47,3 +47,8 @@ A600 boot without the USB HDF passes clean exit, register restoration and
 owned-memory release (`loading-exit.log`); storage reports no accesses. The
 first loading capture showed an empty panel, so loading appearance is still
 not accepted. No new gameplay, audio-listening or performance claim.
+
+The pane-update signed installer completed with RC 0. All 14 checked binaries/
+documents match, configuration hashes are preserved, and AmiPkg doctor reports
+both packages healthy. The previous installation evidence describes the earlier
+presentation build; `verified.json` records the current installer hash.
