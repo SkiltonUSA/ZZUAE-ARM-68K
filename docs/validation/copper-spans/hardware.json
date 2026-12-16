@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-16",
+  "hardware": "A4000TX, ZZ9000, 800 MHz KEEP",
+  "video": "PAL, MAX, scanlines off",
+  "runs": [
+    {
+      "pair": 1,
+      "case": "Banshee demo",
+      "variant": "020-full",
+      "guest": {
+        "dispatches": "10326784",
+        "cycles": "108766579",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "800"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 11832142,
+      "host_sha256": "825ec506d1a070b3506bebaed5caf21a8d8101f1cf1c6185ec5f8346d48d3633",
+      "arm_elf_sha256": "0ab1a3ff472626a9282f2d3109bade24fc48ff7bfb4f0b9a05a6a40f443b0f34"
+    },
+    {
+      "pair": 1,
+      "case": "Banshee demo",
+      "variant": "020-ref",
+      "guest": {
+        "dispatches": "10326784",
+        "cycles": "108766579",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "800"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 12232698,
+      "host_sha256": "0108e35c54c04fa2eb2d2559922dced69a6feb1632cec5f45128ee117d6e6c05",
+      "arm_elf_sha256": "dfe95228979a723a69288c0598671c2c13b2536062c37dd2dd5925eac5cebc66"
+    },
+    {
+      "pair": 1,
+      "case": "Banshee demo",
+      "variant": "020-ref",
+      "guest": {
+        "dispatches": "10326784",
+        "cycles": "108766579",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "800"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 12264930,
+      "host_sha256": "0108e35c54c04fa2eb2d2559922dced69a6feb1632cec5f45128ee117d6e6c05",
+      "arm_elf_sha256": "dfe95228979a723a69288c0598671c2c13b2536062c37dd2dd5925eac5cebc66"
+    },
+    {
+      "pair": 1,
+      "case": "Banshee demo",
+      "variant": "020-full",
+      "guest": {
+        "dispatches": "10326784",
+        "cycles": "108766579",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "800"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 11827480,
+      "host_sha256": "825ec506d1a070b3506bebaed5caf21a8d8101f1cf1c6185ec5f8346d48d3633",
+      "arm_elf_sha256": "0ab1a3ff472626a9282f2d3109bade24fc48ff7bfb4f0b9a05a6a40f443b0f34"
+    },
+    {
+      "pair": 2,
+      "case": "Banshee demo",
+      "variant": "020-ref",
+      "guest": {
+        "dispatches": "16051091",
+        "cycles": "162760566",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "1200"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 24255472,
+      "host_sha256": "0108e35c54c04fa2eb2d2559922dced69a6feb1632cec5f45128ee117d6e6c05",
+      "arm_elf_sha256": "dfe95228979a723a69288c0598671c2c13b2536062c37dd2dd5925eac5cebc66",
+      "presented": 726,
+      "elapsed_us": 24411889,
+      "p96_us": 5110029,
+      "copy_wait_us": 2341606,
+      "audio_completed": 529408,
+      "audio_gaps": 0
+    },
+    {
+      "pair": 2,
+      "case": "Banshee demo",
+      "variant": "020-full",
+      "guest": {
+        "dispatches": "16051091",
+        "cycles": "162760566",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "1200"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 24231852,
+      "host_sha256": "825ec506d1a070b3506bebaed5caf21a8d8101f1cf1c6185ec5f8346d48d3633",
+      "arm_elf_sha256": "0ab1a3ff472626a9282f2d3109bade24fc48ff7bfb4f0b9a05a6a40f443b0f34",
+      "presented": 823,
+      "elapsed_us": 24383853,
+      "p96_us": 5785647,
+      "copy_wait_us": 2662660,
+      "audio_completed": 529408,
+      "audio_gaps": 0
+    },
+    {
+      "pair": 3,
+      "case": "Frontier",
+      "variant": "000-full",
+      "guest": {
+        "instructions": "5151275",
+        "cycles": "59655266",
+        "hash": "d56a6f94",
+        "pc": "00fc0d14",
+        "frames": "1100"
+      },
+      "final_rgb565_md5": "e0e4ea51c999db25102d8ca3b5b50066",
+      "clean_exit": true,
+      "boot_us": 12873576,
+      "host_sha256": "d73eac4f06b5ee50aac6b9b2afe0e80d4e58b4d17fee8f468f227bef26b2cf7b",
+      "arm_elf_sha256": "27358fd9c53dc3ad3e5d0bdbc78574700a5f1e29df86631d8df0dc226950345f"
+    },
+    {
+      "pair": 3,
+      "case": "Frontier",
+      "variant": "000-ref",
+      "guest": {
+        "instructions": "5151275",
+        "cycles": "59655266",
+        "hash": "d56a6f94",
+        "pc": "00fc0d14",
+        "frames": "1100"
+      },
+      "final_rgb565_md5": "e0e4ea51c999db25102d8ca3b5b50066",
+      "clean_exit": true,
+      "boot_us": 12634469,
+      "host_sha256": "c1d3dc6882066a91e20a09cceec1d95bbf075a7bf52517b1e6a0ba6245f79589",
+      "arm_elf_sha256": "37b29349368b02b287977bcc9226c594e17b2af0708c7e452ce7d87e2da878b3"
+    },
+    {
+      "pair": 4,
+      "case": "State of the Art",
+      "variant": "000-ref",
+      "guest": {
+        "instructions": "9039457",
+        "cycles": "111623278",
+        "hash": "9da31d00",
+        "pc": "0003f2da",
+        "frames": "1000"
+      },
+      "final_rgb565_md5": "5c86cd5fe1f9c5f8025d1232302050a5",
+      "clean_exit": true,
+      "boot_us": 14826144,
+      "host_sha256": "c1d3dc6882066a91e20a09cceec1d95bbf075a7bf52517b1e6a0ba6245f79589",
+      "arm_elf_sha256": "37b29349368b02b287977bcc9226c594e17b2af0708c7e452ce7d87e2da878b3"
+    },
+    {
+      "pair": 4,
+      "case": "State of the Art",
+      "variant": "000-full",
+      "guest": {
+        "instructions": "9039457",
+        "cycles": "111623278",
+        "hash": "9da31d00",
+        "pc": "0003f2da",
+        "frames": "1000"
+      },
+      "final_rgb565_md5": "5c86cd5fe1f9c5f8025d1232302050a5",
+      "clean_exit": true,
+      "boot_us": 15172797,
+      "host_sha256": "d73eac4f06b5ee50aac6b9b2afe0e80d4e58b4d17fee8f468f227bef26b2cf7b",
+      "arm_elf_sha256": "27358fd9c53dc3ad3e5d0bdbc78574700a5f1e29df86631d8df0dc226950345f"
+    },
+    {
+      "pair": 5,
+      "case": "Banshee demo",
+      "variant": "020-dev",
+      "guest": {
+        "dispatches": "16051091",
+        "cycles": "162760566",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "1200"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 24230160,
+      "host_sha256": "f1ac77fa24977055e17f5ec975824550cbe13e5610e1285a65a71ad1dba0c038",
+      "arm_elf_sha256": "0ab1a3ff472626a9282f2d3109bade24fc48ff7bfb4f0b9a05a6a40f443b0f34",
+      "presented": 835,
+      "elapsed_us": 24369649,
+      "p96_us": 5917924,
+      "copy_wait_us": 2690299,
+      "audio_completed": 529408,
+      "audio_gaps": 0
+    },
+    {
+      "pair": 5,
+      "case": "Banshee demo",
+      "variant": "020-ref",
+      "guest": {
+        "dispatches": "16051091",
+        "cycles": "162760566",
+        "hash": "b2e003a7",
+        "pc": "00026002",
+        "frames": "1200"
+      },
+      "final_rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "clean_exit": true,
+      "boot_us": 24263708,
+      "host_sha256": "0108e35c54c04fa2eb2d2559922dced69a6feb1632cec5f45128ee117d6e6c05",
+      "arm_elf_sha256": "dfe95228979a723a69288c0598671c2c13b2536062c37dd2dd5925eac5cebc66",
+      "presented": 712,
+      "elapsed_us": 24407608,
+      "p96_us": 5061130,
+      "copy_wait_us": 2326248,
+      "audio_completed": 529408,
+      "audio_gaps": 0
+    },
+    {
+      "pair": 6,
+      "case": "Frontier",
+      "variant": "000-ref",
+      "guest": {
+        "instructions": "5151275",
+        "cycles": "59655266",
+        "hash": "d56a6f94",
+        "pc": "00fc0d14",
+        "frames": "1100"
+      },
+      "final_rgb565_md5": "e0e4ea51c999db25102d8ca3b5b50066",
+      "clean_exit": true,
+      "boot_us": 12618577,
+      "host_sha256": "c1d3dc6882066a91e20a09cceec1d95bbf075a7bf52517b1e6a0ba6245f79589",
+      "arm_elf_sha256": "37b29349368b02b287977bcc9226c594e17b2af0708c7e452ce7d87e2da878b3"
+    },
+    {
+      "pair": 6,
+      "case": "Frontier",
+      "variant": "000-render",
+      "guest": {
+        "instructions": "5151275",
+        "cycles": "59655266",
+        "hash": "d56a6f94",
+        "pc": "00fc0d14",
+        "frames": "1100"
+      },
+      "final_rgb565_md5": "e0e4ea51c999db25102d8ca3b5b50066",
+      "clean_exit": true,
+      "boot_us": 12637768,
+      "host_sha256": "196b3253accd60a16b66478f848874f16545a664d99721f7e93ad08fc2a4b0a4",
+      "arm_elf_sha256": "ed519ab97fb35da8b6636d84245c9c6866c7da3d4e70caaa9dca5f88914a3e6b"
+    },
+    {
+      "pair": 7,
+      "case": "State of the Art",
+      "variant": "000-render",
+      "guest": {
+        "instructions": "9039457",
+        "cycles": "111623278",
+        "hash": "9da31d00",
+        "pc": "0003f2da",
+        "frames": "1000"
+      },
+      "final_rgb565_md5": "5c86cd5fe1f9c5f8025d1232302050a5",
+      "clean_exit": true,
+      "boot_us": 14900555,
+      "host_sha256": "196b3253accd60a16b66478f848874f16545a664d99721f7e93ad08fc2a4b0a4",
+      "arm_elf_sha256": "ed519ab97fb35da8b6636d84245c9c6866c7da3d4e70caaa9dca5f88914a3e6b"
+    },
+    {
+      "pair": 7,
+      "case": "State of the Art",
+      "variant": "000-ref",
+      "guest": {
+        "instructions": "9039457",
+        "cycles": "111623278",
+        "hash": "9da31d00",
+        "pc": "0003f2da",
+        "frames": "1000"
+      },
+      "final_rgb565_md5": "5c86cd5fe1f9c5f8025d1232302050a5",
+      "clean_exit": true,
+      "boot_us": 14853059,
+      "host_sha256": "c1d3dc6882066a91e20a09cceec1d95bbf075a7bf52517b1e6a0ba6245f79589",
+      "arm_elf_sha256": "37b29349368b02b287977bcc9226c594e17b2af0708c7e452ce7d87e2da878b3"
+    }
+  ]
+}

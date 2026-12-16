@@ -170,9 +170,9 @@ zu_convert_rgb565:
     bx lr
 .size zu_convert_rgb565,.-zu_convert_rgb565
 
-/* Copy a 320/640 RGB565 row to a validated NORMAL, noncacheable bitmap
+/* Copy a 320/640 RGB565 or 32-bit row to a validated NORMAL, noncacheable bitmap
  * mapping (never Device/MMIO). Both addresses are word-aligned; byte count
- * must be 640 or 1280. Caller owns the locked bitmap for the whole leaf.
+ * must be 640, 1280 or 2560. Caller owns the locked bitmap for the whole leaf.
  * Separate section lets production links discard this experimental leaf. */
 .section .text.zu_copy_rgb565,"ax",%progbits
 .global zu_copy_rgb565

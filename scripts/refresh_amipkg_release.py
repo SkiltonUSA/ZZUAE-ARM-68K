@@ -146,6 +146,10 @@ def refresh(spec, key, signer, lha, output):
             for name in list(files):
                 if PurePosixPath(name).name not in ('SHA256SUMS', 'SHA256SUMS.json'):
                     continue
+                # The layout packager supplies a full application index under
+                # Support/Docs. Rebuilding it relative to Docs loses all players.
+                if name.endswith('/Support/Docs/SHA256SUMS') and (ident, name) in replaced:
+                    continue
                 prefix = name.rsplit('/', 1)[0] + '/'
                 hashes = {n[len(prefix):]: sha(b) for n, b in sorted(files.items())
                           if n.startswith(prefix) and n != name}

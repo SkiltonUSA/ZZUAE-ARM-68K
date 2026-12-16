@@ -1,10 +1,10 @@
 # Hard disks (.hdf)
 
-Select **A600** (ECS) or **A1200**, then **Hard disk (.hdf) → Mount…**.
+Select **A600** (ECS) or **A1200**, then **IDE HDF → Mount…**.
 Choose an unpacked RDB hard-disk image from any mounted Workbench drive,
 including an SD card or USB volume. Eject DF0 and DF1 to boot from the hard disk.
-Mounting takes effect on **Start**; disk changes during a session are not supported.
-**Save** remembers the image path.
+The hard disk mounts on **Launch**. Use **Save settings** to remember the path.
+To swap floppies during play, press **Amiga+Esc** and choose DF0 or DF1.
 
 Use a matching A600 Kickstart 2.05 with IDE support; revision 37.350 is used in
 the physical test. The normal compatible 68000 engine works with the A600.
@@ -54,13 +54,14 @@ recovery and bounds. Physical A600 tests booted Workbench 2.0, verified a guest-
 file and confirmed a read-only reboot left the image unchanged.
 [Results and screenshots](records/a600-hdf/README.md).
 
-## Physical USB SD — experimental development build
+## Physical USB SD on A600 and A1200
 
-For an Amiga-formatted SD card containing an RDB hard disk, choose **A600**,
-**68000 compatible** (or **68020 interpreter**, with FPU off), then **USB SD** beside Mount. With a single mounted
+For an Amiga-formatted SD card containing an RDB hard disk, choose **A600** or **A1200**.
+Use **68020 interpreter** with FPU off. A600 also supports **68000 compatible**.
+Select **USB SD** beside Mount. With a single mounted
 USB storage unit, the launcher detects its driver unit and checks its RDB.
 The field displays `USBSD:unit`; this is a physical device, not an HDF filename.
-Select **Read only** and eject DF0/DF1 before Start. Save remembers the selection.
+Select **Read only** and eject DF0/DF1 before **Launch**. **Save settings** remembers the selection.
 If USB units change after reconnecting hardware, select USB SD again.
 
 The initial implementation reads through Poseidon's `usbscsi.device` using
@@ -68,10 +69,8 @@ SCSI READ(10), with 64-bit byte offsets across the host/ARM interface. No physic
 write command is implemented. It does not inherit the file backend's 2 GiB limit.
 A card without an RDB or with unsupported sector size is rejected. Multiple USB
 units require explicit identification rather than choosing a disk arbitrarily.
-The 68020 interpreter supports this path on A600. The newer development
-candidate also boots AGS Classic ECS on A1200 with FPU off and read-only storage;
-the published 0.6.3 launcher retains its A600 restriction. JIT and FPU physical
-USB configurations remain unsupported.
+The 68020 interpreter also boots AGS Classic ECS on A1200 with FPU off and read-only storage.
+JIT and FPU physical USB configurations remain unsupported.
 [Candidate results and audio limits](../../docs/validation/ags-a1200-usb/README.md).
 
 USB detection searches the first 16 sectors for a checksummed RDB, including
@@ -107,7 +106,7 @@ repair was needed.
 
 ## Model Fast RAM candidate
 
-The newer development launcher extends 2/4/8 MiB Fast RAM to A1000, A500,
+The launcher extends 2/4/8 MiB Fast RAM to A1000, A500,
 A500 Plus and A1200. Select an interpreter and FPU off; A1200 uses 68020.
 This does not add IDE/PCMCIA controllers to the earlier models.
 [Model-specific configuration](../../docs/validation/model-memory/README.md).
@@ -125,10 +124,8 @@ The supplied AmigaVision menu reports **Couldn't open screen** on A600/ECS,
 including with 8 MiB Fast RAM available. Its configuration requests an 8-bitplane
 screen. Extra memory does not add AGA graphics: this menu needs the A1200/AGA
 path. The main AmigaVision image is intended for A1200/A4000/CD32, rather than
-the separate optional A600HD productivity setup. Physical USB support in the
-A1200 player remains pending; the existing USB launcher restricts it to the
-A600 compatible 68000 or 68020 interpreter. Games and guest disk writes are not established by a
-successful Workbench boot.
+the separate optional A600HD productivity setup. The A1200 USB boot check used AGS Classic ECS. A successful Workbench boot
+does not establish AmigaVision game compatibility. Physical USB writes are disabled.
 
 Validation used four 1,800-frame A600/Kickstart 37.350 runs: no Fast RAM,
 2 MiB, 4 MiB and 8 MiB. Kickstart's Exec memory list registered each expansion;

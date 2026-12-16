@@ -6,11 +6,41 @@ import json
 from pathlib import Path
 import re
 R=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--launcher',type=Path);p.add_argument('--installer',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--launcher',type=Path);p.add_argument('--installer',type=Path)
+p.add_argument('--installed-launcher',type=Path)
+p.add_argument('--installed-player',type=Path)
+a=p.parse_args()
 record=json.loads((R/'docs/installer-refresh-inputs.json').read_text())
 readme=(R/'README.md').read_text();notes=(R/'docs/release-notes.md').read_text()
 version=record['application_version'];number=re.match(r'\d+\.\d+\.\d+',version).group()
-assert number in readme.split('<!-- current-release -->',1)[0], 'README title needs current version'
+title=readme.split('<!-- current-release -->',1)[0]
+deployment=re.search(r'\[Installed build identities\]\((docs/production-[0-9]+\.json)\)', readme)
+if record.get('updated_executables'):
+ assert deployment, 'Missing link to production build identities'
+if deployment:
+ installed=json.loads((R/deployment[1]).read_text())
+ assert title.startswith('# ZZUAE '+installed['version']+' '), 'README title differs from installed version'
+ assert '## Public AmiPkg download — '+version in readme, 'Public version is not clearly identified'
+ assert installed['version']==version and installed['launcher_sha256']==record['launcher_sha256'], 'Release differs from deployed launcher'
+ assert record['release_tag']=='v'+record['package_version'] and record['package_version']==version.lower().replace(' ', '-')
+ assert '/releases/download/'+record['release_tag']+'/ZZUAE-'+record['package_version']+'-amipkg.lha' in readme, 'Missing current AmiPkg download'
+ screenshot='docs/screenshots/launcher-'+number.replace('.', '')+'.png'
+ assert re.search(r'!\[[^\]]*\]\('+re.escape(screenshot)+r'\)',readme) and (R/screenshot).is_file(), 'Missing current launcher screenshot'
+ for item in installed['players']:
+  assert record['updated_executables']['ZZUAE/Support/Runtime/'+item['player']]==item['sha256']
+ for name,digest in installed['retained_players'].items():
+  assert record['retained_executables'][name]==digest
+ if a.installed_launcher or a.installed_player:
+  assert a.installed_launcher and a.installed_player, 'Supply both installed binaries'
+  player=next(item for item in installed['players'] if item['player']=='ZZUAE-JIT')
+  for file,digest in [(a.installed_launcher,installed['launcher_sha256']),(a.installed_player,player['sha256'])]:
+   data=file.read_bytes()
+   assert installed['version'].encode() in data, 'Installed version mismatch: '+file.name
+   assert hashlib.sha256(data).hexdigest()==digest, 'Installed hash mismatch: '+file.name
+  print('PASS installed launcher and player:',installed['version'])
+else:
+ assert not (a.installed_launcher or a.installed_player), 'Installed build record missing'
+ assert number in title, 'README title needs current version'
 assert version in readme and version in notes,'Current app version missing'
 assert re.fullmatch(r'\d+\.\d+\.\d+-(dev|beta|alpha)',record['package_version']), 'Nonstandard package version'
 assert record['release_tag'] in readme, 'Current download missing'
@@ -42,7 +72,15 @@ if a.installer:
  member=record['launcher_member'];data=payload[member]
  assert hashlib.sha256(data).hexdigest()==record['launcher_sha256'], 'Installed launcher differs'
  assert version.encode() in data, 'Installed launcher has stale version'
- assert record['release_tag'].encode() in payload[record['readme_member']], 'Installed README is stale'
+ assert payload[record['readme_member']]==documents['readme.txt'], 'Installed README is stale'
+ for group in ('retained_executables','updated_executables'):
+  for name,digest in record.get(group,{}).items():
+   assert hashlib.sha256(payload[name]).hexdigest()==digest, 'Incorrect executable: '+name
+ if deployment:
+  assert payload['ZZUAE/Support/Docs/Production-builds.json']==(R/deployment[1]).read_bytes()
+  index='ZZUAE/Support/Docs/SHA256SUMS'
+  hashes={line[66:]:line[:64] for line in payload[index].decode().splitlines()}
+  assert hashes=={n[len('ZZUAE/'):]:hashlib.sha256(b).hexdigest() for n,b in payload.items() if n.startswith('ZZUAE/') and n!=index}, 'Incomplete application checksum index'
  installed_readme=member.rsplit('/',1)[0]+'/ReadMe.txt'
  if installed_readme in payload:
   assert payload[installed_readme]==documents['readme.txt'], 'Installed ReadMe.txt differs from the main README'

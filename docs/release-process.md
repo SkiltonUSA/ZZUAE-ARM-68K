@@ -18,6 +18,14 @@ Before publishing a new release:
 6. Verify dependency checks, signatures, archive contents and README links.
    Publish only after the release notes and main README describe that package.
 
+7. Push the release commit to the default branch and publish a matching
+   GitHub release. Confirm that the tag and `main` resolve to that commit.
+   A deployment to the Amiga or a push to a presentation branch leaves
+   the public README and Releases page unchanged.
+8. Check the rendered GitHub README for the current version, launcher
+   screenshot and direct download. Compare each uploaded asset's SHA-256
+   with the local file. Only then record publication in the handoff.
+
 Historical measurements retain their original build/version labels.
 
 Run `python3 scripts/check_release_docs.py --launcher <release-executable>`
@@ -34,17 +42,20 @@ checker verifies these documents against the source repository.
 
 ## Organised installation layout
 
-Build the launcher and migration helpers in an isolated directory:
+For 1.0.2 Beta, use the signed 1.0.0 Beta LHA as the base. Stage the tested
+`ZZUAE` launcher and `ZZUAE-JIT` executable alongside `ZZOrganize` and
+`ZZDocIcons` in an isolated output directory. Verify them against the
+[production record](production-102.json) before signing. A fresh build of
+the launcher and helpers alone cannot reproduce this release.
 
 ```sh
-python3 scripts/build_install_layout.py --output-dir "$PWD/.context/layout-release"
 python3 scripts/package_layout_release.py --base /path/to/accepted-amipkg.lha \
-  --output-dir "$PWD/.context/layout-release" --version 1.0.1 \
+  --output-dir "$PWD/.context/layout-release" --version 1.0.2 \
   --signing-key /private/release.key --signer /path/to/amipkg-repo-sign \
   --lha /path/to/lha
 ```
 
-The repacker retains accepted player executables and records their hashes in
+The repacker replaces the 68020 player and records updated and retained hashes in
 `Support/Docs/Release-builds.json`. Validate fresh installation, repeat
 installation, migration, preserved preferences, player launch/exit and package
 receipts on the Amiga. Folder details: [installation layout](installation-layout.md).

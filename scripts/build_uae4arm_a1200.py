@@ -3,7 +3,7 @@
 import runpy,sys,shutil
 import build_uae4arm as b
 base=b.OUT
-optimisations=[flag for flag in ('--neon-bitplanes','--neon-half','--chip-reads','--aga-pixel-loop') if flag in sys.argv]
+optimisations=[flag for flag in ('--neon-bitplanes','--neon-half','--chip-reads','--aga-pixel-loop','--copper-spans','--deferred-output') if flag in sys.argv]
 b.OUT=base/'a1200/build'
 b.OUT.mkdir(parents=True,exist_ok=True)
 for name in ('libgcc.a','mapping.elf','machine.ld'):shutil.copy2(base/name,b.OUT/name)

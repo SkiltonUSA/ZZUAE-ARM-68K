@@ -1,0 +1,631 @@
+{
+  "interactive": {
+    "version": "1.0.2-dev",
+    "copper": [
+      "wait",
+      "dma",
+      "palette",
+      "spans",
+      "neon"
+    ],
+    "players": [
+      {
+        "player": "ZZUAE-JIT",
+        "original_sha256": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+        "arm_elf_sha256": "ea9f029b8f9e6609fc69ae48ab95148f5213761390a73aceb7425060847d378e",
+        "sha256": "afd128fbde70a32bcadab5137719d7489195441c3142cb7d172f17ea6e622e0a",
+        "host_source_sha256": "285ed5d70bc1841d2c28e909d77370b474d1a3cd392deb0895b3449f0cfb4eae"
+      }
+    ],
+    "deferred_output": true,
+    "startup_check": {
+      "guest_frames": 1200,
+      "host_presentations": 844,
+      "elapsed_us": 24412335,
+      "display_fps": 34.573,
+      "paula_completed": 529408,
+      "paula_gaps": 0,
+      "rgb565_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+      "frame_hash": "b2e003a7",
+      "clean_exit": true
+    }
+  },
+  "profile": {
+    "mode": "Fullscreen",
+    "geometry": "320x256",
+    "depth": 16,
+    "live": {
+      "direct": 1,
+      "frames": 3386,
+      "elapsed_us": 141691791,
+      "p96_us": 5327410,
+      "copy_wait_us": 5899596,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "boot_us": 141548580,
+    "skipped": 2614,
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1169
+    },
+    "simd_errors": 0,
+    "blit_samples": [
+      {
+        "count": 500,
+        "submit_us": 442350,
+        "wait_us": 19093,
+        "border_us": 247387,
+        "total_us": 755349
+      },
+      {
+        "count": 1000,
+        "submit_us": 897770,
+        "wait_us": 42851,
+        "border_us": 510754,
+        "total_us": 1552334
+      },
+      {
+        "count": 1500,
+        "submit_us": 1357755,
+        "wait_us": 65609,
+        "border_us": 782630,
+        "total_us": 2350240
+      },
+      {
+        "count": 2000,
+        "submit_us": 1832978,
+        "wait_us": 87556,
+        "border_us": 1038383,
+        "total_us": 3139837
+      },
+      {
+        "count": 2500,
+        "submit_us": 2296287,
+        "wait_us": 109328,
+        "border_us": 1309062,
+        "total_us": 3933536
+      },
+      {
+        "count": 3000,
+        "submit_us": 2766311,
+        "wait_us": 132746,
+        "border_us": 1548627,
+        "total_us": 4708265
+      }
+    ],
+    "emulated_fps": 42.388,
+    "presented_fps": 23.897,
+    "copy_wait_us_per_frame": 1742.35,
+    "last_complete_interval": {
+      "start": 3000,
+      "stop": 3250,
+      "start_us": 96010512,
+      "stop_us": 125361916,
+      "fps": 8.517
+    },
+    "dispatches": 104815461,
+    "cycles": 813865163,
+    "frame_hash": "d5d4eb80",
+    "pc": "00029050",
+    "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+    "clean_exit": true,
+    "combat": {
+      "guest_interval": [
+        4000,
+        6000
+      ],
+      "timer_hz": 399975140,
+      "elapsed_ticks": 23455517408,
+      "seconds": 58.6424,
+      "guest_fps": 34.105,
+      "flushes_per_second": 8.543,
+      "scalar_slots": [
+        0,
+        0,
+        31252016
+      ],
+      "idle_slots": [
+        0,
+        0,
+        22712064
+      ],
+      "scopes": {
+        "opcode": {
+          "ticks": 59275574,
+          "calls": 372771
+        },
+        "do_cycles": {
+          "ticks": 119538435,
+          "calls": 372771
+        },
+        "special": {
+          "ticks": 19781525,
+          "calls": 372771
+        },
+        "hsync": {
+          "ticks": 199397030,
+          "calls": 9772
+        },
+        "fetch": {
+          "ticks": 76032652,
+          "calls": 8940
+        },
+        "copper": {
+          "ticks": 7803297,
+          "calls": 29212
+        },
+        "finish_draw": {
+          "ticks": 689870072,
+          "calls": 501
+        },
+        "flush": {
+          "ticks": 669017390,
+          "calls": 501
+        }
+      }
+    },
+    "uae.elf_sha256": "ab5c808dd5802955ddf883841c46cfa7e8350987d5c3b571f904236355ebd9fe",
+    "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+    "model-platform.o_sha256": "ce1d530fed5922de302057ff9224b87f905d60cf82da17b6db989ec2d0c8142d",
+    "ZZUAE-CopperTest_sha256": "5efa0901d90b9032b6c973c908d1e1d5bc736f0d84c49b77faae6ca40d344c18",
+    "build": "prof",
+    "script_input_sha256": "87d54287f1be8d8528191f05fb5d34f3d0f1fe208576f2baac6d9021adb70602",
+    "script_code_sha256": "4d84217946edb8e02c478fcbf763836b54fd5d8f7f37b9da77e4407e8a83ea0a"
+  },
+  "runs": [
+    {
+      "mode": "Fullscreen",
+      "geometry": "320x256",
+      "depth": 16,
+      "live": {
+        "direct": 1,
+        "frames": 3609,
+        "elapsed_us": 136916861,
+        "p96_us": 5590410,
+        "copy_wait_us": 6151440,
+        "input_events": 0,
+        "overflow": 0,
+        "user_exit": 0,
+        "failed": 0
+      },
+      "boot_us": 136746779,
+      "skipped": 2391,
+      "audio": {
+        "queued": 2647040,
+        "submitted": 2647040,
+        "completed": 2647040,
+        "highwater": 4,
+        "error": 0,
+        "stopped": 1,
+        "gaps": 1071
+      },
+      "simd_errors": 0,
+      "blit_samples": [
+        {
+          "count": 500,
+          "submit_us": 439157,
+          "wait_us": 26649,
+          "border_us": 249666,
+          "total_us": 760624
+        },
+        {
+          "count": 1000,
+          "submit_us": 896333,
+          "wait_us": 44815,
+          "border_us": 527245,
+          "total_us": 1561677
+        },
+        {
+          "count": 1500,
+          "submit_us": 1367629,
+          "wait_us": 68265,
+          "border_us": 767840,
+          "total_us": 2342382
+        },
+        {
+          "count": 2000,
+          "submit_us": 1819518,
+          "wait_us": 98201,
+          "border_us": 1043142,
+          "total_us": 3151370
+        },
+        {
+          "count": 2500,
+          "submit_us": 2269113,
+          "wait_us": 119238,
+          "border_us": 1284922,
+          "total_us": 3903168
+        },
+        {
+          "count": 3000,
+          "submit_us": 2723823,
+          "wait_us": 140359,
+          "border_us": 1529623,
+          "total_us": 4668180
+        },
+        {
+          "count": 3500,
+          "submit_us": 3163620,
+          "wait_us": 163027,
+          "border_us": 1776538,
+          "total_us": 5421912
+        }
+      ],
+      "emulated_fps": 43.877,
+      "presented_fps": 26.359,
+      "copy_wait_us_per_frame": 1704.47,
+      "last_complete_interval": {
+        "start": 3250,
+        "stop": 3500,
+        "start_us": 97341859,
+        "stop_us": 124710457,
+        "fps": 9.135
+      },
+      "dispatches": 104815461,
+      "cycles": 813865163,
+      "frame_hash": "d5d4eb80",
+      "pc": "00029050",
+      "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+      "clean_exit": true,
+      "uae.elf_sha256": "3c5ffcd4913fc8ae4d0049616dd3b8cd04e5b915c7e7fc3ea905004e2f3284b1",
+      "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+      "model-platform.o_sha256": "c4776eeb9b6db3d666ee3e944600b6f1db31a92da82fb91585aff0029108a689",
+      "ZZUAE-CopperTest_sha256": "b40974524257036d1fe5323202fcf4bf11597a8deb58d0810c462eee4f70d235",
+      "build": "fast",
+      "script_input_sha256": "87d54287f1be8d8528191f05fb5d34f3d0f1fe208576f2baac6d9021adb70602",
+      "script_code_sha256": "4d84217946edb8e02c478fcbf763836b54fd5d8f7f37b9da77e4407e8a83ea0a"
+    },
+    {
+      "mode": "Fullscreen",
+      "geometry": "320x256",
+      "depth": 16,
+      "live": {
+        "direct": 1,
+        "frames": 3406,
+        "elapsed_us": 139831974,
+        "p96_us": 5197810,
+        "copy_wait_us": 5820502,
+        "input_events": 0,
+        "overflow": 0,
+        "user_exit": 0,
+        "failed": 0
+      },
+      "boot_us": 139637717,
+      "skipped": 2594,
+      "audio": {
+        "queued": 2647040,
+        "submitted": 2647040,
+        "completed": 2647040,
+        "highwater": 4,
+        "error": 0,
+        "stopped": 1,
+        "gaps": 1154
+      },
+      "simd_errors": 0,
+      "blit_samples": [
+        {
+          "count": 500,
+          "submit_us": 436007,
+          "wait_us": 20225,
+          "border_us": 234248,
+          "total_us": 745999
+        },
+        {
+          "count": 1000,
+          "submit_us": 901219,
+          "wait_us": 43871,
+          "border_us": 484498,
+          "total_us": 1538864
+        },
+        {
+          "count": 1500,
+          "submit_us": 1357413,
+          "wait_us": 65418,
+          "border_us": 708662,
+          "total_us": 2287801
+        },
+        {
+          "count": 2000,
+          "submit_us": 1816232,
+          "wait_us": 90901,
+          "border_us": 935729,
+          "total_us": 3037143
+        },
+        {
+          "count": 2500,
+          "submit_us": 2287700,
+          "wait_us": 111780,
+          "border_us": 1179784,
+          "total_us": 3811067
+        },
+        {
+          "count": 3000,
+          "submit_us": 2747285,
+          "wait_us": 132223,
+          "border_us": 1423958,
+          "total_us": 4577867
+        }
+      ],
+      "emulated_fps": 42.968,
+      "presented_fps": 24.358,
+      "copy_wait_us_per_frame": 1708.9,
+      "last_complete_interval": {
+        "start": 3000,
+        "stop": 3250,
+        "start_us": 93302248,
+        "stop_us": 121829713,
+        "fps": 8.763
+      },
+      "dispatches": 104815461,
+      "cycles": 813865163,
+      "frame_hash": "d5d4eb80",
+      "pc": "00029050",
+      "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+      "clean_exit": true,
+      "uae.elf_sha256": "088ddb6e1bac3ae5a9c11edba05690e44efa269dc63e1ed90f83b936122e78f9",
+      "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+      "model-platform.o_sha256": "4f195f3172822fc91d4bfc6cdd917a425575670af624f7d0cc425edc1e44ecd3",
+      "ZZUAE-CopperTest_sha256": "ee2cd143fb0c7ab784350469d415a34c11b9c55376ecea431f2673777ba4cf37",
+      "build": "ctrlhw",
+      "script_input_sha256": "87d54287f1be8d8528191f05fb5d34f3d0f1fe208576f2baac6d9021adb70602",
+      "script_code_sha256": "4d84217946edb8e02c478fcbf763836b54fd5d8f7f37b9da77e4407e8a83ea0a"
+    },
+    {
+      "mode": "Fullscreen",
+      "geometry": "320x256",
+      "depth": 16,
+      "live": {
+        "direct": 1,
+        "frames": 3399,
+        "elapsed_us": 139896854,
+        "p96_us": 5149642,
+        "copy_wait_us": 5825182,
+        "input_events": 0,
+        "overflow": 0,
+        "user_exit": 0,
+        "failed": 0
+      },
+      "boot_us": 139725618,
+      "skipped": 2601,
+      "audio": {
+        "queued": 2647040,
+        "submitted": 2647040,
+        "completed": 2647040,
+        "highwater": 4,
+        "error": 0,
+        "stopped": 1,
+        "gaps": 1158
+      },
+      "simd_errors": 0,
+      "blit_samples": [
+        {
+          "count": 500,
+          "submit_us": 452309,
+          "wait_us": 24349,
+          "border_us": 243796,
+          "total_us": 760282
+        },
+        {
+          "count": 1000,
+          "submit_us": 909022,
+          "wait_us": 46061,
+          "border_us": 491624,
+          "total_us": 1533124
+        },
+        {
+          "count": 1500,
+          "submit_us": 1363077,
+          "wait_us": 67086,
+          "border_us": 733313,
+          "total_us": 2286708
+        },
+        {
+          "count": 2000,
+          "submit_us": 1822155,
+          "wait_us": 87485,
+          "border_us": 970848,
+          "total_us": 3045353
+        },
+        {
+          "count": 2500,
+          "submit_us": 2268100,
+          "wait_us": 107028,
+          "border_us": 1205285,
+          "total_us": 3783237
+        },
+        {
+          "count": 3000,
+          "submit_us": 2717137,
+          "wait_us": 133178,
+          "border_us": 1436480,
+          "total_us": 4526583
+        }
+      ],
+      "emulated_fps": 42.941,
+      "presented_fps": 24.296,
+      "copy_wait_us_per_frame": 1713.79,
+      "last_complete_interval": {
+        "start": 3000,
+        "stop": 3250,
+        "start_us": 94152261,
+        "stop_us": 122650731,
+        "fps": 8.772
+      },
+      "dispatches": 104815461,
+      "cycles": 813865163,
+      "frame_hash": "d5d4eb80",
+      "pc": "00029050",
+      "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+      "clean_exit": true,
+      "uae.elf_sha256": "088ddb6e1bac3ae5a9c11edba05690e44efa269dc63e1ed90f83b936122e78f9",
+      "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+      "model-platform.o_sha256": "4f195f3172822fc91d4bfc6cdd917a425575670af624f7d0cc425edc1e44ecd3",
+      "ZZUAE-CopperTest_sha256": "ee2cd143fb0c7ab784350469d415a34c11b9c55376ecea431f2673777ba4cf37",
+      "build": "ctrlhw",
+      "script_input_sha256": "87d54287f1be8d8528191f05fb5d34f3d0f1fe208576f2baac6d9021adb70602",
+      "script_code_sha256": "4d84217946edb8e02c478fcbf763836b54fd5d8f7f37b9da77e4407e8a83ea0a"
+    },
+    {
+      "mode": "Fullscreen",
+      "geometry": "320x256",
+      "depth": 16,
+      "live": {
+        "direct": 1,
+        "frames": 3616,
+        "elapsed_us": 136998472,
+        "p96_us": 5640006,
+        "copy_wait_us": 6173721,
+        "input_events": 0,
+        "overflow": 0,
+        "user_exit": 0,
+        "failed": 0
+      },
+      "boot_us": 136824165,
+      "skipped": 2384,
+      "audio": {
+        "queued": 2647040,
+        "submitted": 2647040,
+        "completed": 2647040,
+        "highwater": 4,
+        "error": 0,
+        "stopped": 1,
+        "gaps": 1076
+      },
+      "simd_errors": 0,
+      "blit_samples": [
+        {
+          "count": 500,
+          "submit_us": 432841,
+          "wait_us": 29401,
+          "border_us": 259856,
+          "total_us": 766129
+        },
+        {
+          "count": 1000,
+          "submit_us": 902056,
+          "wait_us": 51115,
+          "border_us": 506965,
+          "total_us": 1546791
+        },
+        {
+          "count": 1500,
+          "submit_us": 1380382,
+          "wait_us": 73706,
+          "border_us": 759229,
+          "total_us": 2349545
+        },
+        {
+          "count": 2000,
+          "submit_us": 1854131,
+          "wait_us": 101617,
+          "border_us": 1014523,
+          "total_us": 3147410
+        },
+        {
+          "count": 2500,
+          "submit_us": 2297371,
+          "wait_us": 126703,
+          "border_us": 1244098,
+          "total_us": 3891236
+        },
+        {
+          "count": 3000,
+          "submit_us": 2763213,
+          "wait_us": 151802,
+          "border_us": 1493620,
+          "total_us": 4673858
+        },
+        {
+          "count": 3500,
+          "submit_us": 3218429,
+          "wait_us": 174833,
+          "border_us": 1752218,
+          "total_us": 5453015
+        }
+      ],
+      "emulated_fps": 43.852,
+      "presented_fps": 26.394,
+      "copy_wait_us_per_frame": 1707.33,
+      "last_complete_interval": {
+        "start": 3250,
+        "stop": 3500,
+        "start_us": 96541774,
+        "stop_us": 123993471,
+        "fps": 9.107
+      },
+      "dispatches": 104815461,
+      "cycles": 813865163,
+      "frame_hash": "d5d4eb80",
+      "pc": "00029050",
+      "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+      "clean_exit": true,
+      "uae.elf_sha256": "3c5ffcd4913fc8ae4d0049616dd3b8cd04e5b915c7e7fc3ea905004e2f3284b1",
+      "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+      "model-platform.o_sha256": "c4776eeb9b6db3d666ee3e944600b6f1db31a92da82fb91585aff0029108a689",
+      "ZZUAE-CopperTest_sha256": "b40974524257036d1fe5323202fcf4bf11597a8deb58d0810c462eee4f70d235",
+      "build": "fast",
+      "script_input_sha256": "87d54287f1be8d8528191f05fb5d34f3d0f1fe208576f2baac6d9021adb70602",
+      "script_code_sha256": "4d84217946edb8e02c478fcbf763836b54fd5d8f7f37b9da77e4407e8a83ea0a"
+    }
+  ],
+  "model_checks": {
+    "planes-ntsc": {
+      "presented_at": [
+        1,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "matched_state_sha256": "91b92d7c9f7f8946c4dc1d945bb9ce1bf79933abe35274643d0ae6455d51d50f"
+    },
+    "planes-pal": {
+      "presented_at": [
+        0,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "matched_state_sha256": "b096cebf2b10de95b63c3273f845f233955e7868ee7a25f0640ea6541642f3b2"
+    },
+    "wideplanes-ntsc": {
+      "presented_at": [
+        1,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "matched_state_sha256": "ea738cff55088ac6da38bc00807b15d557ac7fd3c1e4667de39069ef9860b175"
+    },
+    "wideplanes-pal": {
+      "presented_at": [
+        0,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "matched_state_sha256": "8e3f136b84031c940c16c82a08b9ba14021f4053b9778d9faa55aac311dc5978"
+    }
+  }
+}

@@ -57,6 +57,23 @@ for ident,files in allfiles.items():
  for name in files:
   if name==app+'/ReadMe.txt':relocations[ident][name]=None
 build={'application_version':version+' Beta','package_version':version+'-beta','launcher_sha256':sha((out/app).read_bytes()),'layout':1,'base_installer_sha256':sha(base.read_bytes()),'retained_executables':retained,'player_policy':'Exact accepted 1.0.0 runtime executables; launcher/install paths changed.'}
+if k=='UAE' and version=='1.0.2':
+ production=json.loads((r/'docs/production-102.json').read_text())
+ prior=json.loads((r/'docs/releases/1.0.1-installer-builds.json').read_text())
+ if build['base_installer_sha256']!=prior['base_installer_sha256'] or retained!=prior['retained_executables']:
+  p.error('Expected the accepted 1.0.0 Beta installer as the base')
+ if build['application_version']!=production['version'] or build['launcher_sha256']!=production['launcher_sha256']:
+  p.error('Launcher differs from the tested release')
+ player,=production['players']
+ path=app+'/Support/Runtime/'+player['player']
+ binary=(out/player['player']).read_bytes()
+ if retained.pop(path)!=player['original_sha256'] or sha(binary)!=player['sha256']:
+  p.error('68020 player differs from the tested release')
+ change(mainid,path,binary)
+ build['updated_executables']={path:sha(binary)}
+ build['player_policy']='Updated 68020 player. Standard 68000, FPU and Cyclone retained from 1.0.0 Beta.'
+ change(mainid,app+'/Support/Docs/Production-builds.json',(r/'docs/production-102.json').read_bytes())
+ change(mainid,app+'/Support/Docs/launcher-102.md',(r/'docs/launcher-102.md').read_bytes())
 change(mainid,app+'/Support/Docs/Release-builds.json',(json.dumps(build,indent=2)+'\n').encode())
 if k in ['NES','SNES']:
  change(mainid,app+'/Support/Docs/Version.txt',(app+' '+version+' Beta\nRetained runtime builds: see Release-builds.json.\n').encode())
@@ -95,6 +112,9 @@ installer={}
 def outerchange(n,data):
  p=stage/'outer'/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);installer[n]={'source':str(p),'sha256':sha(data)}
 outerchange('Install',script.encode());outerchange('Tools/ZZOrganize',(out/'ZZOrganize').read_bytes());outerchange('Folder-layout.txt',(r/'docs/installation-layout.md').read_bytes())
+if k=='UAE':
+ outerchange('Installer-notes.txt',(r/'docs/release-notes.md').read_bytes())
+ outerchange('Installer-guide.md',(r/'docs/amiga-uae4arm-installer.md').read_bytes())
 if k=='8Bit':outerchange('Tools/ZZ8BitInstall',(out/'installer/ZZ8BitInstall').read_bytes())
 spec={'base':str(base),'base_sha256':sha(base.read_bytes()),'version':version+'-beta','installer_folder':app+'-'+version+'-Installer','relocations':relocations,'changes':changes,'recipes':recipes,'installer_changes':installer,'notes':str(r/'docs/release-notes.md')};sf=stage/'spec.json';sf.write_text(json.dumps(spec,indent=2)+'\n')
 record={**build,'release_tag':'v'+version+'-beta','launcher_member':app+'/'+app,'readme_member':app+'/readme.txt'};(r/'docs/installer-refresh-inputs.json').write_text(json.dumps(record,indent=2)+'\n')

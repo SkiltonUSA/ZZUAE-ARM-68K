@@ -7,6 +7,7 @@
 #include <dos/dostags.h>
 #include <proto/exec.h>
 #include <proto/dos.h>
+#include <proto/diskfont.h>
 #include <proto/intuition.h>
 #include <proto/muimaster.h>
 #include <proto/asl.h>
@@ -33,7 +34,7 @@ static int busy,closing,stop_requested,stop_sent,timer_pending,timer_open;
 void __chkabort(void){}
 static struct MsgPort *doneport,*timerport,*uiport;
 static struct timerequest *timer;
-static const char ver[]="$VER: ZZUAE " ZU_VERSION " (26.10.2026)";
+static const char ver[]="$VER: ZZUAE " ZU_VERSION " (16.12.2026)";
 static const char *pictures[]={"Normal","Up 8 lines","Up 16 lines","Up 18 lines","Up 24 lines",NULL};
 static const char *outputs[]={"Window","Fullscreen","Fullscreen HiRes",NULL};
 static const char *test_outputs[]={"Display","Capture only",NULL};
@@ -65,15 +66,19 @@ static ULONG val(Object *o,ULONG attr){ULONG v=0;get(o,attr,&v);return v;}
 static Object *label(const char *s){return TextObject,MUIA_FixWidth,96,MUIA_HorizWeight,0,MUIA_Text_PreParse,(ULONG)"\33l",MUIA_Text_Contents,(ULONG)s,End;}
 static Object *readout(const char *s){return TextObject,TextFrame,MUIA_Text_PreParse,(ULONG)"\33c",MUIA_Text_Contents,(ULONG)s,End;}
 static Object *cycle(const char **entries){return CycleObject,MUIA_CycleChain,1,MUIA_Cycle_Entries,(ULONG)entries,End;}
-static struct TextFont *launcher_font;
-static Object *button(const char*s){return TextObject,ButtonFrame,MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_Background,MUII_ButtonBack,MUIA_Text_Contents,(ULONG)s,MUIA_Text_PreParse,(ULONG)"\33c",MUIA_CycleChain,1,MUIA_FixWidthTxt,(ULONG)s,MUIA_InnerTop,2,MUIA_InnerBottom,2,MUIA_HorizWeight,0,End;}
-static Object *media_button(const char*s,unsigned width){Object*b=button(s);set(b,MUIA_FixWidth,width);return b;}
+static struct TextFont *launcher_font,*title_font,*log_font;
+struct Library *DiskfontBase;
+static int compact;
+static Object *button(const char*s){return TextObject,ButtonFrame,MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_Background,MUII_ButtonBack,MUIA_Text_Contents,(ULONG)s,MUIA_Text_PreParse,(ULONG)"\33c",MUIA_CycleChain,1,MUIA_FixWidthTxt,(ULONG)s,MUIA_InnerLeft,5,MUIA_InnerRight,5,MUIA_InnerTop,2,MUIA_InnerBottom,2,MUIA_HorizWeight,0,End;}
+static Object *media_button(const char*s,unsigned width){return TextObject,ButtonFrame,MUIA_InputMode,MUIV_InputMode_RelVerify,
+    MUIA_Background,MUII_ButtonBack,MUIA_Text_Contents,(ULONG)s,MUIA_Text_PreParse,(ULONG)"\33c",
+    MUIA_CycleChain,1,MUIA_FixWidth,width,MUIA_InnerTop,2,MUIA_InnerBottom,2,End;}
 static Object *launch_button(void){return TextObject,ButtonFrame,
     MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,
     MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_CycleChain,1,
     MUIA_Background,(ULONG)"2:re0e0e0e0,40404040,40404040",
     MUIA_Text_Contents,(ULONG)"Launch",MUIA_Text_PreParse,(ULONG)"\33c\33b",
-    MUIA_FixWidth,128,MUIA_HorizWeight,0,MUIA_InnerTop,2,MUIA_InnerBottom,2,End;}
+    MUIA_FixWidth,compact?124:180,MUIA_HorizWeight,0,MUIA_InnerTop,5,MUIA_InnerBottom,5,End;}
 static Object *field(void){return StringObject,StringFrame,MUIA_CycleChain,1,MUIA_String_MaxLen,ZU_PATH,End;}
 static void note(const char *s){
     if(loglines>=200){DoMethod(loglist,MUIM_List_Remove,MUIV_List_Remove_First);loglines--;}
@@ -86,6 +91,7 @@ static void notify(Object *o,ULONG attr,ULONG value,ULONG id){DoMethod(o,MUIM_No
 #include "../common/zzclock/mui.h"
 #include "joystick_ui.h"
 #include "splash.h"
+#include "launcher_pages.h"
 static void controls(void){
     int picture_supported=!val(fpu,MUIA_Cycle_Active)&&val(engine,MUIA_Cycle_Active)!=3;
     if(!picture_supported)set(picture,MUIA_Cycle_Active,0);
@@ -106,7 +112,9 @@ static void controls(void){
     set(fps,MUIA_Disabled,busy||(config.testing && val(testoutput,MUIA_Cycle_Active)));
     set(scanlines,MUIA_Disabled,busy||val(output,MUIA_Cycle_Active)!=1||(config.testing && val(testoutput,MUIA_Cycle_Active)));
     set(scanstyle,MUIA_Disabled,busy||val(output,MUIA_Cycle_Active)!=1||(config.testing && val(testoutput,MUIA_Cycle_Active))||!val(scanlines,MUIA_Cycle_Active));
-    set(cancel,MUIA_Text_Contents,(ULONG)(busy?"Stop":"Cancel"));
+    set(navigation,MUIA_Disabled,busy);set(about,MUIA_Disabled,busy);
+    set(ejecthdfbutton,MUIA_Disabled,busy||(config.profile!=ZP_A600&&config.profile!=ZP_A1200));
+    set(cancel,MUIA_Text_Contents,(ULONG)(busy?"Stop":"Close"));
 }
 static void read_config(void){
     snprintf(config.rom,sizeof(config.rom),"%s",(char*)val(romfield,MUIA_String_Contents));
@@ -159,7 +167,9 @@ static void select_usb_disk(void){
 static void browse(Object *field,const char *title){
     struct FileRequester *r;char selected[ZU_PATH];
     snprintf(selected,sizeof(selected),"%s",(char*)val(field,MUIA_String_Contents));
-    *FilePart(selected)=0;
+    if(!selected[0] || !strncasecmp(selected,"USBSD:",6)){
+        if(!path(selected,field==romfield?"ROMs":"Disks"))return;
+    }else *FilePart(selected)=0;
     set(app,MUIA_Application_Sleep,TRUE);
     r=AllocAslRequestTags(ASL_FileRequest,ASLFR_TitleText,(ULONG)title,ASLFR_InitialDrawer,(ULONG)selected,TAG_DONE);
     if(r){
@@ -387,7 +397,7 @@ static int test_mode(int argc,char **argv){
     return enabled;
 }
 int main(int argc,char **argv){
-    Object *rombutton,*diskbutton,*disk1button,*ejecthdfbutton,*eject1button,*eject0button,*joybutton,*scanbutton;ULONG id,signals,open=0;FILE *f;int rc=20,loaded=1;
+    ULONG id,signals,open=0;FILE *f;int rc=20,loaded=1;
     if(argc==3&&!strcmp(argv[1],"--make-icon"))return make_icon(argv[2],0);
     if(argc==3&&!strcmp(argv[1],"--make-drawer"))return make_icon(argv[2],1);
     config.testing=test_mode(argc,argv);
@@ -407,57 +417,25 @@ int main(int argc,char **argv){
     ExpansionBase=(struct ExpansionBase*)OpenLibrary("expansion.library",0);
     if(!MUIMasterBase||!AslBase||!ExpansionBase){puts("ZZUAE requires MUI and AmigaOS 3.x libraries.");goto done;}
     GfxBase=(struct GfxBase*)OpenLibrary("graphics.library",39);if(!GfxBase)goto done;
-    {struct TextAttr font={(STRPTR)"topaz.font",8,0,0};launcher_font=OpenFont(&font);}
-    ULONG log_height=132;
-    {struct Screen *screen=LockPubScreen(NULL);if(screen){if(screen->Height<640)log_height=44;UnlockPubScreen(NULL,screen);}}
+    {struct Screen *screen=LockPubScreen(NULL);
+     compact=!screen||screen->Width<900||screen->Height<560;
+     if(screen)UnlockPubScreen(NULL,screen);
+     struct TextAttr body={(STRPTR)"helvetica.font",compact?11:13,FS_NORMAL,FPF_DISKFONT};
+     struct TextAttr fixed={(STRPTR)"courier.font",13,FS_NORMAL,FPF_DISKFONT};
+     struct TextAttr titleface={(STRPTR)"helvetica.font",compact?13:17,FSF_BOLD,FPF_DISKFONT};
+     struct TextAttr fallback={(STRPTR)"topaz.font",8,0,0};
+     DiskfontBase=OpenLibrary("diskfont.library",36);
+     if(DiskfontBase){launcher_font=OpenDiskFont(&body);title_font=OpenDiskFont(&titleface);if(!compact)log_font=OpenDiskFont(&fixed);}
+     if(!launcher_font)launcher_font=OpenFont(&fallback);
+    }
     joy_class=MUI_CreateCustomClass(NULL,MUIC_Area,NULL,sizeof(struct joy_data),(APTR)joy_dispatch);if(!joy_class)goto done;
     app=ApplicationObject,MUIA_Application_Title,(ULONG)"ZZUAE",MUIA_Application_Version,(ULONG)ver,
         MUIA_Application_Base,(ULONG)"ZZUAE",MUIA_Application_Description,(ULONG)"Amiga OCS/ECS/AGA Emulation on ZZ9000",
         SubWindow,joywin=joy_window(),
         SubWindow,win=WindowObject,MUIA_Window_Title,(ULONG)(config.testing?"ZZUAE Testing " ZU_VERSION:"ZZUAE Setup " ZU_VERSION),MUIA_Window_ID,0x5a554145,
-        MUIA_Window_Width,620,MUIA_Window_Height,620,
-        WindowContents,VGroup,MUIA_Font,launcher_font?(ULONG)launcher_font:(ULONG)MUIV_Font_Normal,MUIA_Group_Spacing,4,
-            Child,ListviewObject,MUIA_VertWeight,100,MUIA_FixHeight,log_height,MUIA_Listview_Input,FALSE,
-                MUIA_Listview_List,loglist=ListObject,ReadListFrame,MUIA_Font,MUIV_Font_Fixed,
-                MUIA_List_ConstructHook,MUIV_List_ConstructHook_String,MUIA_List_DestructHook,MUIV_List_DestructHook_String,End,End,
-            Child,settings=VGroup,MUIA_VertWeight,0,
-                Child,HGroup,
-                    Child,ColGroup(2),Child,label("Machine"),Child,machine=cycle(machines),
-                        Child,label("CPU"),Child,engine=cycle(engines),
-                        Child,label("FPU"),Child,fpu=cycle(fpus),
-                        Child,label("Memory"),Child,ram=cycle(memory_entries(config.profile)),
-                        Child,label("Video"),Child,video=cycle(video_modes),
-                        Child,label("Chipset"),Child,chipset=readout(config.profile<2?"OCS":config.profile==ZP_A1200?"AGA":"ECS"),
-
-                        Child,label("Joystick"),Child,joystick=cycle(joy_modes),
-                        Child,label("ZZScanlines"),Child,HGroup,Child,scanlines=cycle(scan_switch),Child,scanstyle=cycle(scan_modes),End,End,
-                    Child,ColGroup(2),Child,label("Output"),Child,output=cycle(outputs),
-
-                        Child,label("Picture"),Child,picture=cycle(pictures),
-                        Child,label("Frame rate"),Child,fps=cycle(rates),
-
-                        Child,label("Sound"),Child,sound=cycle(sounds),
-                        Child,label("PCM rate"),Child,pcm=cycle(pcm_rates),
-                        Child,label("RTC"),Child,rtc=cycle(scan_switch),
-                        Child,label("Disk writes"),Child,writes=cycle(write_modes),
-                        Child,label("Controller"),Child,joybutton=button("Joystick test"),
-                        Child,label("Firmware"),Child,scanbutton=button("ZZScanlines..."),End,End,
-                Child,zzclock_panel(),
-                Child,ColGroup(2),GroupFrameT("Testing"),MUIA_ShowMe,config.testing,
-                    Child,label("FPS counter"),Child,showfps=cycle(scan_switch),
-                    Child,label("Run limit"),Child,limit=cycle(limits),
-                    Child,label("Test output"),Child,testoutput=cycle(test_outputs),
-                    Child,label("Renderer"),Child,renderer=cycle(renderers),End,
-                Child,ColGroup(3),Child,label("ROM"),Child,romfield=field(),
-                    Child,HGroup,MUIA_FixWidth,208,MUIA_Group_Spacing,4,Child,rombutton=media_button("Browse...",80),Child,HSpace(0),End,
-                    Child,label("DF0"),Child,diskfield=field(),
-                    Child,HGroup,MUIA_FixWidth,208,MUIA_Group_Spacing,4,Child,diskbutton=media_button("Browse...",80),Child,HSpace(0),Child,eject0button=media_button("Eject",48),End,
-                    Child,label("DF1"),Child,disk1field=field(),
-                    Child,HGroup,MUIA_FixWidth,208,MUIA_Group_Spacing,4,Child,disk1button=media_button("Browse...",80),Child,HSpace(0),Child,eject1button=media_button("Eject",48),End,
-                    Child,hdfbus=cycle(disk_buses),Child,hdffield=field(),
-                    Child,HGroup,MUIA_FixWidth,208,MUIA_Group_Spacing,4,Child,hdfbutton=media_button("Mount...",80),Child,HSpace(0),Child,usbbutton=media_button("USB SD",64),Child,ejecthdfbutton=media_button("Eject",48),End,End,End,
-            Child,HGroup,MUIA_VertWeight,0,Child,HSpace(0),Child,save=button("Save"),Child,start=launch_button(),Child,cancel=button("Cancel"),End,
-        End,End,End;
+        MUIA_Window_Width,compact?608:888,MUIA_Window_Height,compact?406:494,
+        MUIA_Window_LeftEdge,MUIV_Window_LeftEdge_Centered,MUIA_Window_TopEdge,MUIV_Window_TopEdge_Centered,
+        WindowContents,launcher_contents(),End,End;
     if(!app)goto done;
     zzclock_wire(app);
     set(romfield,MUIA_String_Contents,(ULONG)config.rom);set(diskfield,MUIA_String_Contents,(ULONG)config.disk);set(disk1field,MUIA_String_Contents,(ULONG)config.disk1);
@@ -472,7 +450,7 @@ int main(int argc,char **argv){
     set(output,MUIA_ShortHelp,(ULONG)"PAL 320x256 / 640x512; NTSC 320x240 / 640x480; or a 4:3 Workbench window. No saved display preferences are changed.");
     set(picture,MUIA_Cycle_Active,config.picture);set(output,MUIA_Cycle_Active,config.fullscreen);set(testoutput,MUIA_Cycle_Active,config.output);set(renderer,MUIA_Cycle_Active,config.renderer);
     set(hdffield,MUIA_String_Contents,(ULONG)config.hdf);
-    set(hdfbus,MUIA_FixWidth,96);set(hdfbus,MUIA_Cycle_Active,config.hdfbus);
+    set(hdfbus,MUIA_FixWidth,compact?80:96);set(hdfbus,MUIA_Cycle_Active,config.hdfbus);
     set(ram,MUIA_ShortHelp,(ULONG)"Model-specific Chip/Slow RAM, with optional 2, 4 or 8 MB Fast RAM. Fast RAM requires an interpreter and FPU off; A1200 requires the 68020 interpreter.");
     set(hdfbutton,MUIA_ShortHelp,(ULONG)"IDE and PCMCIA storage are available on A600/A1200. Earlier models use DF0/DF1 floppy images.");
     set(hdfbus,MUIA_ShortHelp,(ULONG)"IDE RDB hard disk or experimental PCMCIA CF image. PCMCIA uses the 68020 interpreter, FPU off, on A600/A1200. Install compactflash.device in the guest; add fat95 for FAT volumes. Attach one image through one bus.");
@@ -504,8 +482,25 @@ int main(int argc,char **argv){
     set(scanlines,MUIA_ShortHelp,(ULONG)"Xanxi FPGA scanlines: low-resolution fullscreen only. F9 cycles Off, Classic, Soft and Gradient. Disabled on exit.");
     set(scanstyle,MUIA_ShortHelp,(ULONG)"Xanxi Classic, Soft or Gradient. Requires compatible firmware; no software scanlines in windows.");
     notify(machine,MUIA_Cycle_Active,MUIV_EveryTime,ID_MACHINE);
+    set(navigation,MUIA_List_Active,0);
+    notify(navigation,MUIA_List_Active,MUIV_EveryTime,ID_SECTION);
+    notify(about,MUIA_Pressed,FALSE,ID_ABOUT);
+    notify(video,MUIA_Cycle_Active,MUIV_EveryTime,ID_SUMMARY);
+    notify(ram,MUIA_Cycle_Active,MUIV_EveryTime,ID_SUMMARY);
+    notify(diskfield,MUIA_String_Acknowledge,MUIV_EveryTime,ID_SUMMARY);
+    notify(hdffield,MUIA_String_Acknowledge,MUIV_EveryTime,ID_SUMMARY);
+    notify(fpu,MUIA_Cycle_Active,MUIV_EveryTime,ID_OUTPUT);
+    if(compact){
+        set(romfield,MUIA_String_BufferPos,strlen(config.rom));
+        set(diskfield,MUIA_String_BufferPos,strlen(config.disk));
+        set(disk1field,MUIA_String_BufferPos,strlen(config.disk1));
+        set(hdffield,MUIA_String_BufferPos,strlen(config.hdf));
+    }
+    update_summary();
     startup_splash();
     set(win,MUIA_Window_Open,TRUE);get(win,MUIA_Window_Open,&open);if(!open)goto done;
+    set(win,MUIA_Window_ActiveObject,(ULONG)navigation_view);
+    set(loglist,MUIA_List_Quiet,TRUE);
     note("ZZUAE " ZU_VERSION " - Amiga OCS/ECS/AGA Emulation on ZZ9000");
     note("UAE/UAE4ARM - Chips-fr and contributors");
     note("Cyclone68000 - FinalDave and Grazvydas (notaz) Ignotas");
@@ -517,6 +512,8 @@ int main(int argc,char **argv){
     check_roms();
     check_disks();
     note(config.testing?"Testing: F5 screenshot / Amiga+Esc menu / F9 scanlines / Amiga+F10 exit.":"Amiga+Esc menu / F9 scanlines / Amiga+F10 exit.");
+    set(loglist,MUIA_List_Quiet,FALSE);
+    DoMethod(loglist,MUIM_List_Jump,MUIV_List_Jump_Bottom);
     for(;;){
         if(splash_events(loading_window,1)){stop_requested=1;stop_player();}
         if(busy && GetMsg(doneport)){
@@ -537,7 +534,13 @@ int main(int argc,char **argv){
             if(val(win,MUIA_Window_CloseRequest))closing=1;
             stop_requested=1;stop_player();note("Stopping...");
         }else if(!busy){
-            if(id==ID_START)launch();else if(id==ID_SAVE)save_settings();
+            if(id==ID_SECTION)select_page();
+            else if(id==ID_ABOUT)MUI_Request(app,win,0,"About ZZUAE","_OK",
+                "ZZUAE " ZU_VERSION "\nAmiga OCS, ECS and AGA on ZZ9000\n\n"
+                "UAE / UAE4ARM - Chips-fr and contributors\n"
+                "Cyclone68000 - FinalDave and Grazvydas Ignotas\n"
+                "XACP / ZZScanlines - Xanxi\n\nSee licence.txt for licences and credits.");
+            else if(id==ID_START)launch();else if(id==ID_SAVE)save_settings();
             else if(id==ID_EJECT0){set(diskfield,MUIA_String_Contents,(ULONG)"");read_config();}
             else if(id==ID_USB_SD){select_usb_disk();}
             else if(id==ID_HDF){
@@ -560,6 +563,7 @@ int main(int argc,char **argv){
                 set(joywin,MUIA_Window_Open,TRUE);joy_testing=1;joy_last=~0ul;joy_sample();
                 if(!timer_pending)timer_start();
             }else if(id==ID_JOY_CLOSE){joy_close();timer_stop();}
+            if(id)update_summary();
         }
         if(!id && signals){
             ULONG got=Wait(signals|splash_signal()|(1ul<<doneport->mp_SigBit)|(1ul<<timerport->mp_SigBit)|SIGBREAKF_CTRL_C);
@@ -570,7 +574,10 @@ int main(int argc,char **argv){
 done:
     timer_stop();if(loading_window)loading_end();if(app)MUI_DisposeObject(app);
     if(joy_class)MUI_DeleteCustomClass(joy_class);
+    if(log_font)CloseFont(log_font);
+    if(title_font)CloseFont(title_font);
     if(launcher_font)CloseFont(launcher_font);
+    if(DiskfontBase)CloseLibrary(DiskfontBase);
     if(GfxBase)CloseLibrary((struct Library*)GfxBase);
     if(LowLevelBase)CloseLibrary(LowLevelBase);
     if(ExpansionBase)CloseLibrary((struct Library*)ExpansionBase);

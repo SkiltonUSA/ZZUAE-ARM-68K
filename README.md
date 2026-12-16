@@ -1,33 +1,28 @@
-# ZZUAE 1.0.1 Beta — Amiga OCS/ECS and experimental AGA emulation on ZZ9000
+# ZZUAE 1.0.2 Beta — Amiga OCS/ECS and experimental AGA emulation on ZZ9000
 
 <!-- current-release -->
 
-The main drawer contains the launcher, README, licence and media folders. Settings, players, logs and supporting files are grouped under `Support`. [Folder layout and upgrades](docs/installation-layout.md).
-The setup window includes a larger status/log pane on taller screens and a clear ZZOverclock heading inside its settings box. Clock results appear in the main log. A wider red Launch button with centred text starts the selected configuration.
+[**Download ZZUAE 1.0.2 Beta for AmigaOS**](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/download/v1.0.2-beta/ZZUAE-1.0.2-beta-amipkg.lha) · [Release notes](docs/release-notes.md) · [Changelog](CHANGELOG.md)
 
+Choose your Amiga, Kickstart ROM and boot disk on **Quick start**, then
+select **Launch**. The five sidebar pages keep the current machine, boot
+media and activity log in view.
 
-**1.0.1 Beta:** organised installation folders, a fitted Workbench drawer and readable launch panels. Validated player binaries are retained unchanged with their original build IDs; [package identities](docs/installer-refresh-inputs.json) record their hashes. Known compatibility and experimental-feature limits still apply. Media folders have distinct, labelled icons.
+![ZZUAE 1.0.2 Beta on Workbench showing Quick start with the experimental A1200 selected](docs/screenshots/launcher-102.png)
 
+[Launcher guide](docs/launcher-102.md) · [Installed build identities](docs/production-102.json) · [Folder layout](docs/installation-layout.md) · [Known limits](docs/remaining-work.md)
 
-[Remaining work and validation limits](docs/remaining-work.md). Historical results retain their tested build labels.
-## Current release — 1.0.1 Beta
+## What's new in 1.0.2 Beta
 
-[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v1.0.1-beta) · [Changes and installation](docs/release-notes.md)
-
-- DF0/DF1 session swapping, model-specific Fast RAM, A1200 read-only USB SD and an experimental PCMCIA image option. [Setup and limits](amiga/uae4arm/HARD-DISKS.md).
-- **Settings → ZZOverclock:** 666.7 MHz or experimental 800 MHz, with Apply and Refresh.
-- The clock service is optional; standard XACP installations can still run the emulator.
-- Destination selection and dependency checks; existing settings and saves are preserved.
-- Archives include the main README as `readme.txt`, plus `about.txt` and `licence.txt`.
-- Launcher and release use the same version number. No automatic clock change or firmware installation.
-
-**Packaged application build: 1.0.1 Beta; published release: 1.0.1 Beta.**
-
-The normal, accelerated and FPU players now keep guest timing independent of
-the display cap when sound is off. Cyclone remains experimental; its paired player supports calibrated stock/800 MHz timing.
-Player identifiers and hashes
-are separate from the release title; see [release identities](docs/installer-refresh-inputs.json).
-Earlier benchmark sections identify their tested builds and are not the current download.
+- Quick start, CPU & memory, Display, Audio & input and Settings replace the single setup form.
+- The 68020 player processes Copper colour changes in groups and skips some
+  pixel conversion on discarded AGA frames. The interpreter remains the default.
+  [Banshee tests](docs/validation/copper-spans/combat.md) show faster presentation,
+  with slowdowns and audio gaps still present in heavy combat.
+- The standard 68000, FPU and Cyclone players retain their previous builds.
+  [Package checksums](docs/installer-refresh-inputs.json) identify each binary.
+- The installer includes the folder layout, distinct media icons, and startup
+  and loading panels from the 1.0.1 builds.
 
 <img src="amiga/uae4arm/assets/zzuae-logo.png" alt="ZZUAE" width="180">
 
@@ -37,6 +32,26 @@ Based on [Chips-fr/UAE4ARM](https://github.com/Chips-fr/uae4arm-rpi), using
 68K/ARM execution model.
 
 ## Development validation
+
+The [1.0.2-dev Copper results](docs/validation/copper-spans/README.md)
+cover the A1200 interpreter at 800 MHz. In two matched Banshee demo
+startup/intro comparisons with Paula sound, window presentation averaged
+**29.46 FPS on the reference and 34.01 FPS with the changes**. All four
+runs reported zero audio gaps. These figures count host presentations
+during startup.
+
+A [6,000-frame Banshee test including gameplay](docs/validation/copper-spans/presentation.md)
+averaged **18.56 FPS on the reference and 19.91 FPS with Copper** in a
+640×480 window. **Fullscreen PAL** reached **24.27 FPS** with Copper at
+320×256. Late in the run all three were below 9 presentations per second
+and Paula audio gaps persisted.
+
+In [two further fullscreen comparisons](docs/validation/copper-spans/combat.md),
+the experimental A1200 player skipped pixel packing on frames the display
+had already declined. Average display rate rose from **24.33 to 26.38 FPS**
+and guest execution from **42.95 to 43.86 FPS**. The last complete interval
+averaged 9.12 displayed FPS with the change. Heavy combat still has audio
+gaps. The original A500 player performed better in its tests.
 
 [Experimental JIT, self-modifying-code and FPU checks](docs/validation/jit-fpu/README.md)
 pass in the instruction model. Bounded A600 interpreter/JIT boot comparisons
@@ -76,15 +91,16 @@ See the [changelog](amiga/uae4arm/CHANGELOG.md),
 [hard-disk guide](amiga/uae4arm/HARD-DISKS.md) and
 [AGS audio measurements](amiga/uae4arm/records/ags-audio/README.md).
 
-## Download and install
+## Public AmiPkg download — 1.0.2 Beta
 
-The current installer is 1.0.1 Beta, with a refreshed launcher and the validated 0.6.4 players retained unchanged.
-Cyclone remains optional and experimental; its recorded core is unchanged.
+[Download the signed AmiPkg and checksums](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v1.0.2-beta).
+Back up your existing drawer before upgrading. Extract the **AmiPkg LHA**,
+open its drawer and double-click **Install**. Choose a destination and
+follow the dependency checks. Supply your own Kickstart ROMs and disks.
 
-[Download the ZZUAE installer](https://github.com/SkiltonUSA/ZZUAE-ARM-68K/releases/tag/v1.0.1-beta).
-Choose the **AmiPkg LHA** for guided offline installation. Extract the installer, open its drawer and double-click **Install**.
-The installer includes Xanxi’s scanline tools; supply your own ROMs and disks.
-[Installation and dependency checks](docs/amiga-uae4arm-installer.md).
+The installer includes Xanxi’s scanline tools, the README, credits and
+licence. It leaves the firmware and board clock alone. Standard XACP works
+without the optional clock service. [Installation and dependency checks](docs/amiga-uae4arm-installer.md).
 
 ### Run from Shell
 
@@ -103,12 +119,11 @@ ZZUAE -test
 ```
 
 `-test` enables frame limits, capture controls, the FPS counter and borders.
-**F5** captures a screenshot. Select the machine, ROM and disk, then **Start**.
+**F5** captures a screenshot. Select the machine, ROM and disk, then **Launch**.
 
-## A600 hard-disk mounting
+## A600 and A1200 hard disks
 
-The packaged launcher can mount RDB HDF images below 2 GiB on the
-A600 ECS profile. Workbench 2.0 boot, persistent writes and read-only operation
+Both profiles can mount RDB HDF images below 2 GiB. On A600, Workbench 2.0 boot, persistent writes and read-only operation
 passed physical tests. [Mounting guide](amiga/uae4arm/HARD-DISKS.md) ·
 [Results and screenshots](amiga/uae4arm/records/a600-hdf/README.md).
 The file-image backend is limited to images below 2 GiB. Physical USB SD reads
@@ -143,9 +158,8 @@ involving nonzero audio remain; listening acceptance is pending.
 The packaged build supports read-only physical USB SD access and optional
 A600 2/4/8 MiB Fast RAM. Select **68000 compatible** or **68020 interpreter**,
 with **FPU off**. [A600 68020 boot fix](amiga/uae4arm/records/ags-audio/A600-68020.md).
-These features are retained in the current 1.0.1 Beta installer.
 
-The installed development build's latest USB checks confirm readable AGS media
+Earlier USB checks confirm readable AGS media
 and A1200 audio through both Paula and AHI, but delivery gaps remain. A 25 FPS display cap reduces
 reported gaps from 227 to 192 in one A1200/Paula control, without eliminating
 them. A low gap count from a silent boot is excluded from music comparisons.
@@ -183,6 +197,8 @@ installed build remains unchanged.
 [Copperline review](amiga/uae4arm/records/a1200/COPPERLINE-REVIEW.md) identifies
 cached DMA planning as an investigation path. Its Cranelift JIT is not compatible
 with our ARM32 target; no Copperline code has been incorporated.
+
+
 
 <details>
 <summary>Earlier release: 0.5.7 Beta</summary>
@@ -256,7 +272,7 @@ remain. [Two-drive verification](docs/amiga-uae4arm-df1.md).
 - Window, Fullscreen PAL or Fullscreen HiRes.
 - Window status lights: green running, then independent red DF0 and DF1 read lights.
 - Optional real-time clock, initialised from AmigaOS time; host clock remains untouched.
-- Optional DF1 ADF slot with Browse/Eject and saved selection; select disks before Start.
+- Browse or eject DF0 and DF1 in Quick start. Press **Amiga+Esc** during play to swap floppies.
 - Mouse capture: click the picture; menu/release: **Amiga+Esc**; exit: **Amiga+F10**. Plain Esc reaches the guest. [Mouse and HiRes details](docs/amiga-uae4arm-mouse.md).
 - PAL 320 × 256 for games; **Fullscreen HiRes 640 × 512** for sharper text; 4:3 scaling in window mode.
 - Test-only **ZZ9000 FPS** counter and decorative border. The counter measures completed display presentations.
@@ -268,7 +284,7 @@ remain. [Two-drive verification](docs/amiga-uae4arm-df1.md).
 
 The current AmiPkg includes these display controls; historical measurements
 below retain their original build identities.
-[Display settings](docs/amiga-uae4arm-launcher.md) · [Implementation and validation](docs/amiga-uae4arm-presentation.md).
+[Launcher settings](docs/launcher-102.md) · [Implementation and validation](docs/amiga-uae4arm-presentation.md).
 
 [Amiberry, FS-UAE and Retro-Amiga source review](docs/amiga-uae4arm-amiberry-fsuae-review.md):
 ARM32 JIT opportunities, platform constraints and interface ideas. No code from
@@ -293,6 +309,10 @@ Only one application may use Core1 at a time.
 
 ## Screenshots
 
+[Current Quick start window on Workbench](docs/screenshots/launcher-102.png)
+
+### Earlier multitasking comparisons
+
 Captured on the physical A4000TX/ZZ9000, with native FinalWriter running beside
 ZZUAE. Badlands shows its **demo race**; Alien Syndrome shows its **title screen**.
 These historical 0.5.3 comparisons use the former software scanlines inside the game window.
@@ -304,7 +324,7 @@ for the full-size Workbench capture.
 | Badlands — demo race | ![Badlands without scanlines](docs/screenshots/badlands-multitasking-clean.png) | ![Badlands with scanlines](docs/screenshots/badlands-multitasking-scanlines.png) |
 | Alien Syndrome — title | ![Alien Syndrome without scanlines](docs/screenshots/alien-multitasking-clean.png) | ![Alien Syndrome with scanlines](docs/screenshots/alien-multitasking-scanlines.png) |
 
-### Startup and loading
+### Earlier startup and loading screens
 
 | Opening splash | Loading splash |
 |---|---|

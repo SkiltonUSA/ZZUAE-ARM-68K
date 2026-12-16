@@ -1,5 +1,30 @@
 # ZZUAE changelog
 
+## 1.0.2 Beta
+
+- Replace the single setup form with [five sidebar pages](docs/launcher-102.md).
+  Show the machine configuration and selected media on Quick start. Keep
+  Launch, the session log and the main keyboard shortcuts visible.
+- Use the new A1200 Copper and deferred-output payload in the 020 player.
+  Retain the standard 68000, FPU and Cyclone binaries. The signed AmiPkg includes the
+  [tested launcher and 68020 player](docs/production-102.json) and the
+  folder and launch panel changes from the 1.0.1 builds.
+
+### Development measurements for 1.0.2
+
+- Add [late-game profiling and optional AGA output deferral](docs/validation/copper-spans/combat.md).
+  The experimental 020 player skips private pixel packing after the display
+  declines a frame. DMA and guest register changes continue.
+
+- Add a [Banshee gameplay diagnostic](docs/validation/copper-spans/presentation.md)
+  with guest-timed input and separate Picasso96 blit measurements. Keep the
+  experimental 32-bit NEON stores disabled after the hardware comparison.
+- Add an optional A1200 Copper build with grouped WAIT comparisons, bitplane
+  bus occupancy masks, direct palette dispatch, combined colour spans and
+  NEON border fills. The 68020 interpreter remains selected by default.
+- Retain the original compatible player after A500 regressions. FPU and
+  Cyclone players are unchanged. See [test scope and results](docs/validation/copper-spans/README.md).
+
 ## 1.0.1 Beta
 
 - Enlarge the status/log pane on taller screens, retaining compact sizing on small screens.

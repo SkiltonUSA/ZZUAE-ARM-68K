@@ -8,7 +8,10 @@ root=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(root/'amiga/uae4arm'))
 from elf import unpack
 elf=Path(sys.argv[1]) if len(sys.argv)>1 else root/'.context/amiga/uae4arm/uae-machine.elf'
-base=0x12000040;size=0x4000000 if '--cache32' in sys.argv else 0x2000000
+base=0x12000040
+size=0x4000000 if '--cache32' in sys.argv else 0x2000000
+if '--accelerated' in sys.argv:
+    size=0x4800000
 image,rel,_=unpack(elf.read_bytes(),allocation_size=size)
 for off in rel:struct.pack_into('<I',image,off,struct.unpack_from('<I',image,off)[0]+base)
 sym={a[2]:int(a[0],16)+base for line in subprocess.check_output(['/opt/homebrew/opt/llvm/bin/llvm-nm',elf],text=True).splitlines() if len(a:=line.split())==3}
@@ -52,6 +55,12 @@ for width,step,function in [(640,1,'zu_convert_neon'),(320,2,'zu_convert_neon320
                     expected.extend(v*level//8 for v in ([b,g,r,255] if fmt==3 else [255,r,g,b]))
                 assert bytes(u.mem_read(dst,width*4))==expected,(start,fmt,level)
                 assert bytes(u.mem_read(dst-4,4))==b'\xa5'*4 and bytes(u.mem_read(dst+width*4,4))==b'\xa5'*4
+                if '--p96-store' in sys.argv:
+                    bitmap=dst+4096
+                    u.mem_write(bitmap-4,b'\xcc'*(width*4+8))
+                    call('zu_copy_rgb565',bitmap,dst,width*4)
+                    assert u.mem_read(bitmap-4,width*4+8)==b'\xcc'*4+expected+b'\xcc'*4
+                    assert u.mem_read(dst,width*4)==expected
                 assert bytes(u.mem_read(src,1280))==raw
                 assert [u.reg_read(r) for r in registers]==values,'Register leak'
                 assert u.reg_read(UC_ARM_REG_FPSCR)==0x01000000

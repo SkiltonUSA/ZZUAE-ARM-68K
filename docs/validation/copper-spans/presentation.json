@@ -1,0 +1,353 @@
+[
+  {
+    "mode": "Window",
+    "geometry": "640x480",
+    "depth": 32,
+    "live": {
+      "direct": 1,
+      "frames": 2834,
+      "elapsed_us": 142354939,
+      "p96_us": 19622547,
+      "copy_wait_us": 9260342,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "boot_us": 142194320,
+    "skipped": 3166,
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1176
+    },
+    "simd_errors": 0,
+    "blit_samples": [
+      {
+        "count": 500,
+        "submit_us": 3424128,
+        "wait_us": 20311,
+        "border_us": 13155,
+        "total_us": 3494627
+      },
+      {
+        "count": 1000,
+        "submit_us": 6798775,
+        "wait_us": 49158,
+        "border_us": 24932,
+        "total_us": 6939063
+      },
+      {
+        "count": 1500,
+        "submit_us": 10245810,
+        "wait_us": 68343,
+        "border_us": 41632,
+        "total_us": 10451524
+      },
+      {
+        "count": 2000,
+        "submit_us": 13661119,
+        "wait_us": 89737,
+        "border_us": 52972,
+        "total_us": 13931725
+      },
+      {
+        "count": 2500,
+        "submit_us": 16996937,
+        "wait_us": 107625,
+        "border_us": 65100,
+        "total_us": 17327811
+      }
+    ],
+    "emulated_fps": 42.196,
+    "presented_fps": 19.908,
+    "copy_wait_us_per_frame": 3267.59,
+    "last_complete_interval": {
+      "start": 2500,
+      "stop": 2750,
+      "start_us": 103042539,
+      "stop_us": 132321978,
+      "fps": 8.538
+    },
+    "dispatches": 104815461,
+    "cycles": 813865163,
+    "frame_hash": "d5d4eb80",
+    "pc": "00029050",
+    "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+    "clean_exit": true,
+    "uae.elf_sha256": "5240b1e7ba9ccf584dc767f01a0d32240aea8766286b08f41772c9eda3cf0747",
+    "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+    "model-platform.o_sha256": "18a8275b06ece4e0aab7727f122d0b334858a9aba3aa67b0557afc5ecc7d8f83",
+    "ZZUAE-JIT_sha256": "2da91656fec4016eeea7fb621df58818623d53badd7cf496efc3e9affe619535",
+    "candidate": "copper"
+  },
+  {
+    "mode": "Window",
+    "geometry": "640x480",
+    "depth": 32,
+    "live": {
+      "direct": 1,
+      "frames": 2829,
+      "elapsed_us": 142841369,
+      "p96_us": 19840342,
+      "copy_wait_us": 8981063,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "boot_us": 142665889,
+    "skipped": 3171,
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1178
+    },
+    "simd_errors": 0,
+    "blit_samples": [
+      {
+        "count": 500,
+        "submit_us": 3454856,
+        "wait_us": 17134,
+        "border_us": 10393,
+        "total_us": 3511760
+      },
+      {
+        "count": 1000,
+        "submit_us": 6857061,
+        "wait_us": 37372,
+        "border_us": 20821,
+        "total_us": 6985016
+      },
+      {
+        "count": 1500,
+        "submit_us": 10366909,
+        "wait_us": 66053,
+        "border_us": 36691,
+        "total_us": 10569617
+      },
+      {
+        "count": 2000,
+        "submit_us": 13866179,
+        "wait_us": 87150,
+        "border_us": 47950,
+        "total_us": 14132582
+      },
+      {
+        "count": 2500,
+        "submit_us": 17207746,
+        "wait_us": 107159,
+        "border_us": 59993,
+        "total_us": 17536476
+      }
+    ],
+    "emulated_fps": 42.056,
+    "presented_fps": 19.805,
+    "copy_wait_us_per_frame": 3174.64,
+    "last_complete_interval": {
+      "start": 2500,
+      "stop": 2750,
+      "start_us": 103776486,
+      "stop_us": 133244033,
+      "fps": 8.484
+    },
+    "dispatches": 104815461,
+    "cycles": 813865163,
+    "frame_hash": "d5d4eb80",
+    "pc": "00029050",
+    "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+    "clean_exit": true,
+    "uae.elf_sha256": "f3ac3c5e4f756b94b234aaf596c0f2211c3c5dc838b1e7200bfceb4aa292c601",
+    "live.o_sha256": "48b1a31ea3802450e38828b9b71f9cd14fdc7083bb257c180cdfe72c0d585c2c",
+    "model-platform.o_sha256": "51f72cc9c55556a9217884d00dfd1c6d3da5365a29ae6007b5489b8982ee9752",
+    "ZZUAE-JIT_sha256": "327ea2bed155657f987004b254a886e6caa7575a869dc3282f90baa66a6d7e5c",
+    "candidate": "copper-burst"
+  },
+  {
+    "mode": "Window",
+    "geometry": "640x480",
+    "depth": 32,
+    "live": {
+      "direct": 1,
+      "frames": 2652,
+      "elapsed_us": 142884235,
+      "p96_us": 18449124,
+      "copy_wait_us": 8637991,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "boot_us": 142722625,
+    "skipped": 3348,
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1176
+    },
+    "simd_errors": 0,
+    "blit_samples": [
+      {
+        "count": 500,
+        "submit_us": 3447271,
+        "wait_us": 16963,
+        "border_us": 10382,
+        "total_us": 3511161
+      },
+      {
+        "count": 1000,
+        "submit_us": 6843657,
+        "wait_us": 39162,
+        "border_us": 23211,
+        "total_us": 6973780
+      },
+      {
+        "count": 1500,
+        "submit_us": 10273987,
+        "wait_us": 61530,
+        "border_us": 33860,
+        "total_us": 10470224
+      },
+      {
+        "count": 2000,
+        "submit_us": 13680785,
+        "wait_us": 80767,
+        "border_us": 51700,
+        "total_us": 13951728
+      },
+      {
+        "count": 2500,
+        "submit_us": 17010421,
+        "wait_us": 105935,
+        "border_us": 78658,
+        "total_us": 17367025
+      }
+    ],
+    "emulated_fps": 42.04,
+    "presented_fps": 18.56,
+    "copy_wait_us_per_frame": 3257.16,
+    "last_complete_interval": {
+      "start": 2250,
+      "stop": 2500,
+      "start_us": 95152593,
+      "stop_us": 124859388,
+      "fps": 8.416
+    },
+    "dispatches": 104815461,
+    "cycles": 813865163,
+    "frame_hash": "d5d4eb80",
+    "pc": "00029050",
+    "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+    "clean_exit": true,
+    "uae.elf_sha256": "0a7e1c5c22c05e8725bd9a84686cd4816759044e812361089f02daff7ddb360e",
+    "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+    "model-platform.o_sha256": "104ad5cb9b1b7126893277786b1e1c02a9bafdaacb8e97ea2372148ad734f5d0",
+    "ZZUAE-JIT_sha256": "3443bc66c8630cc597a09300c5ebf491903d8279c226643d01f03f56d6b6f359",
+    "candidate": "reference"
+  },
+  {
+    "mode": "Fullscreen",
+    "geometry": "320x256",
+    "depth": 16,
+    "live": {
+      "direct": 1,
+      "frames": 3398,
+      "elapsed_us": 139993382,
+      "p96_us": 5305052,
+      "copy_wait_us": 5857815,
+      "input_events": 0,
+      "overflow": 0,
+      "user_exit": 0,
+      "failed": 0
+    },
+    "boot_us": 139834215,
+    "skipped": 2602,
+    "audio": {
+      "queued": 2647040,
+      "submitted": 2647040,
+      "completed": 2647040,
+      "highwater": 4,
+      "error": 0,
+      "stopped": 1,
+      "gaps": 1151
+    },
+    "simd_errors": 0,
+    "blit_samples": [
+      {
+        "count": 500,
+        "submit_us": 408338,
+        "wait_us": 24870,
+        "border_us": 235448,
+        "total_us": 722958
+      },
+      {
+        "count": 1000,
+        "submit_us": 876929,
+        "wait_us": 49641,
+        "border_us": 474873,
+        "total_us": 1497018
+      },
+      {
+        "count": 1500,
+        "submit_us": 1331521,
+        "wait_us": 78704,
+        "border_us": 740358,
+        "total_us": 2295991
+      },
+      {
+        "count": 2000,
+        "submit_us": 1781829,
+        "wait_us": 99436,
+        "border_us": 1002870,
+        "total_us": 3072022
+      },
+      {
+        "count": 2500,
+        "submit_us": 2272223,
+        "wait_us": 125450,
+        "border_us": 1231814,
+        "total_us": 3868679
+      },
+      {
+        "count": 3000,
+        "submit_us": 2734034,
+        "wait_us": 150438,
+        "border_us": 1492289,
+        "total_us": 4658071
+      }
+    ],
+    "emulated_fps": 42.908,
+    "presented_fps": 24.273,
+    "copy_wait_us_per_frame": 1723.9,
+    "last_complete_interval": {
+      "start": 3000,
+      "stop": 3250,
+      "start_us": 94325293,
+      "stop_us": 122863706,
+      "fps": 8.76
+    },
+    "dispatches": 104815461,
+    "cycles": 813865163,
+    "frame_hash": "d5d4eb80",
+    "pc": "00029050",
+    "rgb565_md5": "c88d3439c15090b0fffeaf4b74e03fee",
+    "clean_exit": true,
+    "uae.elf_sha256": "5240b1e7ba9ccf584dc767f01a0d32240aea8766286b08f41772c9eda3cf0747",
+    "live.o_sha256": "83151e10273adcfe9254951b4d910bc9bfae13b3b967730cc7e912b1025cab9c",
+    "model-platform.o_sha256": "18a8275b06ece4e0aab7727f122d0b334858a9aba3aa67b0557afc5ecc7d8f83",
+    "ZZUAE-JIT_sha256": "2da91656fec4016eeea7fb621df58818623d53badd7cf496efc3e9affe619535",
+    "candidate": "copper"
+  }
+]

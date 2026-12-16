@@ -2,13 +2,20 @@
 """Build bounded A500/OCS diagnostics; --hardware also packages 68K launchers."""
 import json,subprocess,re,sys
 from uae4arm_version import VERSION
-from build_uae4arm import ROOT,OUT,SRC,RUN,inside,prepare
-prepare()
+from build_uae4arm import ROOT,OUT,SRC,RUN,inside,prepare,BUILD_CONFIG
 guest_jit='--guest-jit' in sys.argv
 guest_fpu='--guest-fpu' in sys.argv
 audio_reserve='--legacy-audio' not in sys.argv
 audio_diagnostic='--audio-diagnostic' in sys.argv
 build_config=json.loads((OUT/'compile.json').read_text())
+copper_spans=build_config.get('copper_spans',[])
+if copper_spans:
+ BUILD_CONFIG['copper_spans']=copper_spans
+ if build_config.get('deferred_output'):
+  if '-DZZUAE_EARLY_DRAW' not in build_config['flags']:raise ValueError('Deferred output needs early draw')
+  BUILD_CONFIG['deferred_output']=True
+ if '--scalar-renderer' in sys.argv:raise ValueError('Rebuild without --copper-spans for scalar-only rendering')
+prepare()
 cyclone_core=build_config.get('experimental_core')=='Cyclone68000'
 flags=build_config['flags']+['-DZZUAE_SILENT_CADENCE']
 # Accelerated players retain the 32 MiB executable cache plus a 16 MiB heap.
@@ -31,6 +38,10 @@ flags+=['-I'+inside(OUT),'-I/work/amiga/mesen_bench','-I/work/amiga/arm_debug','
 obj=OUT/'machine_probe.o'
 subprocess.run([*RUN,'arm-none-eabi-g++',*flags,'-c',inside(SRC/'machine_probe.cpp'),'-o',inside(obj)],check=True)
 objects=[obj]
+if copper_spans:
+ target=OUT/'copper_fill.o'
+ subprocess.run([*RUN,'arm-none-eabi-gcc','-mcpu=cortex-a9','-marm','-mfloat-abi=soft','-c',inside(SRC/'copper_fill.S'),'-o',inside(target)],check=True)
+ objects.append(target)
 if '-DZZUAE_NEON_BITPLANES' in flags:
  if not neon_experiment:raise ValueError('NEON bitplanes require the preserved-context NEON leaves')
  from prepare_uae4arm_bitplanes import generate
@@ -74,7 +85,7 @@ def audit_integer_context(elf):
   label=re.match(r'^[0-9a-f]+ <([^>]+)>:',line)
   if label:function=label[1]
   if re.search(r'\t[us]div\s',line):bad.append(line)
-  if re.search(r'\tv[a-z][a-z0-9.]*\s',line) and function not in fp_symbols and not(neon_experiment and function in {'zu_neon_available','zu_neon_snapshot','zu_convert_neon','zu_convert_neon320','zu_bitplane_neon','zu_convert_rgb565'}):bad.append(line)
+  if re.search(r'\tv[a-z][a-z0-9.]*\s',line) and function not in fp_symbols and not(copper_spans and function=='zu_fill32') and not(neon_experiment and function in {'zu_neon_available','zu_neon_snapshot','zu_convert_neon','zu_convert_neon320','zu_bitplane_neon','zu_convert_rgb565'}):bad.append(line)
  if bad:raise ValueError('Unsupported instruction in integer-only worker:\n'+'\n'.join(bad[:10]))
 
 audit_integer_context(OUT/'uae-machine.elf')
@@ -401,6 +412,8 @@ if '--hardware' in sys.argv:
 if '--hardware' in sys.argv:
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  sources=[*SRC.rglob('*'),*ROOT.glob('scripts/*uae4arm*.py'),*ROOT.glob('tests/amiga/uae4arm/*')]
+ if copper_spans:sources.append(ROOT/'scripts/prepare_copper_spans.py')
+ if BUILD_CONFIG.get('deferred_output'):sources.append(ROOT/'scripts/prepare_deferred_output.py')
  sources.append(ROOT/'amiga/common/rtg_mapping.h')
  sources += [ROOT/'amiga/c64/next'/name for name in ('journal.h','block_store.h','journal_io.h')]
  sources += [ROOT/p for p in ['amiga/mesen_bench/worker.cpp','amiga/mesen_bench/mmu.c','amiga/mesen_bench/mmu_asm.S','amiga/mesen_bench/mmu_plan.h','amiga/mesen_bench/host.c','amiga/arm_debug/zz9000/launcher.c']]

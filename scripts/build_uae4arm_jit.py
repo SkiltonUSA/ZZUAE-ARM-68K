@@ -24,6 +24,10 @@ NEON_BITPLANES='--neon-bitplanes' in sys.argv
 NEON_HALF='--neon-half' in sys.argv
 CHIP_READS='--chip-reads' in sys.argv
 AGA_PIXEL_LOOP='--aga-pixel-loop' in sys.argv
+COPPER_SPANS='--copper-spans' in sys.argv
+DEFERRED_OUTPUT='--deferred-output' in sys.argv
+if DEFERRED_OUTPUT and not (COPPER_SPANS and EARLY_DRAW):
+    raise ValueError('--deferred-output needs --copper-spans and --early-draw')
 EVENT_BLOCKS='--event-blocks' in sys.argv
 INSTRUCTION_TIMING='--instruction-timing' in sys.argv or EVENT_BLOCKS
 CACHE=int(sys.argv[sys.argv.index('--cache-kib')+1]) if '--cache-kib' in sys.argv else 512
@@ -53,6 +57,8 @@ if NEON_BITPLANES:OUT=OUT.with_name(OUT.name+'-neonplanes')
 if NEON_HALF:OUT=OUT.with_name(OUT.name+'-neonhalf')
 if CHIP_READS:OUT=OUT.with_name(OUT.name+'-chipreads')
 if AGA_PIXEL_LOOP:OUT=OUT.with_name(OUT.name+'-pixel4')
+if COPPER_SPANS:OUT=OUT.with_name(OUT.name+'-copperspans')
+if DEFERRED_OUTPUT:OUT=OUT.with_name(OUT.name+'-deferred')
 b.OUT=OUT
 b.EXTRA_FLAGS=[f'-DZU_JIT_CACHE_KIB={CACHE}',f'-DZU_ALLOCATION_SIZE={ALLOCATION}u']
 b.EXTRA_FLAGS += [f'-DZU_JIT_TRACE_INSTRUCTIONS={32 if EVENT_BLOCKS else 1}'] if INSTRUCTION_TIMING else []
@@ -65,6 +71,8 @@ b.EXTRA_FLAGS += ['-DZU_JIT_MORE_REGISTERS'] if REGISTER_GROUPS else []
 b.EXTRA_FLAGS += ['-DZZUAE_NEON_BITPLANES'] if NEON_BITPLANES else []
 b.EXTRA_FLAGS += ['-DZZUAE_NEON_HALF'] if NEON_HALF else []
 b.BUILD_CONFIG=dict(jit_cache_kib=CACHE,allocation_bytes=ALLOCATION,direct_ram=DIRECT,instruction_timing=INSTRUCTION_TIMING,movw_constants=MOVW,event_blocks=EVENT_BLOCKS,armv7_emitter=ARMV7)
+if COPPER_SPANS:b.BUILD_CONFIG['copper_spans']=b.COPPER_SPANS
+if DEFERRED_OUTPUT:b.BUILD_CONFIG['deferred_output']=True
 original_prepare=b.prepare
 b.BUILD_CONFIG['jit_profile']=JIT_PROFILE
 b.BUILD_CONFIG['cache_head']=CACHE_HEAD
@@ -238,6 +246,9 @@ s+='\nvoid jit_abort(const char*,...){'+('exit((int)(uintptr_t)__builtin_return_
 platform.write_text(s)
 sources=[platform,SRC/'jit_guest.cpp',SRC/'jit_fault.cpp',SRC/'jit_fault.S',SRC/'jit_cache.cpp',SRC/'live_arm.cpp',SRC/'profile.cpp',SRC/'media.cpp',SRC/'storage_arm.cpp',ROOT/'amiga/ffmpeg_bench/heap.c',ROOT/'amiga/mesen_snes/system/memory.c',SRC/'runtime.c',SRC/'jump.S']+[OUT/'src/jit'/(n+'.cpp') for n in ['compemu','compstbl','compemu_support']]
 objects=[OUT/(n+'.o') for n in sys.argv[1:]]
+if COPPER_SPANS:
+    sources.append(SRC/'copper_fill.S')
+    if not NEON_BITPLANES:sources.append(SRC/'convert_neon.S')
 if NEON_BITPLANES:
     from prepare_uae4arm_bitplanes import generate
     generate(b.UP,OUT/'bitplanes_neon.S')

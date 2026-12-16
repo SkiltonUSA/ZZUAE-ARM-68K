@@ -72,18 +72,9 @@ if a.pcmcia or a.model_memory:
 if a.gameplay_test:
  platform=C/'amiga/uae4arm/machine_platform.cpp'
  assert sha(platform)==j['sources']['amiga/uae4arm/machine_platform.cpp'],'Recorded platform source changed'
- text=platform.read_text();old_input='if(uae_input_mode && (timeframes==900 || timeframes==910))\n  zzuae_test_button(uae_input_mode,timeframes==900);'
- assert text.count(old_input)==1
- scripted='''if(uae_input_mode){
-  const unsigned clicks[]={1800,2800};
-  const unsigned fires[]={3200,4000,4800};
-  for(unsigned f:clicks)if(timeframes==f || timeframes==f+10)zzuae_live_event(4,timeframes==f);
-  for(unsigned f:fires)if(timeframes==f || timeframes==f+10)zzuae_live_event(6,4|(timeframes==f?0:128));
-  if(timeframes==3400 || timeframes==3450)zzuae_live_event(6,timeframes==3400?0:128);
-  if(timeframes==3600 || timeframes==3650)zzuae_live_event(6,timeframes==3600?1:129);
- }'''
+ from prepare_banshee import gameplay_platform
  generated=O/'gameplay-platform.cpp'
- generated.write_text('extern "C" void zzuae_live_event(unsigned,int);\n'+text.replace(old_input,scripted))
+ generated.write_text(gameplay_platform(platform.read_text()))
  run(['arm-none-eabi-g++',*flags,'-c',generated,'-o',O/'gameplay-platform.o'])
  assert sum(o.name=='machine-platform-clock.o' for o in objects)==1
  objects=[O/'gameplay-platform.o' if o.name=='machine-platform-clock.o' else o for o in objects]

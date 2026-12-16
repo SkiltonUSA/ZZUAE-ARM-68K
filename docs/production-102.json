@@ -1,0 +1,46 @@
+{
+  "version": "1.0.2 Beta",
+  "copper": [
+    "wait",
+    "dma",
+    "palette",
+    "spans",
+    "neon"
+  ],
+  "players": [
+    {
+      "player": "ZZUAE-JIT",
+      "original_sha256": "730778a2115dda5bcac2263e6fb5ccbe4691a87ed52768cfa3f2bc02787cd81c",
+      "arm_elf_sha256": "ea9f029b8f9e6609fc69ae48ab95148f5213761390a73aceb7425060847d378e",
+      "sha256": "28c3255ad7d3fdf3b3c4a5404eb6f7b80cf81cf650ef802b2ac75415bc4e7ca9",
+      "host_source_sha256": "285ed5d70bc1841d2c28e909d77370b474d1a3cd392deb0895b3449f0cfb4eae"
+    }
+  ],
+  "deferred_output": true,
+  "scope": "A4000TX production update",
+  "launcher_sha256": "458a9b71df5e21608e266f85302ec8dc454d50f7d3de7a05d5a11b058a2e8a26",
+  "retained_players": {
+    "ZZUAE/Support/Runtime/ZZUAE-Cyclone": "aef3609f8633edca6a59c794c332233250ae24d3cef42039a59e687f6f3d80e9",
+    "ZZUAE/Support/Runtime/ZZUAE-FPU": "399e947349c6afa9e940d49f6ad82bc8f320daac41c1d20ffdf8e9b604adadbb",
+    "ZZUAE/Support/Runtime/ZZUAE-Player": "7b5d7e3f3a572efe3606985f8b254e526b3b8107d1e50c254cb97aea9336a688"
+  },
+  "installed_check": {
+    "system": "A4000TX",
+    "media": "BansheeDemo.adf",
+    "phase": "intro",
+    "model": "A1200 PAL",
+    "engine": "INTERPRETER020",
+    "display": "window",
+    "scanlines": false,
+    "guest_frames": 1200,
+    "presentations": 863,
+    "live_elapsed_us": 24404096,
+    "cpu_hash": "b2e003a7",
+    "frame_md5": "72a8a6aa29b3779b0d307b040f9602e2",
+    "paula_hz": 22030,
+    "completed_audio_frames": 529408,
+    "reported_gaps": 0,
+    "player_rc": 0,
+    "core1_idle": true
+  }
+}

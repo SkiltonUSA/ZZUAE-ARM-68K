@@ -1,4 +1,7 @@
-# ZZUAE Workbench launcher
+# ZZUAE Workbench launcher history
+
+For the current sidebar and boot controls see the [1.0.2 Beta launcher guide](launcher-102.md).
+The sections below describe earlier development builds.
 
 ## Hard-disk images
 

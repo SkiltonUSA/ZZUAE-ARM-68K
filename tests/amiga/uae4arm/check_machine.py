@@ -10,6 +10,10 @@ root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root/'amiga/uae4a
 from elf import unpack
 host_fpscr=int(sys.argv[sys.argv.index('--host-fpscr')+1],0) if '--host-fpscr' in sys.argv else 0x01000000
 out=root/'.context/amiga/uae4arm';base=0x12000040;block=0x4000000 if '--cache32' in sys.argv else 0x2000000
+capture=out
+if '--capture-dir' in sys.argv:
+ capture=Path(sys.argv[sys.argv.index('--capture-dir')+1])
+ (capture/'audio').mkdir(parents=True,exist_ok=True)
 if '--allocation-mib' in sys.argv:
  block=int(sys.argv[sys.argv.index('--allocation-mib')+1])*1024*1024
  assert block in (0x2000000,0x4000000,0x4800000)
@@ -19,6 +23,14 @@ for at in rel:struct.pack_into('<I',image,at,struct.unpack_from('<I',image,at)[0
 symbol_rows=[p for line in subprocess.check_output(['/opt/homebrew/opt/llvm/bin/llvm-nm',elf],text=True).splitlines() if len(p:=line.split())==3]
 sym={p[2]:int(p[0],16)+base for p in symbol_rows}
 u=Uc(UC_ARCH_ARM,UC_MODE_ARM);u.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A9)
+if '--trace-copper-fill' in sys.argv:
+ fill_counts=[0,0]
+ def copper_fill(uc,*args):
+  blocks=uc.reg_read(UC_ARM_REG_R2)
+  assert 4 <= blocks <= 40 and not (uc.reg_read(UC_ARM_REG_R0)&3)
+  fill_counts[0]+=1
+  fill_counts[1]+=blocks*16
+ u.hook_add(UC_HOOK_CODE,copper_fill,begin=sym['zu_fill32'],end=sym['zu_fill32'])
 beam_read_cycles=[]
 if '--exact-event-state' in sys.argv:
  def beam_read(uc,*args):
@@ -181,7 +193,7 @@ if '--disk-swap' in sys.argv:
  media_test=DiskSwap(u,sym,base)
 if live:
  u.mem_write(base+0x482804,struct.pack('>I',24 if direct_live else 8))
- wait_reads={};held={}
+ wait_reads={};held={};presented_at=[]
  if direct_live:
   direct_height=512 if "--hires" in sys.argv else 480
   direct_address=0x003ff000;direct_span=640*direct_height*4
@@ -212,6 +224,8 @@ if live:
   if wait_reads[seq]==1:held[seq]=bytes(u.mem_read(image_at,image_size))
   if wait_reads[seq]==16:
    assert bytes(u.mem_read(image_at,image_size))==held[seq], 'published frame changed before acknowledgement'
+   if '--copper-fixture' in sys.argv and audio:
+    presented_at.append(struct.unpack('<I',u.mem_read(sym['timeframes'],4))[0])
    if seq==1:
     u.mem_write(p+256,struct.pack('>2I',0x10040,0x100c0))
     u.mem_write(p+68,struct.pack('>I',2))
@@ -227,6 +241,14 @@ if '--fast-mib' in sys.argv:
  flags=struct.unpack('>I',u.mem_read(base+0x482804,4))[0]
  u.mem_write(base+0x482804,struct.pack('>I',flags|({2:1,4:2,8:3}[fast_mib]<<7)))
 audio='--audio' in sys.argv
+if '--trace-deferred-output' in sys.argv:
+ assert live and audio and '--audio-pressure' in sys.argv
+ deferred_reads=set()
+ def observe_skip(uc,access,address,size,value,data):
+  if uc.mem_read(address,1)[0]:
+   deferred_reads.add(struct.unpack('<I',uc.mem_read(sym['timeframes'],4))[0])
+ flag=sym['zu_deferred_output']
+ u.hook_add(UC_HOOK_MEM_READ,observe_skip,begin=flag,end=flag)
 pcm_blocks=[]
 if audio:
  flags=struct.unpack('>I',u.mem_read(base+0x482804,4))[0]
@@ -313,9 +335,10 @@ if '--timing-fixture' in sys.argv:
  u.mem_write(base+0x4e0040,bytes(program))
 if '--copper-fixture' in sys.argv:
  from copper_fixture import program as copper_program
- assert '--synthetic-rom' in sys.argv and profile in (1,4)
+ assert '--synthetic-rom' in sys.argv and profile in (1,3,4)
  fixture=sys.argv[sys.argv.index('--copper-fixture')+1]
- assert fixture in ('horizontal','skip','cpuwrites','colorwrite','listtoggle','restart','lineend')
+ assert fixture in ('horizontal','skip','cpuwrites','colorwrite','listtoggle','restart','lineend','masked','dense','border','blitwait','planes','wideplanes')
+ if fixture=='wideplanes':assert profile==4
  u.mem_write(base+0x4e0040,copper_program(fixture,audio))
 if '--smc-fixture' in sys.argv:
  from smc_machine import program as smc_program
@@ -334,12 +357,19 @@ u.hook_add(UC_HOOK_MEM_READ,timer,begin=0xf8f00200,end=0xf8f00200)
 def fatal(u,a,n,data):raise RuntimeError('abort '+hex(a))
 u.hook_add(UC_HOOK_CODE,fatal,begin=sym['abort'],end=sym['abort'])
 print('START',len(image),'relocations',len(rel),flush=True)
+# Count complete Unicorn execution budgets. This bounds model work only,
+# independent of the host clock. No conversion to Cortex-A9 cycles or FPS.
+measure_work='--count-batches' in sys.argv
+quantum=100000 if measure_work else 100000000
 try:
- for batch in range(120):
-  u.emu_start(sym['mesen_test'] if batch==0 else (u.reg_read(UC_ARM_REG_PC)|((u.reg_read(UC_ARM_REG_CPSR)>>5)&1)),base+0x480100,count=100000000)
+ for batch in range(12000000000//quantum):
+  u.emu_start(sym['mesen_test'] if batch==0 else (u.reg_read(UC_ARM_REG_PC)|((u.reg_read(UC_ARM_REG_CPSR)>>5)&1)),base+0x480100,count=quantum)
   if u.reg_read(UC_ARM_REG_PC)==base+0x480100:break
+  if measure_work:continue
   print('PROGRESS',batch,hex(u.reg_read(UC_ARM_REG_PC)),hex(u.reg_read(UC_ARM_REG_LR)),flush=True)
 except Exception as e:print('ERROR',repr(e),'PC',hex(u.reg_read(UC_ARM_REG_PC)),'LR',hex(u.reg_read(UC_ARM_REG_LR)));raise
+if measure_work:
+ print('BATCHES complete=%d quantum=%d'%(batch,quantum))
 if media_test:media_test.verify()
 if '--smc-fixture' in sys.argv:
  from smc_machine import verify as verify_smc
@@ -412,12 +442,19 @@ if '--timing-fixture' in sys.argv and kind=='memory':
  values=struct.unpack('>5I',u.mem_read(chip+0x2100,20))
  assert values==(0x11223344,0x22334400,0x2233,0x44,0x20000),values
  print('PASS actual 68020 aligned/unaligned Chip RAM and ROM reads',values)
+if '--trace-copper-fill' in sys.argv:
+ print('BORDER calls=%d pixels=%d'%tuple(fill_counts))
+ assert bool(fill_counts[0])==('--neon' in sys.argv)
 if '--state-report' in sys.argv:
  if '--frontier-counters' in sys.argv:print('FRONTIER_CALLS',frontier_calls,flush=True)
  # Pinned ARM ABI: addrbank.baseaddr follows eight 32-bit function pointers.
  # Compare guest RAM, register/CCR prefix (no native pointers), frame and PCM.
  chip=struct.unpack('<I',u.mem_read(sym['chipmem_bank']+32,4))[0]
  chip_size=struct.unpack('>I',u.mem_read(base+0x482808,4))[0]
+ if '--copper-fixture' in sys.argv and fixture=='blitwait':
+  # A missing COPCON enable silently stops the list before the first blit.
+  assert bytes(u.mem_read(chip+0x10000,4096))==b'\xff'*4096, 'Copper blit did not finish'
+  print('PASS Copper D-only fill completed')
  result=list(struct.unpack('<11I',u.mem_read(base+0x480200,44)))
  result[6]=0 # host timing is deliberately excluded
  digest=lambda address,size:hashlib.sha256(bytes(u.mem_read(address,size))).hexdigest()
@@ -438,8 +475,13 @@ if '--state-report' in sys.argv:
                    for name in ('currcycle','nextevent','vpos','hsync_counter','timeframes')}
   state['beam_read_cycles']=beam_read_cycles
   state['cycle_accounting']=cycle_accounting
- if live and not audio and (direct_live or '--copper-fixture' in sys.argv):
-  assert len(live_seen)==requested
+ if '--trace-deferred-output' in sys.argv:
+  assert deferred_reads, 'shifter never consulted a deferred frame'
+  print('PASS deferred shifter reads in frames',sorted(deferred_reads))
+ if live and ('--copper-fixture' in sys.argv or (direct_live and not audio)):
+  if audio:
+   state['presented_at']=presented_at
+  else:assert len(live_seen)==requested
   state['frame_hashes']=[hashlib.sha256(held[n]).hexdigest() for n in live_seen]
  Path(sys.argv[sys.argv.index('--state-report')+1]).write_text(json.dumps(state,indent=2)+'\n')
 if '--buffer-report' in sys.argv:
@@ -474,7 +516,6 @@ if '--require-early-pressure' in sys.argv:
  assert drawn+skipped==requested and drawn<requested*rate//50,(drawn,skipped)
  print('PASS pressure skips before drawing:',drawn,skipped,flush=True)
 if audio:
- consume_audio(u)
  if '--audio-pressure' in sys.argv:
   deferred=struct.unpack('>I',u.mem_read(base+0x483008,4))[0]
   assert deferred>0 and len(live_seen)>=2,(deferred,live_seen)
@@ -485,11 +526,11 @@ if audio:
  samples=list(struct.iter_unpack('>hh',raw))
  assert any(l and r for l,r in samples), 'missing stereo channel'
  assert any(l!=r for l,r in samples), 'stereo collapsed'
- (out/'audio/model-stereo.pcm').write_bytes(raw)
+ (capture/'audio/model-stereo.pcm').write_bytes(raw)
  print('PASS: guest Paula DMA generates stereo BE PCM, frames',len(samples),'nonzero',sum(bool(l or r) for l,r in samples))
 print('END',hex(u.reg_read(UC_ARM_REG_PC)),u.reg_read(UC_ARM_REG_R0),struct.unpack('<11I',u.mem_read(base+0x480200,44)),flush=True)
 pixels=next((v for k,v in sym.items() if k=='_ZL6pixels'))
-(out/('boot.rgb565' if len(sys.argv)>1 else 'machine.rgb565')).write_bytes(u.mem_read(pixels,(640 if len(sys.argv)>1 else 320)*256*2))
+(capture/('boot.rgb565' if len(sys.argv)>1 else 'machine.rgb565')).write_bytes(u.mem_read(pixels,(640 if len(sys.argv)>1 else 320)*256*2))
 
 assert u.reg_read(UC_ARM_REG_PC)==base+0x480100, 'instruction bound exceeded'
 

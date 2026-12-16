@@ -19,9 +19,9 @@ extern "C" void zu_convert_neon320(uint32_t*,const uint16_t*,unsigned,unsigned);
 extern "C" void zu_neon_snapshot(uint32_t*);
 #ifdef ZZUAE_NEON_RGB565
 extern "C" void zu_convert_rgb565(uint32_t*,const uint16_t*,unsigned);
-#ifdef ZZUAE_NEON_RGB565_STORE
-extern "C" void zu_copy_rgb565(volatile uint32_t*,const uint32_t*,unsigned);
 #endif
+#if defined(ZZUAE_NEON_RGB565_STORE) || defined(ZZUAE_NEON_P96_STORE)
+extern "C" void zu_copy_rgb565(volatile uint32_t*,const uint32_t*,unsigned);
 #endif
 #endif
 static uint32_t published,audio_skip_streak;
@@ -100,6 +100,13 @@ extern "C" unsigned zzuae_direct_convert(void) {
         }
         volatile uint32_t *row=(volatile uint32_t*)(dst+y*pitch);
         unsigned words=format==RTG_RGB565_BE?width/2:width;
+#if defined(ZZUAE_NEON_EXPERIMENT) && defined(ZZUAE_NEON_P96_STORE)
+        /* The retained RGB565 leaf copies bytes verbatim in 32-byte bursts.
+         * Conversion has already selected the P96 byte order. Both supported
+         * NEON widths are exact multiples of eight words. */
+        if(neon)zu_copy_rgb565(row,converted,width*4);
+        else
+#endif
 #if defined(ZZUAE_NEON_EXPERIMENT) && defined(ZZUAE_NEON_RGB565_STORE)
         if(neon565)zu_copy_rgb565(row,converted,width*2);
         else

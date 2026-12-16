@@ -1,8 +1,15 @@
 # ZZUAE remaining work
 
-Current release: **1.0.0 Beta**. [Release notes](release-notes.md).
+A4000TX production **1.0.2 Beta** · Public AmiPkg **1.0.2 Beta**. [Release notes](release-notes.md).
 
 ## Active work
+
+- [Copper changes](validation/copper-spans/README.md) improved A1200 Banshee
+  presentation at 800 MHz. [Scripted gameplay](validation/copper-spans/presentation.md)
+  still shows late slowdown and Paula queue gaps. The [combat profile](validation/copper-spans/combat.md)
+  identified further savings on deferred frames. Check other AGA workloads,
+  playfield collisions, stock clock, AHI, audible output and NTSC on hardware
+  before wider release. Keep the original A500 path.
 
 - Broaden experimental JIT, self-modifying-code, Cyclone and FPU compatibility,
   sustained gameplay and input coverage. The interpreter remains the default;

@@ -3,6 +3,7 @@
 import hashlib,json,re,shutil,subprocess,sys
 from prepare_uae4arm_disk_activity import disk_activity
 from prepare_uae4arm_copper import copper_prediction
+from prepare_copper_spans import COPPER_SPANS, prepare_custom, prepare_drawing
 from prepare_uae4arm_discard import discard_recording
 from pathlib import Path
 from prepare_uae4arm_ide import prepare as prepare_ide
@@ -150,6 +151,13 @@ extern "C" void zzuae_live_event(unsigned kind,int value) {
 '''+custom[end:]
  custom=copper_prediction(custom)
  if '--discard-records' in sys.argv:custom,draw=discard_recording(custom,draw)
+ if BUILD_CONFIG.get('copper_spans'):
+  custom=prepare_custom(custom,COPPER_SPANS)
+  draw=prepare_drawing(draw,COPPER_SPANS)
+  if BUILD_CONFIG.get('deferred_output'):
+   import prepare_deferred_output as deferred
+   custom=deferred.custom(custom)
+   draw=deferred.drawing(draw)
  (OUT/'src/custom.cpp').write_text(custom)
  (OUT/'src/drawing.cpp').write_text('#include "profile.h"\n'+draw)
  audio=(UP/'src/audio.cpp').read_text().replace('void update_audio (void)\n{','void update_audio (void)\n{\n ZU_PROFILE(2);')
@@ -157,6 +165,7 @@ extern "C" void zzuae_live_event(unsigned kind,int value) {
  (OUT/'src/ide.cpp').write_text(prepare_ide((UP/'src/ide.cpp').read_text()))
  return OUT/'src'
 def build(render_optimisations=True):
+ if '--copper-spans' in sys.argv:BUILD_CONFIG['copper_spans']=COPPER_SPANS
  tree=prepare()
  names=['cpuemu_11','cpustbl','cpudefs','readcpu','newcpu','newcpu_common','custom','cia','events','memory','blitter','blitfunc','blittable','drawing','audio','gfxutil','keybuf','disk','diskutil','rommgr','cfgfile','crc32','inputdevice','rtc','ide']
  flags=['-std=gnu++11','-O2','-mcpu=cortex-a9','-marm','-mfloat-abi=soft','-mno-unaligned-access','-fno-builtin','-fPIC','-fvisibility=hidden','-ffunction-sections','-fdata-sections','-fno-exceptions','-fno-rtti','-fno-stack-protector','-fpermissive','-fmax-errors=4','-DINLINE=inline','-DARMV6_ASSEMBLY','-DZZ_UAE','-DPANDORA','-DREGPARAM3=','-DREGPARAM2=']
@@ -176,7 +185,9 @@ def build(render_optimisations=True):
  if '--audio-priority' in sys.argv:
   if '-DZZUAE_EARLY_PRESSURE' not in flags:raise ValueError('--audio-priority requires --early-pressure')
   flags+=['-DUA_MAX_DISPLAY_SKIPS=31']
- selected=[x for x in sys.argv[1:] if x not in {'--profile-stages','--neon-bitplanes','--early-draw','--late-draw','--copper-predict','--early-pressure','--discard-records','--audio-priority'}] or names
+ selected=[x for x in sys.argv[1:] if x not in {'--profile-stages','--neon-bitplanes','--early-draw','--late-draw','--copper-spans','--copper-predict','--early-pressure','--discard-records','--audio-priority'}] or names
+ if BUILD_CONFIG.get('copper_spans') and not {'custom','drawing'} <= set(selected):
+  raise ValueError('Build custom and drawing together for --copper-spans')
  failed=[]
  for name in selected:
   source=tree/(name+'.cpp');obj=OUT/(name+'.o');log=OUT/(name+'.log')
